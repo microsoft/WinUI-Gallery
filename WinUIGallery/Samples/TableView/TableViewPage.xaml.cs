@@ -42,6 +42,13 @@ public sealed partial class TableViewPage : Page
         _liveSource.IsLiveShaping = true;
 
         InitializeComponent();
+        // Current WinUI renamed this preview API; the standalone SDK still uses CanResize.
+#if WINUI_GALLERY_IN_WINUI_REPO
+        BasicIdColumn.CanUserResize = false;
+        ColumnResizePropertySubstitution.Value = nameof(TableViewColumn.CanUserResize);
+#else
+        BasicIdColumn.CanResize = false;
+#endif
         ApplyRowBanding();
         FilteringGroupingTable.ItemsSource = _filteringGroupingSource;
         ApplyGrouping();

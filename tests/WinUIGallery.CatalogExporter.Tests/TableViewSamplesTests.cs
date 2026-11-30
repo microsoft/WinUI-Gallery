@@ -126,6 +126,30 @@ public sealed class TableViewSamplesTests
         Assert.AreEqual("RowBandingToggle_Toggled", toggle.Attribute("Toggled")?.Value);
     }
 
+    [DataTestMethod]
+    [DataRow("CanResize")]
+    [DataRow("CanUserResize")]
+    public void BasicColumnResizeSnippetUsesTheSelectedApiName(string propertyName)
+    {
+        string repoRoot = CatalogGenerator.FindRepoRoot(AppContext.BaseDirectory);
+        string sampleDirectory = Path.Combine(repoRoot, "WinUIGallery", "Samples", "TableView");
+        XDocument page = XDocument.Load(Path.Combine(sampleDirectory, "TableViewPage.xaml"));
+        XElement example = page.Descendants()
+            .Single(element => element.Attribute("SampleDefinition")?.Value == @"TableView\BasicTable.txt");
+        XElement substitution = example.Descendants()
+            .Single(element => element.Attribute("Key")?.Value == "ColumnResizeProperty");
+        substitution.SetAttributeValue("Value", propertyName);
+
+        string snippet = SubstitutionResolver.Apply(
+            File.ReadAllText(Path.Combine(sampleDirectory, "BasicTable.txt")),
+            SubstitutionResolver.BuildMap(example, page.Root!));
+
+        StringAssert.Contains(snippet, $"{propertyName}=\"False\"");
+        Assert.IsFalse(TokenFallback.ContainsToken(snippet));
+        Assert.IsFalse(example.Descendants().Attributes()
+            .Any(attribute => attribute.Name.LocalName is "CanResize" or "CanUserResize"));
+    }
+
     [TestMethod]
     public void RealizedRowsReceiveAccessibleNames()
     {
