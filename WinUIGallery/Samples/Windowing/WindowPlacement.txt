@@ -1,0 +1,25 @@
+--- header
+Remember window placement
+--- xaml
+<!-- SampleWindow.xaml; keep the template's InitializeComponent() constructor. -->
+<Window
+    x:Class="MyApp.SampleWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    PlacementId="MyApp.SampleWindow">
+    <TextBlock Margin="24" Text="Move or resize this window, then close and reopen it." />
+</Window>
+--- c#
+// The app must have package identity.
+Window window = new Window
+{
+    // Use a stable, unique ID for each kind of window.
+    PlacementId = "MyApp.SampleWindow",
+    Content = new TextBlock { Margin = new Thickness(24), Text = "Move or resize this window, then close and reopen it." }
+};
+
+// Gallery tracks child windows so they close when the app closes.
+WindowHelper.TrackWindow(window);
+// The first Activate restores the saved position, size, and state.
+// WinUI saves the placement again when the window closes.
+window.Activate();

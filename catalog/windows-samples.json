@@ -9104,6 +9104,9 @@
           "FrameworkElement",
           "Control"
         ],
+        "badges": [
+          "Updated"
+        ],
         "relatedSamples": [
           "microsoft/WinUI-Gallery#ItemsRepeater",
           "microsoft/WinUI-Gallery#ItemsView",
@@ -9166,6 +9169,20 @@
             "snippet": "CustomColumnsTable.txt",
             "source": "WinUIGallery/Samples/TableView/CustomColumnsTable.txt",
             "name": "Custom Columns Table"
+          }
+        },
+        {
+          "header": "Customizing column headers",
+          "xaml": "\u003CPage.Resources\u003E\n    \u003C!-- Layered over the default header style, so it doesn\u0027t need BasedOn. --\u003E\n    \u003CStyle x:Key=\u0022SampleColumnHeaderStyle\u0022 TargetType=\u0022tabular:TableViewColumnHeader\u0022\u003E\n        \u003CSetter Property=\u0022Background\u0022 Value=\u0022{ThemeResource SubtleFillColorSecondaryBrush}\u0022 /\u003E\n        \u003CSetter Property=\u0022FontWeight\u0022 Value=\u0022Normal\u0022 /\u003E\n    \u003C/Style\u003E\n    \u003C!-- A column\u0027s HeaderStyle replaces ColumnHeaderStyle, so base it on the shared style. --\u003E\n    \u003CStyle\n        x:Key=\u0022SampleValueHeaderStyle\u0022\n        BasedOn=\u0022{StaticResource SampleColumnHeaderStyle}\u0022\n        TargetType=\u0022tabular:TableViewColumnHeader\u0022\u003E\n        \u003CSetter Property=\u0022Foreground\u0022 Value=\u0022{ThemeResource AccentTextFillColorPrimaryBrush}\u0022 /\u003E\n        \u003CSetter Property=\u0022FontWeight\u0022 Value=\u0022SemiBold\u0022 /\u003E\n        \u003CSetter Property=\u0022HorizontalContentAlignment\u0022 Value=\u0022Right\u0022 /\u003E\n    \u003C/Style\u003E\n\u003C/Page.Resources\u003E\n\n\u003Ctabular:TableView\n    Height=\u0022240\u0022\n    MaxWidth=\u0022480\u0022\n    HorizontalAlignment=\u0022Left\u0022\n    AutomationProperties.Name=\u0022Table with custom column headers\u0022\n    CanUserSortColumns=\u0022True\u0022\n    ColumnHeaderStyle=\u0022{StaticResource SampleColumnHeaderStyle}\u0022\n    IsReadOnly=\u0022True\u0022\n    ItemsSource=\u0022{x:Bind BasicItems}\u0022\n    SelectionMode=\u0022None\u0022\u003E\n    \u003Ctabular:TableView.Columns\u003E\n        \u003Ctabular:TableViewTextColumn Binding=\u0022{Binding Id}\u0022 Header=\u0022ID\u0022 Width=\u002280\u0022 /\u003E\n        \u003Ctabular:TableViewTextColumn Binding=\u0022{Binding Name}\u0022 Header=\u0022Name\u0022 Width=\u0022160\u0022 /\u003E\n        \u003Ctabular:TableViewTextColumn Binding=\u0022{Binding Category}\u0022 Header=\u0022Category\u0022 Width=\u0022120\u0022 /\u003E\n        \u003Ctabular:TableViewTextColumn\n            Binding=\u0022{Binding Value}\u0022\n            Header=\u0022Value\u0022\n            HeaderStyle=\u0022{StaticResource SampleValueHeaderStyle}\u0022\n            Width=\u0022100\u0022 /\u003E\n    \u003C/tabular:TableView.Columns\u003E\n\u003C/tabular:TableView\u003E",
+          "code": "public ObservableCollection\u003CTableViewSampleItem\u003E BasicItems { get; } =\n[\n    new(1, \u0022Item 1\u0022, \u0022Alpha\u0022, 25),\n    new(2, \u0022Item 2\u0022, \u0022Beta\u0022, 80),\n    new(3, \u0022Item 3\u0022, \u0022Gamma\u0022, 50),\n    new(4, \u0022Item 4\u0022, \u0022Alpha\u0022, 100),\n    new(5, \u0022Item 5\u0022, \u0022Beta\u0022, 10),\n];",
+          "language": "csharp",
+          "xmlnsImports": [
+            "xmlns:tabular=\u0022using:Microsoft.UI.Xaml.Controls.Tabular\u0022"
+          ],
+          "gallery": {
+            "snippet": "CustomHeadersTable.txt",
+            "source": "WinUIGallery/Samples/TableView/CustomHeadersTable.txt",
+            "name": "Custom Headers Table"
           }
         },
         {
@@ -10824,7 +10841,7 @@
       "id": "windowing",
       "name": "Window",
       "description": "Create top-level XAML windows and configure their client-area size.",
-      "details": "Create single-threaded top-level XAML windows, then explore experimental client-area sizing and minimum/maximum limits.",
+      "details": "Create single-threaded top-level XAML windows, then explore experimental client-area sizing, minimum/maximum limits, and automatic window placement.",
       "apiNamespace": "Microsoft.UI.Xaml",
       "relatedControls": [
         "AppWindow",
@@ -10851,7 +10868,9 @@
         "MinWidth",
         "MinHeight",
         "MaxWidth",
-        "MaxHeight"
+        "MaxHeight",
+        "PlacementId",
+        "window placement"
       ],
       "docs": [
         {
@@ -10876,7 +10895,7 @@
         "page": "WinUIGallery/Samples/Windowing/WindowingPage.xaml",
         "codeBehind": "WinUIGallery/Samples/Windowing/WindowingPage.xaml.cs",
         "badges": [
-          "New"
+          "Updated"
         ],
         "relatedSamples": [
           "microsoft/WinUI-Gallery#AppWindow",
@@ -10904,6 +10923,17 @@
             "snippet": "WindowSizing.txt",
             "source": "WinUIGallery/Samples/Windowing/WindowSizing.txt",
             "name": "Window Sizing"
+          }
+        },
+        {
+          "header": "Remember window placement",
+          "xaml": "\u003C!-- SampleWindow.xaml; keep the template\u0027s InitializeComponent() constructor. --\u003E\n\u003CWindow\n    x:Class=\u0022MyApp.SampleWindow\u0022\n    xmlns=\u0022http://schemas.microsoft.com/winfx/2006/xaml/presentation\u0022\n    xmlns:x=\u0022http://schemas.microsoft.com/winfx/2006/xaml\u0022\n    PlacementId=\u0022MyApp.SampleWindow\u0022\u003E\n    \u003CTextBlock Margin=\u002224\u0022 Text=\u0022Move or resize this window, then close and reopen it.\u0022 /\u003E\n\u003C/Window\u003E",
+          "code": "// The app must have package identity.\nWindow window = new Window\n{\n    // Use a stable, unique ID for each kind of window.\n    PlacementId = \u0022MyApp.SampleWindow\u0022,\n    Content = new TextBlock { Margin = new Thickness(24), Text = \u0022Move or resize this window, then close and reopen it.\u0022 }\n};\n\n// Gallery tracks child windows so they close when the app closes.\nWindowHelper.TrackWindow(window);\n// The first Activate restores the saved position, size, and state.\n// WinUI saves the placement again when the window closes.\nwindow.Activate();",
+          "language": "csharp",
+          "gallery": {
+            "snippet": "WindowPlacement.txt",
+            "source": "WinUIGallery/Samples/Windowing/WindowPlacement.txt",
+            "name": "Window Placement"
           }
         }
       ]
