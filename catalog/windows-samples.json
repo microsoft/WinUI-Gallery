@@ -9602,7 +9602,7 @@
           }
         },
         {
-          "header": "Create a DataTemplate in code (experimental)",
+          "header": "Create a DataTemplate in code",
           "xaml": "\u003CComboBox x:Name=\u0022CodeTemplateComboBox\u0022 Header=\u0022Options\u0022 SelectedIndex=\u00220\u0022\u003E\n    \u003CComboBox.Items\u003E\n        \u003Cx:String\u003EOption 1\u003C/x:String\u003E\n        \u003Cx:String\u003EOption 2\u003C/x:String\u003E\n        \u003Cx:String\u003EOption 3\u003C/x:String\u003E\n    \u003C/ComboBox.Items\u003E\n\u003C/ComboBox\u003E",
           "code": "// The factory runs once for every item container that uses the template.\nCodeTemplateComboBox.ItemTemplate = new DataTemplate(() =\u003E\n{\n    FontIcon icon = new FontIcon { Glyph = \u0022\\uE734\u0022, FontSize = 14 };\n\n    TextBlock text = new TextBlock();\n    text.SetBinding(TextBlock.TextProperty, new Binding());\n\n    StackPanel panel = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };\n    panel.Children.Add(icon);\n    panel.Children.Add(text);\n    return panel;\n});",
           "language": "csharp",
