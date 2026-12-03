@@ -2,14 +2,21 @@
 // Licensed under the MIT License.
 
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Microsoft.VisualStudio.TestTools.UnitTesting.Logging;
+using OpenQA.Selenium;
 using OpenQA.Selenium.Appium.Windows;
 using OpenQA.Selenium.Interactions;
+using System;
+using System.Diagnostics;
+using System.Linq;
 using System.Threading;
 
 namespace WinUIGallery.UITests;
 
 public class TestBase
 {
+    private const int MaxNavigationAttempts = 3;
+
     public static WindowsDriver<WindowsElement> Session => SessionManager.Session;
 
     public static void OpenControlPage(string name)
@@ -18,9 +25,30 @@ public class TestBase
         search.Clear();
 
         search.SendKeys(name);
-        GetElementByName(name).Click();
+        for (int attempt = 1; ; attempt++)
+        {
+            try
+            {
+                // A click can navigate successfully before WinAppDriver reports a stale element.
+                if (attempt == 1 || WaitForPageHeader(name) is null)
+                {
+                    GetElementByName(name).Click();
+                }
 
-        Assert.IsNotNull(WaitForPageHeader(name), "Failed to find matching page header for page: " + name);
+                Assert.IsNotNull(WaitForPageHeader(name), "Failed to find matching page header for page: " + name);
+                return;
+            }
+            catch (WebDriverException exception) when (attempt < MaxNavigationAttempts &&
+                (exception is StaleElementReferenceException ||
+                 exception.Message.Contains("no longer attached to the DOM", StringComparison.Ordinal)))
+            {
+                Logger.LogMessage(
+                    "Stale element navigating to '{0}' (attempt {1} of {2}). Rechecking the page before retrying.",
+                    name,
+                    attempt,
+                    MaxNavigationAttempts);
+            }
+        }
     }
 
     public static WindowsElement GetElementByName(string name)
@@ -39,9 +67,10 @@ public class TestBase
 
     private static WindowsElement WaitForPageHeader(string name)
     {
-        for (int i = 0; i < 100; i++)
+        var timer = Stopwatch.StartNew();
+        while (timer.Elapsed < TimeSpan.FromSeconds(5))
         {
-            var header = Session.FindElementByAccessibilityId("PageHeader");
+            var header = Session.FindElementsByAccessibilityId("PageHeader").FirstOrDefault();
             if (header != null && header.Text == name)
             {
                 return header;
