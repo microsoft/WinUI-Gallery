@@ -53,7 +53,6 @@
                         <tabular:TableViewTextColumn
                             x:Name="BasicIdColumn"
                             Binding="{Binding Id}"
-                            CanResize="False"
                             CanSort="False"
                             FrozenEdge="Leading"
                             Header="ID"
