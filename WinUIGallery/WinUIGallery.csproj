@@ -94,7 +94,6 @@
     </ItemGroup>
 
     <PropertyGroup Condition="'$(IsInWinUIRepo)' == 'true'">
-        <DefineConstants>$(DefineConstants);WINUI_GALLERY_IN_WINUI_REPO</DefineConstants>
         <GenerateAppInstallerFile>true</GenerateAppInstallerFile>
         <!-- URI must be absolute so this is really only useful for testing a locally produced AppInstaller. -->
         <AppInstallerUri>$(AppxPackageDir)</AppInstallerUri>

@@ -121,10 +121,6 @@
             </controls:ControlExample.Options>
             <controls:ControlExample.Substitutions>
                 <controls:ControlExampleSubstitution
-                    x:Name="ColumnResizePropertySubstitution"
-                    Key="ColumnResizeProperty"
-                    Value="CanResize" />
-                <controls:ControlExampleSubstitution
                     Key="SelectionMode"
                     Value="{x:Bind ((ComboBoxItem)SelectionModeComboBox.SelectedItem).Tag, Mode=OneWay}" />
                 <controls:ControlExampleSubstitution

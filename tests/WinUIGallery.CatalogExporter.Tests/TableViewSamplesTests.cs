@@ -97,7 +97,6 @@ public sealed class TableViewSamplesTests
         StringAssert.Contains(basic.Xaml, "CanUserSortColumns=\"True\"");
         StringAssert.Contains(basic.Xaml, "SelectionMode=\"Single\"");
         StringAssert.Contains(basic.Xaml, "CanUserResizeColumns=\"True\"");
-        StringAssert.Contains(basic.Xaml, "CanResize=\"False\"");
         StringAssert.Contains(basic.Xaml, "CanSort=\"False\"");
         StringAssert.Contains(basic.Xaml, "FrozenEdge=\"Leading\"");
         StringAssert.Contains(basic.Xaml, "SortCycle=\"DescendingAscendingNone\"");
