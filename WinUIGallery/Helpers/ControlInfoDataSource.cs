@@ -120,6 +120,8 @@ public sealed partial class ControlInfoDataSource
 
             foreach (var group in controlInfoDataGroup.Groups)
             {
+                group.Items = new(group.Items.Where(item => item.IncludedInBuild));
+
                 if (!Groups.Any(g => g.Title == group.Title))
                 {
                     Groups.Add(group);
