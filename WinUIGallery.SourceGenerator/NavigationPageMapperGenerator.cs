@@ -98,7 +98,10 @@ internal sealed partial class NavigationPageMapperGenerator : IIncrementalGenera
         sb.AppendLine("    {");
 
         foreach (var pageName in pageNames)
-            sb.AppendLine($"        {{\"{pageName}\", typeof({pageName})}},");
+        {
+            if (compilation.GetTypeByMetadataName(pageName) is not null)
+                sb.AppendLine($"        {{\"{pageName}\", typeof({pageName})}},");
+        }
 
         sb.AppendLine("    };");
         sb.AppendLine("}");

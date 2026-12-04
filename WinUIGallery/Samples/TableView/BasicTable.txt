@@ -17,7 +17,6 @@ A basic TableView
     <tabular:TableView.Columns>
         <tabular:TableViewTextColumn
             Binding="{Binding Id}"
-            CanResize="False"
             CanSort="False"
             FrozenEdge="$(FrozenEdge)"
             Header="ID"

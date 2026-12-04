@@ -5731,6 +5731,10 @@
         {
           "title": "Media Playback",
           "uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/media-playback"
+        },
+        {
+          "title": "Create custom transport controls",
+          "uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/custom-transport-controls"
         }
       ],
       "gallery": {
@@ -5747,6 +5751,9 @@
           "UIElement",
           "FrameworkElement",
           "Control"
+        ],
+        "badges": [
+          "Updated"
         ],
         "relatedSamples": [
           "microsoft/WinUI-Gallery#CaptureElementPreview",
@@ -5772,6 +5779,20 @@
             "snippet": "MediaplayerelementAutoplaysVideo.txt",
             "source": "WinUIGallery/Samples/MediaPlayerElement/MediaplayerelementAutoplaysVideo.txt",
             "name": "Autoplays Video"
+          }
+        },
+        {
+          "header": "Add a custom command to the transport controls",
+          "xaml": "\u003C!-- Themes/Generic.xaml: copy the default MediaTransportControls style (MediaTransportControls_themeresources.xaml in WinUI) and add a command. --\u003E\n\u003CResourceDictionary\n    xmlns=\u0022http://schemas.microsoft.com/winfx/2006/xaml/presentation\u0022\n    xmlns:x=\u0022http://schemas.microsoft.com/winfx/2006/xaml\u0022\n    xmlns:local=\u0022using:YourNamespace\u0022\u003E\n    \u003CStyle TargetType=\u0022local:CustomMediaTransportControls\u0022\u003E\n        \u003CSetter Property=\u0022Template\u0022\u003E\n            \u003CSetter.Value\u003E\n                \u003CControlTemplate TargetType=\u0022local:CustomMediaTransportControls\u0022\u003E\n                    \u003C!-- ... the rest of the default template ... --\u003E\n                    \u003CCommandBar x:Name=\u0022MediaControlsCommandBar\u0022\u003E\n                        \u003CCommandBar.PrimaryCommands\u003E\n                            \u003C!-- ... default commands ... --\u003E\n                            \u003CAppBarButton\n                                x:Name=\u0022LikeButton\u0022\n                                AutomationProperties.Name=\u0022Like video\u0022\n                                MediaTransportControlsHelper.DropoutOrder=\u002220\u0022\n                                Style=\u0022{StaticResource AppBarButtonStyle}\u0022\n                                ToolTipService.ToolTip=\u0022Like video\u0022\u003E\n                                \u003CAppBarButton.Icon\u003E\n                                    \u003CFontIcon Glyph=\u0022\u0026#xE8E1;\u0022 /\u003E\n                                \u003C/AppBarButton.Icon\u003E\n                            \u003C/AppBarButton\u003E\n                            \u003C!-- ... default commands ... --\u003E\n                        \u003C/CommandBar.PrimaryCommands\u003E\n                    \u003C/CommandBar\u003E\n                \u003C/ControlTemplate\u003E\n            \u003C/Setter.Value\u003E\n        \u003C/Setter\u003E\n    \u003C/Style\u003E\n\u003C/ResourceDictionary\u003E\n\n\u003C!-- YourPage.xaml --\u003E\n\u003CMediaPlayerElement\n    xmlns:local=\u0022using:YourNamespace\u0022\n    MaxWidth=\u0022400\u0022\n    AreTransportControlsEnabled=\u0022True\u0022\n    AutoPlay=\u0022False\u0022\n    Source=\u0022ms-appx:///Assets/SampleMedia/ladybug.wmv\u0022\u003E\n    \u003CMediaPlayerElement.TransportControls\u003E\n        \u003Clocal:CustomMediaTransportControls IsCompact=\u0022False\u0022 Liked=\u0022CustomMediaTransportControls_Liked\u0022 /\u003E\n    \u003C/MediaPlayerElement.TransportControls\u003E\n\u003C/MediaPlayerElement\u003E",
+          "code": "public sealed partial class CustomMediaTransportControls : MediaTransportControls\n{\n    private Button? likeButton;\n\n    public CustomMediaTransportControls()\n    {\n        DefaultStyleKey = typeof(CustomMediaTransportControls);\n    }\n\n    public event EventHandler? Liked;\n\n    protected override void OnApplyTemplate()\n    {\n        if (likeButton is not null)\n        {\n            likeButton.Click -= LikeButton_Click;\n        }\n\n        base.OnApplyTemplate();\n\n        // Find the command added to the template and raise Liked when it\u0027s clicked.\n        likeButton = GetTemplateChild(\u0022LikeButton\u0022) as Button;\n        if (likeButton is not null)\n        {\n            likeButton.Click \u002B= LikeButton_Click;\n        }\n    }\n\n    private void LikeButton_Click(object sender, RoutedEventArgs e)\n    {\n        Liked?.Invoke(this, EventArgs.Empty);\n    }\n}\n\n// YourPage.xaml.cs\nprivate int likeCount;\n\nprivate void CustomMediaTransportControls_Liked(object sender, EventArgs e)\n{\n    likeCount\u002B\u002B;\n}",
+          "language": "csharp",
+          "xmlnsImports": [
+            "xmlns:local=\u0022using:WinUIGallery.ControlPages\u0022"
+          ],
+          "gallery": {
+            "snippet": "MediaPlayerElementCustomTransportControls.txt",
+            "source": "WinUIGallery/Samples/MediaPlayerElement/MediaPlayerElementCustomTransportControls.txt",
+            "name": "Custom Transport Controls"
           }
         }
       ]
@@ -9113,7 +9134,7 @@
       "samples": [
         {
           "header": "A basic TableView",
-          "xaml": "\u003Ctabular:TableView\n    x:Name=\u0022BasicTable\u0022\n    Height=\u0022280\u0022\n    MaxWidth=\u0022480\u0022\n    HorizontalAlignment=\u0022Left\u0022\n    AutomationProperties.Name=\u0022Basic table\u0022\n    CanUserResizeColumns=\u0022True\u0022\n    CanUserSortColumns=\u0022True\u0022\n    IsReadOnly=\u0022True\u0022\n    ItemsSource=\u0022{x:Bind BasicItems}\u0022\n    SelectionChanged=\u0022BasicTable_SelectionChanged\u0022\n    SelectionMode=\u0022Single\u0022\n    Sorted=\u0022BasicTable_Sorted\u0022\u003E\n    \u003Ctabular:TableView.Columns\u003E\n        \u003Ctabular:TableViewTextColumn\n            Binding=\u0022{Binding Id}\u0022\n            CanResize=\u0022False\u0022\n            CanSort=\u0022False\u0022\n            FrozenEdge=\u0022Leading\u0022\n            Header=\u0022ID\u0022\n            Width=\u002280\u0022 /\u003E\n        \u003Ctabular:TableViewTextColumn\n            Binding=\u0022{Binding Name}\u0022\n            Header=\u0022Name\u0022\n            SortCycle=\u0022AscendingDescendingNone\u0022\n            Width=\u0022220\u0022 /\u003E\n        \u003Ctabular:TableViewTextColumn\n            Binding=\u0022{Binding Category}\u0022\n            Header=\u0022Category\u0022\n            SortCycle=\u0022AscendingDescendingNone\u0022\n            Width=\u0022180\u0022 /\u003E\n        \u003Ctabular:TableViewTextColumn\n            Binding=\u0022{Binding Value}\u0022\n            Header=\u0022Value\u0022\n            SortCycle=\u0022DescendingAscendingNone\u0022\n            Width=\u0022140\u0022 /\u003E\n    \u003C/tabular:TableView.Columns\u003E\n\u003C/tabular:TableView\u003E\n\u003CTextBlock x:Name=\u0022SortStatusText\u0022 AutomationProperties.LiveSetting=\u0022Polite\u0022 Text=\u0022Rows are in source order.\u0022 /\u003E\n\u003CTextBlock x:Name=\u0022SelectionStatusText\u0022 AutomationProperties.LiveSetting=\u0022Polite\u0022 Text=\u0022No row selected.\u0022 /\u003E",
+          "xaml": "\u003Ctabular:TableView\n    x:Name=\u0022BasicTable\u0022\n    Height=\u0022280\u0022\n    MaxWidth=\u0022480\u0022\n    HorizontalAlignment=\u0022Left\u0022\n    AutomationProperties.Name=\u0022Basic table\u0022\n    CanUserResizeColumns=\u0022True\u0022\n    CanUserSortColumns=\u0022True\u0022\n    IsReadOnly=\u0022True\u0022\n    ItemsSource=\u0022{x:Bind BasicItems}\u0022\n    SelectionChanged=\u0022BasicTable_SelectionChanged\u0022\n    SelectionMode=\u0022Single\u0022\n    Sorted=\u0022BasicTable_Sorted\u0022\u003E\n    \u003Ctabular:TableView.Columns\u003E\n        \u003Ctabular:TableViewTextColumn\n            Binding=\u0022{Binding Id}\u0022\n            CanSort=\u0022False\u0022\n            FrozenEdge=\u0022Leading\u0022\n            Header=\u0022ID\u0022\n            Width=\u002280\u0022 /\u003E\n        \u003Ctabular:TableViewTextColumn\n            Binding=\u0022{Binding Name}\u0022\n            Header=\u0022Name\u0022\n            SortCycle=\u0022AscendingDescendingNone\u0022\n            Width=\u0022220\u0022 /\u003E\n        \u003Ctabular:TableViewTextColumn\n            Binding=\u0022{Binding Category}\u0022\n            Header=\u0022Category\u0022\n            SortCycle=\u0022AscendingDescendingNone\u0022\n            Width=\u0022180\u0022 /\u003E\n        \u003Ctabular:TableViewTextColumn\n            Binding=\u0022{Binding Value}\u0022\n            Header=\u0022Value\u0022\n            SortCycle=\u0022DescendingAscendingNone\u0022\n            Width=\u0022140\u0022 /\u003E\n    \u003C/tabular:TableView.Columns\u003E\n\u003C/tabular:TableView\u003E\n\u003CTextBlock x:Name=\u0022SortStatusText\u0022 AutomationProperties.LiveSetting=\u0022Polite\u0022 Text=\u0022Rows are in source order.\u0022 /\u003E\n\u003CTextBlock x:Name=\u0022SelectionStatusText\u0022 AutomationProperties.LiveSetting=\u0022Polite\u0022 Text=\u0022No row selected.\u0022 /\u003E",
           "code": "public ObservableCollection\u003CTableViewSampleItem\u003E BasicItems { get; } =\n[\n    new(1, \u0022Item 1\u0022, \u0022Alpha\u0022, 25),\n    new(2, \u0022Item 2\u0022, \u0022Beta\u0022, 80),\n    new(3, \u0022Item 3\u0022, \u0022Gamma\u0022, 50),\n    new(4, \u0022Item 4\u0022, \u0022Alpha\u0022, 100),\n    new(5, \u0022Item 5\u0022, \u0022Beta\u0022, 10),\n];\n\nprivate void BasicTable_SelectionChanged(TableView sender, SelectionChangedEventArgs args)\n{\n    SelectionStatusText.Text = sender.SelectedItem is TableViewSampleItem item\n        ? $\u0022Selected: {item.Name} (ID {item.Id}).\u0022\n        : \u0022No row selected.\u0022;\n}\n\nprivate void BasicTable_Sorted(TableView sender, TableViewSortedEventArgs args)\n{\n    SortStatusText.Text = args.Direction == SortDirection.None\n        ? \u0022Rows are in source order.\u0022\n        : $\u0022Sorted by {args.Column.Header}, {args.Direction.ToString().ToLowerInvariant()}.\u0022;\n}\n\npublic sealed class TableViewSampleItem(int id, string name, string category, int value)\n{\n    public int Id { get; } = id;\n    public string Name { get; set; } = name;\n    public string Category { get; set; } = category;\n    public int Value { get; } = value;\n}",
           "language": "csharp",
           "xmlnsImports": [
@@ -9581,7 +9602,7 @@
           }
         },
         {
-          "header": "Create a DataTemplate in code (experimental)",
+          "header": "Create a DataTemplate in code",
           "xaml": "\u003CComboBox x:Name=\u0022CodeTemplateComboBox\u0022 Header=\u0022Options\u0022 SelectedIndex=\u00220\u0022\u003E\n    \u003CComboBox.Items\u003E\n        \u003Cx:String\u003EOption 1\u003C/x:String\u003E\n        \u003Cx:String\u003EOption 2\u003C/x:String\u003E\n        \u003Cx:String\u003EOption 3\u003C/x:String\u003E\n    \u003C/ComboBox.Items\u003E\n\u003C/ComboBox\u003E",
           "code": "// The factory runs once for every item container that uses the template.\nCodeTemplateComboBox.ItemTemplate = new DataTemplate(() =\u003E\n{\n    FontIcon icon = new FontIcon { Glyph = \u0022\\uE734\u0022, FontSize = 14 };\n\n    TextBlock text = new TextBlock();\n    text.SetBinding(TextBlock.TextProperty, new Binding());\n\n    StackPanel panel = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };\n    panel.Children.Add(icon);\n    panel.Children.Add(text);\n    return panel;\n});",
           "language": "csharp",
