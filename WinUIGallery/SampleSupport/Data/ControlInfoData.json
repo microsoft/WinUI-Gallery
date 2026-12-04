@@ -1203,6 +1203,7 @@
           "Description": "TableView presents an item collection as virtualized rows and developer-defined columns. It supports sorting, filtering, grouping, hierarchical rows, live data updates, context menus, column resizing, cell templates, frozen leading columns, single row selection, opt-in cell editing, display density, grid lines, and empty-state content.",
           "SourcePath": "/TableView",
           "IsExperimental": true,
+          "IsUpdated": true,
           "Docs": [
             {
               "Title": "TableView - API",
@@ -4527,14 +4528,16 @@
             "MinWidth",
             "MinHeight",
             "MaxWidth",
-            "MaxHeight"
+            "MaxHeight",
+            "PlacementId",
+            "window placement"
           ],
           "Title": "Window",
           "ApiNamespace": "Microsoft.UI.Xaml",
           "Subtitle": "Create top-level XAML windows and configure their client-area size.",
           "ImagePath": "ms-appx:///Assets/ControlImages/Windowing.png",
-          "Description": "Create single-threaded top-level XAML windows, then explore experimental client-area sizing and minimum/maximum limits.",
-          "IsNew": true,
+          "Description": "Create single-threaded top-level XAML windows, then explore experimental client-area sizing, minimum/maximum limits, and automatic window placement.",
+          "IsUpdated": true,
           "Docs": [
             {
               "Title": "Windowing overview",
