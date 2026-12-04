@@ -1,5 +1,5 @@
 --- header
-Create a DataTemplate in code (experimental)
+Create a DataTemplate in code
 --- xaml
 <ComboBox x:Name="CodeTemplateComboBox" Header="Options" SelectedIndex="0">
     <ComboBox.Items>

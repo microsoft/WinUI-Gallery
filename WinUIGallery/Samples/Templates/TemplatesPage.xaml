@@ -104,7 +104,7 @@
             </controls:ControlExample.Example>
         </controls:ControlExample>
 
-        <controls:ControlExample SampleDefinition="Templates\TemplatesCreateDatatemplateInCode.txt">
+        <controls:ControlExample IsExperimental="True" SampleDefinition="Templates\TemplatesCreateDatatemplateInCode.txt">
             <controls:ControlExample.Example>
                 <ComboBox
                     x:Name="CodeTemplateComboBox"
