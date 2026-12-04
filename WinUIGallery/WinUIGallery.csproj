@@ -103,6 +103,11 @@
 
     <Import Project="Common.props" />
 
+    <ItemGroup Condition="'$(IsInWinUIRepo)' == 'true'">
+        <Page Remove="Samples\TableView\**\*.xaml" />
+        <Compile Remove="Samples\TableView\**\*.cs" />
+    </ItemGroup>
+
     <ItemGroup>
         <Content Update="Assets\**" CopyToOutputDirectory="PreserveNewest" />
         <Content Remove="Assets\**\*.cs" />
