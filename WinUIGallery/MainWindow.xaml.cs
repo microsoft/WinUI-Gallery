@@ -6,6 +6,7 @@ using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media.Animation;
 using Microsoft.UI.Xaml.Navigation;
@@ -24,8 +25,18 @@ namespace WinUIGallery;
 
 public sealed partial class MainWindow : Window
 {
+    private static readonly bool _enableAutomationHelpers =
+        string.Equals(Environment.GetEnvironmentVariable("WINUIGALLERY_AUTOMATION_HELPERS"), "1", StringComparison.Ordinal);
+
     public Windows.System.VirtualKey ArrowKey;
     public Microsoft.UI.Dispatching.DispatcherQueue dispatcherQueue;
+
+    public bool IsAutomationHelpersLoaded => _enableAutomationHelpers;
+
+    private object? FindName(string name) => (Content as FrameworkElement)?.FindName(name);
+
+    private MenuFlyout? _navItemContextFlyout;
+    private MenuFlyoutItem? _navItemCopyLinkMenuItem;
 
     public NavigationView NavigationView
     {
@@ -250,10 +261,7 @@ public sealed partial class MainWindow : Window
         foreach (var group in ControlInfoDataSource.Instance.Groups.OrderBy(i => i.Title).Where(i => !i.IsSpecialSection))
         {
             var itemGroup = new NavigationViewItem() { Content = group.Title, Tag = group.UniqueId, DataContext = group, Icon = GetIcon(group.IconGlyph) };
-
-            var groupMenuFlyoutItem = new MenuFlyoutItem() { Text = $"Copy Link to {group.Title} samples", Icon = new FontIcon() { Glyph = "\uE8C8" }, Tag = group };
-            groupMenuFlyoutItem.Click += this.OnMenuFlyoutItemClick;
-            itemGroup.ContextFlyout = new MenuFlyout() { Items = { groupMenuFlyoutItem } };
+            itemGroup.ContextRequested += OnNavigationItemContextRequested;
 
             AutomationProperties.SetName(itemGroup, group.Title);
             AutomationProperties.SetAutomationId(itemGroup, group.UniqueId);
@@ -269,10 +277,7 @@ public sealed partial class MainWindow : Window
                     HorizontalContentAlignment = HorizontalAlignment.Stretch,
                     Tag = item.UniqueId,
                 };
-
-                var itemInGroupMenuFlyoutItem = new MenuFlyoutItem() { Text = $"Copy Link to {item.Title} sample", Icon = new FontIcon() { Glyph = "\uE8C8" }, Tag = item };
-                itemInGroupMenuFlyoutItem.Click += this.OnMenuFlyoutItemClick;
-                itemInGroup.ContextFlyout = new MenuFlyout() { Items = { itemInGroupMenuFlyoutItem } };
+                itemInGroup.ContextRequested += OnNavigationItemContextRequested;
 
                 itemGroup.MenuItems.Add(itemInGroup);
                 AutomationProperties.SetName(itemInGroup, item.IsExperimental ? $"{item.Title}, Experimental" : item.Title);
@@ -283,6 +288,48 @@ public sealed partial class MainWindow : Window
         }
 
         Home.Loaded += OnHomeMenuItemLoaded;
+    }
+
+    private void OnNavigationItemContextRequested(UIElement sender, ContextRequestedEventArgs args)
+    {
+        if (sender is not NavigationViewItem navItem)
+        {
+            return;
+        }
+
+        string? copyText = navItem.DataContext switch
+        {
+            ControlInfoDataItem item => $"Copy Link to {item.Title} sample",
+            ControlInfoDataGroup group => $"Copy Link to {group.Title} samples",
+            _ => null,
+        };
+
+        if (copyText is null)
+        {
+            return;
+        }
+
+        if (_navItemContextFlyout is null || _navItemCopyLinkMenuItem is null)
+        {
+            _navItemCopyLinkMenuItem = new MenuFlyoutItem()
+            {
+                Icon = new FontIcon() { Glyph = "\uE8C8" },
+            };
+            _navItemCopyLinkMenuItem.Click += OnMenuFlyoutItemClick;
+            _navItemContextFlyout = new MenuFlyout() { Items = { _navItemCopyLinkMenuItem } };
+        }
+
+        _navItemCopyLinkMenuItem.Text = copyText;
+        _navItemCopyLinkMenuItem.Tag = navItem.DataContext;
+
+        FlyoutShowOptions showOptions = new();
+        if (args.TryGetPosition(navItem, out Point position))
+        {
+            showOptions.Position = position;
+        }
+
+        _navItemContextFlyout.ShowAt(navItem, showOptions);
+        args.Handled = true;
     }
 
     private void OnMenuFlyoutItemClick(object sender, RoutedEventArgs e)
@@ -316,13 +363,19 @@ public sealed partial class MainWindow : Window
         }
     }
 
-    private void OnNavigationViewControlLoaded(object sender, RoutedEventArgs e)
+    private async void OnNavigationViewControlLoaded(object sender, RoutedEventArgs e)
     {
-        // Delay necessary to ensure NavigationView visual state can match navigation
-        Task.Delay(500).ContinueWith(_ => this.NavigationViewLoaded?.Invoke(), TaskScheduler.FromCurrentSynchronizationContext());
+        if (sender is NavigationView navigationView)
+        {
+            navigationView.RegisterPropertyChangedCallback(NavigationView.IsPaneOpenProperty, OnIsPaneOpenChanged);
+        }
 
-        var navigationView = sender as NavigationView;
-        navigationView?.RegisterPropertyChangedCallback(NavigationView.IsPaneOpenProperty, OnIsPaneOpenChanged);
+        if (NavigationViewLoaded is not null)
+        {
+            // Delay necessary to ensure NavigationView visual state can match deep-linked navigation.
+            await Task.Delay(500);
+            NavigationViewLoaded?.Invoke();
+        }
     }
 
     private void OnIsPaneOpenChanged(DependencyObject sender, DependencyProperty dp)
@@ -441,12 +494,18 @@ public sealed partial class MainWindow : Window
 
     private void OnRootFrameNavigated(object sender, NavigationEventArgs e)
     {
-        TestContentLoadedCheckBox.IsChecked = true;
+        if (TestContentLoadedCheckBox is not null)
+        {
+            TestContentLoadedCheckBox.IsChecked = true;
+        }
     }
 
     private void OnRootFrameNavigating(object sender, NavigatingCancelEventArgs e)
     {
-        TestContentLoadedCheckBox.IsChecked = false;
+        if (TestContentLoadedCheckBox is not null)
+        {
+            TestContentLoadedCheckBox.IsChecked = false;
+        }
     }
 
     private void OnControlsSearchBoxTextChanged(AutoSuggestBox sender, AutoSuggestBoxTextChangedEventArgs args)

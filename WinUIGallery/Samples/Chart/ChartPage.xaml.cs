@@ -88,8 +88,22 @@ public sealed partial class ChartPage : Page, INotifyPropertyChanged
         }
     }
 
+    private static bool _chartResourcesLoaded;
+
+    private static void EnsureChartResources()
+    {
+        if (_chartResourcesLoaded)
+        {
+            return;
+        }
+
+        Application.Current.Resources.MergedDictionaries.Add(new XamlChartsResources());
+        _chartResourcesLoaded = true;
+    }
+
     public ChartPage()
     {
+        EnsureChartResources();
         InitializeComponent();
 
         HighlightPeakVisits();

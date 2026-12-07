@@ -6,11 +6,11 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Markup;
 using Microsoft.UI.Xaml.Media;
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using Windows.Foundation;
-using Windows.Storage;
+using WinUIGallery.Helpers;
 
 namespace WinUIGallery.Controls;
 
@@ -210,8 +210,15 @@ public sealed partial class ControlExample : UserControl
         PrepareSelectorBarItem(item);
     }
 
-    private void PrepareSelectorBarItem(SelectorBarItem item)
+    private static readonly ConcurrentDictionary<string, string> _sampleDefinitionCache = new(StringComparer.OrdinalIgnoreCase);
+
+    private void PrepareSelectorBarItem(SelectorBarItem? item)
     {
+        if (item is null || SelectorBarControl is null)
+        {
+            return;
+        }
+
         if (item.Tag.ToString()?.Equals("Xaml", StringComparison.OrdinalIgnoreCase) is true)
         {
             item.Visibility = string.IsNullOrEmpty(Xaml) && string.IsNullOrEmpty(XamlSource) ? Visibility.Collapsed : Visibility.Visible;
@@ -264,20 +271,12 @@ public sealed partial class ControlExample : UserControl
             return;
         }
 
-        StorageFile file;
-        if (!Helpers.NativeMethods.IsAppPackaged)
+        if (!_sampleDefinitionCache.TryGetValue(sourceRelativePath, out string? content))
         {
-            string relativePath = "Samples\\" + sourceRelativePath;
-            string sourcePath = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, relativePath));
-            file = await StorageFile.GetFileFromPathAsync(sourcePath);
-        }
-        else
-        {
-            Uri derivedSource = new Uri(new Uri("ms-appx:///Samples/"), sourceRelativePath);
-            file = await StorageFile.GetFileFromApplicationUriAsync(derivedSource);
+            content = await FileLoader.LoadText("Samples/" + sourceRelativePath);
+            _sampleDefinitionCache[sourceRelativePath] = content;
         }
 
-        string content = await FileIO.ReadTextAsync(file);
         ParseSampleCodeSections(content);
     }
 
@@ -352,6 +351,11 @@ public sealed partial class ControlExample : UserControl
 
     private void HandlePresenterVisibility()
     {
+        if (SelectorBarControl is null || XamlContentPresenter is null || CSharpContentPresenter is null)
+        {
+            return;
+        }
+
         var selectedItem = SelectorBarControl.SelectedItem;
         if (selectedItem != null)
         {
