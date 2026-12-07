@@ -39,6 +39,10 @@
         <ProjectReference Include="..\..\WinUIGallery\WinUIGallery.csproj" />
     </ItemGroup>
 
+    <ItemGroup Condition="'$(IsInWinUIRepo)' == 'true'">
+        <Compile Remove="TableView*Tests.cs" />
+    </ItemGroup>
+
     <ItemGroup>
         <PackageReference Include="Microsoft.Windows.SDK.BuildTools.MSIX" Version="$(WindowSdkMSIXVersion)">
           <PrivateAssets>all</PrivateAssets>
