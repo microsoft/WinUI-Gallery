@@ -19,7 +19,6 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
-using muxc = Microsoft.UI.Xaml.Controls;
 
 namespace AppUIBasics.ControlPages
 {
@@ -45,7 +44,7 @@ namespace AppUIBasics.ControlPages
             }
             else
             {
-                muxc.CommandBarFlyout muxFlyout = sender as muxc.CommandBarFlyout;
+                CommandBarFlyout muxFlyout = sender as CommandBarFlyout;
                 if (muxFlyout != null && muxFlyout.Target == REBCustom)
                 {
                     AppBarButton myButton = new AppBarButton

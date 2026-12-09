@@ -13,7 +13,6 @@
     x:Class="AppUIBasics.NavigationRootPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
     xmlns:local="using:AppUIBasics"
     HighContrastAdjustment="None">
 
@@ -87,7 +86,7 @@
                        Style="{StaticResource CaptionTextBlockStyle}" />
         </Border>
 
-        <muxc:NavigationView
+        <NavigationView
             Canvas.ZIndex="0"
             x:Name="NavigationViewControl"
             Grid.Column="1"
@@ -101,7 +100,7 @@
             DisplayModeChanged="NavigationViewControl_DisplayModeChanged"
             SelectionChanged="OnNavigationViewSelectionChanged"
             Loaded="OnNavigationViewControlLoaded">
-            <muxc:NavigationView.AutoSuggestBox>
+            <NavigationView.AutoSuggestBox>
                 <AutoSuggestBox
                     x:Name="controlsSearchBox"
                     VerticalAlignment="Center"
@@ -116,9 +115,9 @@
                         <KeyboardAccelerator Modifiers="Control" Key="F" Invoked="CtrlF_Invoked" />
                     </AutoSuggestBox.KeyboardAccelerators>
                 </AutoSuggestBox>
-            </muxc:NavigationView.AutoSuggestBox>
+            </NavigationView.AutoSuggestBox>
 
             <Frame x:Name="rootFrame" Navigated="OnRootFrameNavigated"/>
-        </muxc:NavigationView>
+        </NavigationView>
     </Grid>
 </Page>
