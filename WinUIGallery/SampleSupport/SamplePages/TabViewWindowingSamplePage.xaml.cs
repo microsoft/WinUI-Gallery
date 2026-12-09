@@ -93,21 +93,14 @@ public sealed partial class TabViewWindowingSamplePage : Page
 
     private void Tabs_ExternalTornOutTabsDropped(TabView sender, TabViewExternalTornOutTabsDroppedEventArgs args)
     {
+        // TabView closes the tear-out window after its move-size loop ends.
         int position = 0;
 
         foreach (TabViewItem tab in args.Tabs.Cast<TabViewItem>())
         {
-            // Find the source TabView before removing the tab, so we can check if it's empty afterwards.
-            TabView? sourceTabView = GetParentTabView(tab);
-            sourceTabView?.TabItems.Remove(tab);
+            GetParentTabView(tab)?.TabItems.Remove(tab);
             sender.TabItems.Insert(args.DropIndex + position, tab);
             position++;
-
-            // Close the source window if all its tabs have been moved to this window.
-            if (sourceTabView != null && sourceTabView.TabItems.Count == 0)
-            {
-                CloseWindowIfEmpty(sourceTabView);
-            }
         }
     }
 
