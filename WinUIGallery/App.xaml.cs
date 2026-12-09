@@ -96,6 +96,7 @@ namespace AppUIBasics
 #endif
             //draw into the title bar
             global::AppUIBasics.App.MainWindow.ExtendsContentIntoTitleBar = true;
+            MainWindowPlacement.Restore(MainWindow.AppWindow);
 
             var activation = Microsoft.Windows.AppLifecycle.AppInstance.GetCurrent().GetActivatedEventArgs();
             try
@@ -150,6 +151,7 @@ namespace AppUIBasics
                     //Assume there is no state and continue
                 }
 
+                MainWindowPlacement.MaximizeIfClosedMaximized(MainWindow.AppWindow);
                 global::AppUIBasics.App.MainWindow.Activate();
 
                 UpdateNavigationBasedOnSelectedPage(rootFrame);
@@ -217,6 +219,7 @@ namespace AppUIBasics
             }
 
             // Ensure the current window is active
+            MainWindowPlacement.MaximizeIfClosedMaximized(MainWindow.AppWindow);
             global::AppUIBasics.App.MainWindow.Activate();
         }
 
@@ -336,6 +339,7 @@ namespace AppUIBasics
             }
 
             _closePreparationCompleted = true;
+            MainWindowPlacement.Save(sender);
             // From here on, a new launch starts a new instance instead of being sent to this closing one.
             Microsoft.Windows.AppLifecycle.AppInstance.GetCurrent().UnregisterKey();
             MainWindow.Close();
