@@ -12,9 +12,32 @@ namespace WinUIGallery.ControlPages;
 
 public sealed partial class WindowingPage : Page
 {
+    private Window? placementWindow;
+
     public WindowingPage()
     {
         InitializeComponent();
+        PlacementPackageInfoBar.IsOpen = !NativeMethods.IsAppPackaged;
+    }
+
+    private void OpenPlacementWindow_Click(object sender, RoutedEventArgs e)
+    {
+        if (placementWindow is not null)
+        {
+            placementWindow.Activate();
+            return;
+        }
+
+        Window window = CreateSampleWindow(
+            "Window placement (experimental)",
+            "Move, resize, or maximize this window, then close it and open it again.");
+
+        // Set PlacementId before the first Activate. WinUI restores the saved
+        // position, size, and state for this ID, and saves them when the window closes.
+        window.PlacementId = "WinUIGallery.WindowingSample.PlacementWindow";
+        window.Closed += (_, _) => placementWindow = null;
+        placementWindow = window;
+        window.Activate();
     }
 
     private void CreateNewWindow_Click(object sender, RoutedEventArgs e)

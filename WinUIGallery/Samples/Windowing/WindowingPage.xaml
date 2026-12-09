@@ -150,5 +150,27 @@
                 <controls:ControlExampleSubstitution Key="MaxHeight" Value="{x:Bind MaximumHeightInput.Value, Mode=OneWay}" />
             </controls:ControlExample.Substitutions>
         </controls:ControlExample>
+
+        <controls:ControlExample
+            IsExperimental="True"
+            SampleDefinition="Windowing\WindowPlacement.txt">
+            <StackPanel Spacing="12">
+                <TextBlock
+                    Text="Move, resize, or maximize the window, close it, and then open it again. WinUI restores where you left it."
+                    TextWrapping="Wrap" />
+                <InfoBar
+                    x:Name="PlacementPackageInfoBar"
+                    IsClosable="False"
+                    IsOpen="False"
+                    Message="Automatic window placement requires package identity."
+                    Severity="Informational" />
+                <Button
+                    x:Name="OpenPlacementWindowButton"
+                    AutomationProperties.AutomationId="WindowingOpenPlacementWindow"
+                    AutomationProperties.Name="Open a window that remembers its placement"
+                    Click="OpenPlacementWindow_Click"
+                    Content="Open window" />
+            </StackPanel>
+        </controls:ControlExample>
     </StackPanel>
 </Page>
