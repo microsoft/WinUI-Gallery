@@ -25,7 +25,7 @@ namespace AppUIBasics.ControlPages
             await WebViewControl.EnsureCoreWebView2Async();
             if (WebViewControl.Source == null)
             {
-                WebViewControl.Source = new Uri("https://docs.microsoft.com/en-us/windows/uwp/design/controls-and-patterns/web-view");
+                WebViewControl.Source = new Uri("https://learn.microsoft.com/windows/apps/develop/ui/controls/webview2");
             }
         }
     }
