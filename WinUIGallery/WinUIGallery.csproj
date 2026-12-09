@@ -260,6 +260,8 @@
 
   <PropertyGroup>
     <NoWarn>$(NoWarn);8305</NoWarn>
+    <!-- Program.cs provides Main so that a second launch goes to the running instance. -->
+    <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
   </PropertyGroup>
 
   <PropertyGroup Condition="$(IsWinUIPrerelease) == 'True'">

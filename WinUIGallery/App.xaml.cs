@@ -31,6 +31,10 @@ namespace AppUIBasics
     {
         private bool _closePreparationInProgress;
         private bool _closePreparationCompleted;
+        // Completes when OnLaunched has shown the first page. Activations redirected from other
+        // processes wait for it, and then for each other (see OnRedirectedActivation).
+        private readonly TaskCompletionSource _launched = new TaskCompletionSource();
+        private Task _activation;
 
         /// <summary>
         /// Initializes the singleton Application object.  This is the first line of authored code
@@ -39,6 +43,7 @@ namespace AppUIBasics
         public App()
         {
             this.InitializeComponent();
+            _activation = _launched.Task;
             
 
             if (ApiInformation.IsApiContractPresent("Windows.Foundation.UniversalApiContract", 6))
@@ -93,7 +98,14 @@ namespace AppUIBasics
             global::AppUIBasics.App.MainWindow.ExtendsContentIntoTitleBar = true;
 
             var activation = Microsoft.Windows.AppLifecycle.AppInstance.GetCurrent().GetActivatedEventArgs();
-            await EnsureWindow((IActivatedEventArgs)activation.Data);
+            try
+            {
+                await EnsureWindow(ActivationInfo.From((IActivatedEventArgs)activation.Data));
+            }
+            finally
+            {
+                _launched.TrySetResult();
+            }
         }
 
         private void DebugSettings_BindingFailed(object sender, BindingFailedEventArgs e)
@@ -101,7 +113,21 @@ namespace AppUIBasics
             
         }
 
-        private async Task EnsureWindow(IActivatedEventArgs args)
+        /// <summary>
+        /// What EnsureWindow needs from an activation. A redirected activation is copied into this as soon as it
+        /// arrives (see Program.cs): its arguments belong to the process that redirected it, which exits right
+        /// after, and reading them later fails with RPC_S_SERVER_UNAVAILABLE.
+        /// </summary>
+        internal sealed record ActivationInfo(ActivationKind Kind, ApplicationExecutionState PreviousExecutionState, string Arguments, Uri Uri)
+        {
+            internal static ActivationInfo From(IActivatedEventArgs args) => new(
+                args.Kind,
+                args.PreviousExecutionState,
+                (args as ILaunchActivatedEventArgs)?.Arguments,
+                (args as IProtocolActivatedEventArgs)?.Uri);
+        }
+
+        private async Task EnsureWindow(ActivationInfo args)
         {
             // No matter what our destination is, we're going to need control data loaded - let's knock that out now.
             // We'll never need to do this again.
@@ -135,7 +161,7 @@ namespace AppUIBasics
 
             if (args.Kind == ActivationKind.Launch)
             {
-                targetPageArguments = ((ILaunchActivatedEventArgs)args).Arguments;
+                targetPageArguments = args.Arguments;
             }
             else if (args.Kind == ActivationKind.Protocol)
             {
@@ -143,7 +169,7 @@ namespace AppUIBasics
 
                 string targetId = string.Empty;
 
-                switch (((IProtocolActivatedEventArgs)args).Uri?.AbsoluteUri)
+                switch (args.Uri?.AbsoluteUri)
                 {
                     case string s when IsMatching(s, "(/*)category/(.*)"):
                         targetId = match.Groups[2]?.ToString();
@@ -192,6 +218,35 @@ namespace AppUIBasics
 
             // Ensure the current window is active
             global::AppUIBasics.App.MainWindow.Activate();
+        }
+
+        /// <summary>
+        /// Handles a launch or winui2gallery: link that another process passed to this one (see Program.cs).
+        /// UWP raised OnLaunched or OnActivated in the running instance for these.
+        /// </summary>
+        internal async void OnRedirectedActivation(ActivationInfo activation)
+        {
+            // Handle one activation at a time, after start-up has finished. EnsureWindow is not safe to
+            // run twice at once: both runs would load the control data and add every group twice.
+            Task previous = _activation;
+            var current = new TaskCompletionSource();
+            _activation = current.Task;
+            try
+            {
+                await previous;
+
+                if (MainWindow?.AppWindow.Presenter is Microsoft.UI.Windowing.OverlappedPresenter presenter
+                    && presenter.State == Microsoft.UI.Windowing.OverlappedPresenterState.Minimized)
+                {
+                    presenter.Restore();
+                }
+
+                await EnsureWindow(activation);
+            }
+            finally
+            {
+                current.SetResult();
+            }
         }
 
         private static void UpdateNavigationBasedOnSelectedPage(Frame rootFrame)
@@ -281,6 +336,8 @@ namespace AppUIBasics
             }
 
             _closePreparationCompleted = true;
+            // From here on, a new launch starts a new instance instead of being sent to this closing one.
+            Microsoft.Windows.AppLifecycle.AppInstance.GetCurrent().UnregisterKey();
             MainWindow.Close();
         }
 
