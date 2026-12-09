@@ -9,11 +9,10 @@ using Windows.Foundation.Metadata;
 using Windows.System;
 using Windows.UI.Core;
 using Windows.UI.ViewManagement;
-using Windows.UI.Xaml;
-using Windows.UI.Xaml.Controls;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Windows.UI.Xaml.Navigation;
+using Microsoft.UI.Xaml.Input;
+using Microsoft.UI.Xaml.Navigation;
 using AppUIBasics.Common;
 
 namespace AppUIBasics.Helper
@@ -41,13 +40,13 @@ namespace AppUIBasics.Helper
     ///
     ///     private void navigationHelper_LoadState(object sender, LoadStateEventArgs e)
     ///     { }
-    ///     private void navigationHelper_SaveState(object sender, LoadStateEventArgs e)
+    ///     private void navigationHelper_SaveState(object sender, SaveStateEventArgs e)
     ///     { }
     /// </code>
     ///
     /// 2) Register the page to call into the NavigationManager whenever the page participates
-    ///     in navigation by overriding the <see cref="Windows.UI.Xaml.Controls.Page.OnNavigatedTo"/>
-    ///     and <see cref="Windows.UI.Xaml.Controls.Page.OnNavigatedFrom"/> events.
+    ///     in navigation by overriding the <see cref="Microsoft.UI.Xaml.Controls.Page.OnNavigatedTo"/>
+    ///     and <see cref="Microsoft.UI.Xaml.Controls.Page.OnNavigatedFrom"/> events.
     /// <code>
     ///     protected override void OnNavigatedTo(NavigationEventArgs e)
     ///     {
@@ -151,17 +150,16 @@ namespace AppUIBasics.Helper
     /// <summary>
     /// RootFrameNavigationHelper registers for standard mouse and keyboard
     /// shortcuts used to go back and forward. There should be only one
-    /// RootFrameNavigationHelper per view, and it should be associated with the
-    /// root frame.
+    /// RootFrameNavigationHelper per window, associated with its root frame and content.
     /// </summary>
     /// <example>
     /// To make use of RootFrameNavigationHelper, create an instance of the
-    /// RootNavigationHelper such as in the constructor of your root page.
+    /// RootFrameNavigationHelper such as in the constructor of your root page.
     /// <code>
     ///     public MyRootPage()
     ///     {
     ///         this.InitializeComponent();
-    ///         this.rootNavigationHelper = new RootNavigationHelper(MyFrame);
+    ///         this.rootNavigationHelper = new RootFrameNavigationHelper(MyFrame, MyNavigationView, this);
     ///     }
     /// </code>
     /// </example>
@@ -169,15 +167,15 @@ namespace AppUIBasics.Helper
     public class RootFrameNavigationHelper
     {
         private Frame Frame { get; set; }
-        SystemNavigationManager systemNavigationManager;
         private Microsoft.UI.Xaml.Controls.NavigationView CurrentNavView { get; set; }
+        private readonly UIElement root;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="RootNavigationHelper"/> class.
+        /// Initializes a new instance of the <see cref="RootFrameNavigationHelper"/> class.
         /// </summary>
         /// <param name="rootFrame">A reference to the top-level frame.
         /// This reference allows for frame manipulation and to register navigation handlers.</param>
-        public RootFrameNavigationHelper(Frame rootFrame, Microsoft.UI.Xaml.Controls.NavigationView currentNavView)
+        public RootFrameNavigationHelper(Frame rootFrame, Microsoft.UI.Xaml.Controls.NavigationView currentNavView, UIElement root)
         {
             this.Frame = rootFrame;
             this.Frame.Navigated += (s, e) =>
@@ -186,23 +184,23 @@ namespace AppUIBasics.Helper
                 UpdateBackButton();
             };
             this.CurrentNavView = currentNavView;
+            this.root = root;
 
-            // Handle keyboard and mouse navigation requests
-            this.systemNavigationManager = SystemNavigationManager.GetForCurrentView();
-            systemNavigationManager.BackRequested += SystemNavigationManager_BackRequested;
+            CurrentNavView.BackRequested += NavView_BackRequested;
 
-            // must register back requested on navview
-            if (ApiInformation.IsApiContractPresent("Windows.Foundation.UniversalApiContract", 6))
-            {
-                CurrentNavView.BackRequested += NavView_BackRequested;
-            }
-
-            // Listen to the window directly so we will respond to hotkeys regardless
-            // of which element has focus.
-            Window.Current.CoreWindow.Dispatcher.AcceleratorKeyActivated +=
-                CoreDispatcher_AcceleratorKeyActivated;
-            Window.Current.CoreWindow.PointerPressed +=
-                this.CoreWindow_PointerPressed;
+            var back = new KeyboardAccelerator { Key = VirtualKey.GoBack };
+            var forward = new KeyboardAccelerator { Key = VirtualKey.GoForward };
+            var altLeft = new KeyboardAccelerator { Key = VirtualKey.Left, Modifiers = VirtualKeyModifiers.Menu };
+            var altRight = new KeyboardAccelerator { Key = VirtualKey.Right, Modifiers = VirtualKeyModifiers.Menu };
+            back.Invoked += CoreDispatcher_AcceleratorKeyActivated;
+            forward.Invoked += CoreDispatcher_AcceleratorKeyActivated;
+            altLeft.Invoked += CoreDispatcher_AcceleratorKeyActivated;
+            altRight.Invoked += CoreDispatcher_AcceleratorKeyActivated;
+            root.KeyboardAccelerators.Add(back);
+            root.KeyboardAccelerators.Add(forward);
+            root.KeyboardAccelerators.Add(altLeft);
+            root.KeyboardAccelerators.Add(altRight);
+            root.AddHandler(UIElement.PointerPressedEvent, new PointerEventHandler(CoreWindow_PointerPressed), true);
         }
 
         private void NavView_BackRequested(Microsoft.UI.Xaml.Controls.NavigationView sender, Microsoft.UI.Xaml.Controls.NavigationViewBackRequestedEventArgs args)
@@ -239,65 +237,33 @@ namespace AppUIBasics.Helper
             return navigated;
         }
 
-        private void SystemNavigationManager_BackRequested(object sender, BackRequestedEventArgs e)
-        {
-            if (!e.Handled)
-            {
-                e.Handled = TryGoBack();
-            }
-        }
-
         private void UpdateBackButton()
         {
-            if (ApiInformation.IsApiContractPresent("Windows.Foundation.UniversalApiContract", 6))
-            {
-                this.CurrentNavView.IsBackEnabled = this.Frame.CanGoBack ? true : false;
-            } else
-            {
-                systemNavigationManager.AppViewBackButtonVisibility = this.Frame.CanGoBack ? AppViewBackButtonVisibility.Visible : AppViewBackButtonVisibility.Collapsed;
-            }
-            
+            this.CurrentNavView.IsBackEnabled = this.Frame.CanGoBack ? true : false;
         }
 
-        /// <summary>
-        /// Invoked on every keystroke, including system keys such as Alt key combinations.
-        /// Used to detect keyboard navigation between pages even when the page itself
-        /// doesn't have focus.
-        /// </summary>
-        /// <param name="sender">Instance that triggered the event.</param>
-        /// <param name="e">Event data describing the conditions that led to the event.</param>
-        private void CoreDispatcher_AcceleratorKeyActivated(CoreDispatcher sender,
-            AcceleratorKeyEventArgs e)
+        private void CoreDispatcher_AcceleratorKeyActivated(KeyboardAccelerator sender,
+            KeyboardAcceleratorInvokedEventArgs e)
         {
-            var virtualKey = e.VirtualKey;
+            var virtualKey = sender.Key;
+            var downState = CoreVirtualKeyStates.Down;
+            bool menuKey = (Microsoft.UI.Input.InputKeyboardSource.GetKeyStateForCurrentThread(VirtualKey.Menu) & downState) == downState;
+            bool controlKey = (Microsoft.UI.Input.InputKeyboardSource.GetKeyStateForCurrentThread(VirtualKey.Control) & downState) == downState;
+            bool shiftKey = (Microsoft.UI.Input.InputKeyboardSource.GetKeyStateForCurrentThread(VirtualKey.Shift) & downState) == downState;
+            bool noModifiers = !menuKey && !controlKey && !shiftKey;
+            bool onlyAlt = menuKey && !controlKey && !shiftKey;
 
-            // Only investigate further when Left, Right, or the dedicated Previous or Next keys
-            // are pressed
-            if ((e.EventType == CoreAcceleratorKeyEventType.SystemKeyDown ||
-                e.EventType == CoreAcceleratorKeyEventType.KeyDown) &&
-                (virtualKey == VirtualKey.Left || virtualKey == VirtualKey.Right ||
-                (int)virtualKey == 166 || (int)virtualKey == 167))
+            if ((virtualKey == VirtualKey.GoBack && noModifiers) ||
+                (virtualKey == VirtualKey.Left && onlyAlt))
             {
-                var coreWindow = Window.Current.CoreWindow;
-                var downState = CoreVirtualKeyStates.Down;
-                bool menuKey = (coreWindow.GetKeyState(VirtualKey.Menu) & downState) == downState;
-                bool controlKey = (coreWindow.GetKeyState(VirtualKey.Control) & downState) == downState;
-                bool shiftKey = (coreWindow.GetKeyState(VirtualKey.Shift) & downState) == downState;
-                bool noModifiers = !menuKey && !controlKey && !shiftKey;
-                bool onlyAlt = menuKey && !controlKey && !shiftKey;
-
-                if (((int)virtualKey == 166 && noModifiers) ||
-                    (virtualKey == VirtualKey.Left && onlyAlt))
-                {
-                    // When the previous key or Alt+Left are pressed navigate back
-                    e.Handled = TryGoBack();
-                }
-                else if (((int)virtualKey == 167 && noModifiers) ||
-                    (virtualKey == VirtualKey.Right && onlyAlt))
-                {
-                    // When the next key or Alt+Right are pressed navigate forward
-                    e.Handled = TryGoForward();
-                }
+                TryGoBack();
+                e.Handled = true;
+            }
+            else if ((virtualKey == VirtualKey.GoForward && noModifiers) ||
+                (virtualKey == VirtualKey.Right && onlyAlt))
+            {
+                TryGoForward();
+                e.Handled = true;
             }
         }
 
@@ -308,10 +274,10 @@ namespace AppUIBasics.Helper
         /// </summary>
         /// <param name="sender">Instance that triggered the event.</param>
         /// <param name="e">Event data describing the conditions that led to the event.</param>
-        private void CoreWindow_PointerPressed(CoreWindow sender,
-            PointerEventArgs e)
+        private void CoreWindow_PointerPressed(object sender,
+            PointerRoutedEventArgs e)
         {
-            var properties = e.CurrentPoint.Properties;
+            var properties = e.GetCurrentPoint(root).Properties;
 
             // Ignore button chords with the left, right, and middle buttons
             if (properties.IsLeftButtonPressed || properties.IsRightButtonPressed ||
@@ -379,7 +345,7 @@ namespace AppUIBasics.Helper
     public class SaveStateEventArgs : EventArgs
     {
         /// <summary>
-        /// An empty dictionary to be populated with serializable state.
+        /// A dictionary of state to be populated by the SaveState event handler.
         /// </summary>
         public Dictionary<string, object> PageState { get; private set; }
 
@@ -388,7 +354,6 @@ namespace AppUIBasics.Helper
         /// </summary>
         /// <param name="pageState">An empty dictionary to be populated with serializable state.</param>
         public SaveStateEventArgs(Dictionary<string, object> pageState)
-            : base()
         {
             this.PageState = pageState;
         }

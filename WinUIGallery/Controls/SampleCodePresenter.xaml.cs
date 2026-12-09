@@ -19,9 +19,9 @@ using Windows.ApplicationModel.DataTransfer;
 using Windows.Storage;
 using Windows.System;
 using Windows.UI.Core;
-using Windows.UI.Xaml;
-using Windows.UI.Xaml.Controls;
-using Windows.UI.Xaml.Media;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Media;
 
 namespace AppUIBasics.Controls
 {
@@ -246,9 +246,9 @@ namespace AppUIBasics.Controls
             VisualStateManager.GoToState(this, "ConfirmationDialogVisible", false);
 
             // Automatically close teachingtip after 1 seconds
-            if (DispatcherQueue.GetForCurrentThread() != null)
+            if (Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread() != null)
             {
-                DispatcherQueue.GetForCurrentThread().TryEnqueue(async () =>
+                Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread().TryEnqueue(async () =>
                 {
                     await Task.Delay(1000);
                     VisualStateManager.GoToState(this, "ConfirmationDialogHidden", false);

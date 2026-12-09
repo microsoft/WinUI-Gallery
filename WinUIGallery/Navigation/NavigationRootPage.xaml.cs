@@ -20,11 +20,11 @@ using Windows.Foundation.Metadata;
 using Windows.Gaming.Input;
 using Windows.System;
 using Windows.System.Profile;
-using Windows.UI.Xaml;
-using Windows.UI.Xaml.Automation;
-using Windows.UI.Xaml.Controls;
-using Windows.UI.Xaml.Input;
-using Windows.UI.Xaml.Navigation;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Input;
+using Microsoft.UI.Xaml.Navigation;
 using muxc = Microsoft.UI.Xaml.Controls;
 
 namespace AppUIBasics
@@ -75,7 +75,7 @@ namespace AppUIBasics
             // by https://github.com/microsoft/microsoft-ui-xaml/pull/2271
             NavigationViewControl.PaneDisplayMode = muxc.NavigationViewPaneDisplayMode.Left;
 
-            _navHelper = new RootFrameNavigationHelper(rootFrame, NavigationViewControl);
+            _navHelper = new RootFrameNavigationHelper(rootFrame, NavigationViewControl, this);
 
             SetDeviceFamily();
             AddNavigationMenuItems();
@@ -85,7 +85,7 @@ namespace AppUIBasics
             this.GotFocus += (object sender, RoutedEventArgs e) =>
             {
                 // helpful for debugging focus problems w/ keyboard & gamepad
-                if (FocusManager.GetFocusedElement() is FrameworkElement focus)
+                if (FocusManager.GetFocusedElement(this.XamlRoot) is FrameworkElement focus)
                 {
                     Debug.WriteLine("got focus: " + focus.Name + " (" + focus.GetType().ToString() + ")");
                 }
@@ -94,9 +94,23 @@ namespace AppUIBasics
             Gamepad.GamepadAdded += OnGamepadAdded;
             Gamepad.GamepadRemoved += OnGamepadRemoved;
 
-            Window.Current.SetTitleBar(AppTitleBar);
+            global::AppUIBasics.App.MainWindow.SetTitleBar(AppTitleBar);
 
-            CoreApplication.GetCurrentView().TitleBar.LayoutMetricsChanged += (s, e) => UpdateAppTitle(s);
+            AppTitleBar.Loaded += (s, e) => UpdateAppTitle();
+            AppTitleBar.SizeChanged += (s, e) =>
+            {
+                if (AppTitleBar.XamlRoot != null)
+                {
+                    UpdateAppTitle();
+                }
+            };
+            global::AppUIBasics.App.MainWindow.AppWindow.Changed += (s, e) =>
+            {
+                if (AppTitleBar.XamlRoot != null)
+                {
+                    UpdateAppTitle();
+                }
+            };
 
             _isKeyboardConnected = Convert.ToBoolean(new KeyboardCapabilities().KeyboardPresent);
 
@@ -116,11 +130,12 @@ namespace AppUIBasics
             NavigationRootPage.Current.AppTitleBar.Visibility = navigationView.PaneDisplayMode == muxc.NavigationViewPaneDisplayMode.Top ? Visibility.Collapsed : Visibility.Visible;
         }
 
-        void UpdateAppTitle(CoreApplicationViewTitleBar coreTitleBar)
+        void UpdateAppTitle()
         {
             //ensure the custom title bar does not overlap window caption controls
             Thickness currMargin = AppTitleBar.Margin;
-            AppTitleBar.Margin = new Thickness(currMargin.Left, currMargin.Top, coreTitleBar.SystemOverlayRightInset, currMargin.Bottom);
+            var titleBar = global::AppUIBasics.App.MainWindow.AppWindow.TitleBar;
+            AppTitleBar.Margin = new Thickness(currMargin.Left, currMargin.Top, titleBar.RightInset / AppTitleBar.XamlRoot.RasterizationScale, currMargin.Bottom);
         }
 
         public string GetAppTitleFromSystem()
@@ -162,9 +177,9 @@ namespace AppUIBasics
             {
                 var itemGroup = new Microsoft.UI.Xaml.Controls.NavigationViewItem() { Content = group.Title, Tag = group.UniqueId, DataContext = group, Icon = GetIcon(group.ImageIconPath) };
 
-                var groupMenuFlyoutItem = new MenuFlyoutItem() { Text = $"Copy Link to {group.Title} Samples", Icon = new FontIcon() { Glyph = "\uE8C8" }, Tag = group };
-                groupMenuFlyoutItem.Click += this.OnMenuFlyoutItemClick;
-                itemGroup.ContextFlyout = new MenuFlyout() { Items = { groupMenuFlyoutItem } };
+                var itemGroupMenuFlyoutItem = new MenuFlyoutItem() { Text = $"Copy Link to {group.Title} Samples", Icon = new FontIcon() { Glyph = "\uE8C8" }, Tag = group };
+                itemGroupMenuFlyoutItem.Click += this.OnMenuFlyoutItemClick;
+                itemGroup.ContextFlyout = new MenuFlyout() { Items = { itemGroupMenuFlyoutItem } };
 
                 AutomationProperties.SetName(itemGroup, group.Title);
 
@@ -177,6 +192,7 @@ namespace AppUIBasics
                     itemInGroup.ContextFlyout = new MenuFlyout() { Items = { itemInGroupMenuFlyoutItem } };
 
                     itemGroup.MenuItems.Add(itemInGroup);
+
                     AutomationProperties.SetName(itemInGroup, item.Title);
                 }
 
@@ -347,7 +363,7 @@ namespace AppUIBasics
                     var matchingItems = group.Items.Where(
                         item =>
                         {
-                            // Idea: check for every word entered (separated by space) if it is in the name, 
+                            // Idea: check for every word entered (separated by space) if it is in the name,
                             // e.g. for query "split button" the only result should "SplitButton" since its the only query to contain "split" and "button"
                             // If any of the sub tokens is not in the string, we ignore the item. So the search gets more precise with more words
                             bool flag = true;

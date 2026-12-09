@@ -2,7 +2,7 @@ using System;
 using Windows.Storage;
 using Windows.UI;
 using Windows.UI.ViewManagement;
-using Windows.UI.Xaml;
+using Microsoft.UI.Xaml;
 
 namespace AppUIBasics.Helper
 {
@@ -23,7 +23,7 @@ namespace AppUIBasics.Helper
         {
             get
             {
-                if (Window.Current.Content is FrameworkElement rootElement)
+                if (global::AppUIBasics.App.MainWindow.Content is FrameworkElement rootElement)
                 {
                     if (rootElement.RequestedTheme != ElementTheme.Default)
                     {
@@ -42,7 +42,7 @@ namespace AppUIBasics.Helper
         {
             get
             {
-                if (Window.Current.Content is FrameworkElement rootElement)
+                if (global::AppUIBasics.App.MainWindow.Content is FrameworkElement rootElement)
                 {
                     return rootElement.RequestedTheme;
                 }
@@ -51,7 +51,7 @@ namespace AppUIBasics.Helper
             }
             set
             {
-                if (Window.Current.Content is FrameworkElement rootElement)
+                if (global::AppUIBasics.App.MainWindow.Content is FrameworkElement rootElement)
                 {
                     rootElement.RequestedTheme = value;
                 }
@@ -64,7 +64,7 @@ namespace AppUIBasics.Helper
         public static void Initialize()
         {
             // Save reference as this might be null when the user is in another app
-            CurrentApplicationWindow = Window.Current;
+            CurrentApplicationWindow = global::AppUIBasics.App.MainWindow;
             string savedTheme = ApplicationData.Current.LocalSettings.Values[SelectedAppThemeKey]?.ToString();
 
             if (savedTheme != null)
@@ -83,7 +83,7 @@ namespace AppUIBasics.Helper
             if (CurrentApplicationWindow != null)
             {
                 // Dispatch on UI thread so that we have a current appbar to access and change
-                CurrentApplicationWindow.Dispatcher.RunAsync(Windows.UI.Core.CoreDispatcherPriority.High, () =>
+                CurrentApplicationWindow.DispatcherQueue.TryEnqueue(global::Microsoft.UI.Dispatching.DispatcherQueuePriority.High, () =>
                         {
                             UpdateSystemCaptionButtonColors();
                         });
@@ -101,15 +101,15 @@ namespace AppUIBasics.Helper
 
         public static void UpdateSystemCaptionButtonColors()
         {
-            ApplicationViewTitleBar titleBar = ApplicationView.GetForCurrentView().TitleBar;
+            global::Microsoft.UI.Windowing.AppWindowTitleBar titleBar = (CurrentApplicationWindow).AppWindow.TitleBar;
 
             if (ThemeHelper.IsDarkTheme())
             {
-                titleBar.ButtonForegroundColor = Colors.White;
+                titleBar.ButtonForegroundColor = Microsoft.UI.Colors.White;
             }
             else
             {
-                titleBar.ButtonForegroundColor = Colors.Black;
+                titleBar.ButtonForegroundColor = Microsoft.UI.Colors.Black;
             }
         }
     }

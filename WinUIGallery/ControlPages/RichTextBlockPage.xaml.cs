@@ -8,9 +8,9 @@
 //
 //*********************************************************
 using Windows.UI;
-using Windows.UI.Xaml.Controls;
-using Windows.UI.Xaml.Documents;
-using Windows.UI.Xaml.Media;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Documents;
+using Microsoft.UI.Xaml.Media;
 
 namespace AppUIBasics.ControlPages
 {
@@ -26,17 +26,17 @@ namespace AppUIBasics.ControlPages
         {
             // Get color to use
             var selectedItem = (sender as ComboBox).SelectedItem as ComboBoxItem;
-            var color = Colors.Yellow;
+            var color = Microsoft.UI.Colors.Yellow;
             switch (selectedItem.Content as string)
             {
                 case "Yellow":
-                    color = Colors.Yellow;
+                    color = Microsoft.UI.Colors.Yellow;
                     break;
                 case "Red":
-                    color = Colors.Red;
+                    color = Microsoft.UI.Colors.Red;
                     break;
                 case "Blue":
-                    color = Colors.Blue;
+                    color = Microsoft.UI.Colors.Blue;
                     break;
             }
 

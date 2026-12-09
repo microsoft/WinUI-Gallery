@@ -15,17 +15,17 @@ using Windows.Storage.Pickers;
 using Windows.Storage.Provider;
 using Windows.UI;
 using Windows.UI.Text;
-using Windows.UI.Xaml;
-using Windows.UI.Xaml.Controls;
-using Windows.UI.Xaml.Input;
-using Windows.UI.Xaml.Media;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Input;
+using Microsoft.UI.Xaml.Media;
 using muxc = Microsoft.UI.Xaml.Controls;
 
 namespace AppUIBasics.ControlPages
 {
     public sealed partial class RichEditBoxPage : Page
     {
-        private Color currentColor = Colors.Green;
+        private Color currentColor = Microsoft.UI.Colors.Green;
 
         public RichEditBoxPage()
         {
@@ -61,13 +61,13 @@ namespace AppUIBasics.ControlPages
         private async void OpenButton_Click(object sender, RoutedEventArgs e)
         {
             // Open a text file.
-            Windows.Storage.Pickers.FileOpenPicker open = new Windows.Storage.Pickers.FileOpenPicker
+            global::Microsoft.Windows.Storage.Pickers.FileOpenPicker open = new global::Microsoft.Windows.Storage.Pickers.FileOpenPicker(this.XamlRoot.ContentIslandEnvironment.AppWindowId)
             {
-                SuggestedStartLocation = Windows.Storage.Pickers.PickerLocationId.DocumentsLibrary
+                SuggestedStartLocation = global::Microsoft.Windows.Storage.Pickers.PickerLocationId.DocumentsLibrary
             };
             open.FileTypeFilter.Add(".rtf");
 
-            Windows.Storage.StorageFile file = await open.PickSingleFileAsync();
+            Windows.Storage.StorageFile file = ((await open.PickSingleFileAsync()) is { } openPicked ? await global::Windows.Storage.StorageFile.GetFileFromPathAsync(openPicked.Path) : null);
 
             if (file != null)
             {
@@ -75,16 +75,16 @@ namespace AppUIBasics.ControlPages
                     await file.OpenAsync(Windows.Storage.FileAccessMode.Read))
                 {
                     // Load the file into the Document property of the RichEditBox.
-                    editor.Document.LoadFromStream(Windows.UI.Text.TextSetOptions.FormatRtf, randAccStream);
+                    editor.Document.LoadFromStream(Microsoft.UI.Text.TextSetOptions.FormatRtf, randAccStream);
                 }
             }
         }
 
         private async void SaveButton_Click(object sender, RoutedEventArgs e)
         {
-            FileSavePicker savePicker = new FileSavePicker
+            global::Microsoft.Windows.Storage.Pickers.FileSavePicker savePicker = new global::Microsoft.Windows.Storage.Pickers.FileSavePicker(this.XamlRoot.ContentIslandEnvironment.AppWindowId)
             {
-                SuggestedStartLocation = PickerLocationId.DocumentsLibrary
+                SuggestedStartLocation = global::Microsoft.Windows.Storage.Pickers.PickerLocationId.DocumentsLibrary
             };
 
             // Dropdown of file types the user can save the file as
@@ -93,7 +93,7 @@ namespace AppUIBasics.ControlPages
             // Default file name if the user does not type one in or select a file to replace
             savePicker.SuggestedFileName = "New Document";
 
-            StorageFile file = await savePicker.PickSaveFileAsync();
+            StorageFile file = ((await savePicker.PickSaveFileAsync()) is { } savePickerPicked ? await (await global::Windows.Storage.StorageFolder.GetFolderFromPathAsync(global::System.IO.Path.GetDirectoryName(savePickerPicked.Path))).CreateFileAsync(global::System.IO.Path.GetFileName(savePickerPicked.Path), global::Windows.Storage.CreationCollisionOption.OpenIfExists) : null);
             if (file != null)
             {
                 // Prevent updates to the remote version of the file until we 
@@ -103,7 +103,7 @@ namespace AppUIBasics.ControlPages
                 using (Windows.Storage.Streams.IRandomAccessStream randAccStream =
                     await file.OpenAsync(Windows.Storage.FileAccessMode.ReadWrite))
                 {
-                    editor.Document.SaveToStream(Windows.UI.Text.TextGetOptions.FormatRtf, randAccStream);
+                    editor.Document.SaveToStream(Microsoft.UI.Text.TextGetOptions.FormatRtf, randAccStream);
                 }
 
                 // Let Windows know that we're finished changing the file so the 
@@ -113,6 +113,7 @@ namespace AppUIBasics.ControlPages
                 {
                     Windows.UI.Popups.MessageDialog errorBox =
                         new Windows.UI.Popups.MessageDialog("File " + file.Name + " couldn't be saved.");
+                    global::WinRT.Interop.InitializeWithWindow.Initialize(errorBox, global::Microsoft.UI.Win32Interop.GetWindowFromWindowId(this.XamlRoot.ContentIslandEnvironment.AppWindowId));
                     await errorBox.ShowAsync();
                 }
             }
@@ -120,25 +121,25 @@ namespace AppUIBasics.ControlPages
 
         private void BoldButton_Click(object sender, RoutedEventArgs e)
         {
-            editor.Document.Selection.CharacterFormat.Bold = FormatEffect.Toggle;
+            editor.Document.Selection.CharacterFormat.Bold = Microsoft.UI.Text.FormatEffect.Toggle;
         }
 
         private void ItalicButton_Click(object sender, RoutedEventArgs e)
         {
-            editor.Document.Selection.CharacterFormat.Italic = FormatEffect.Toggle;
+            editor.Document.Selection.CharacterFormat.Italic = Microsoft.UI.Text.FormatEffect.Toggle;
         }
 
         private void ColorButton_Click(object sender, RoutedEventArgs e)
         {
             // Extract the color of the button that was clicked.
             Button clickedColor = (Button)sender;
-            var rectangle = (Windows.UI.Xaml.Shapes.Rectangle)clickedColor.Content;
-            var color = ((Windows.UI.Xaml.Media.SolidColorBrush)rectangle.Fill).Color;
+            var rectangle = (Microsoft.UI.Xaml.Shapes.Rectangle)clickedColor.Content;
+            var color = ((Microsoft.UI.Xaml.Media.SolidColorBrush)rectangle.Fill).Color;
 
             editor.Document.Selection.CharacterFormat.ForegroundColor = color;
 
             fontColorButton.Flyout.Hide();
-            editor.Focus(Windows.UI.Xaml.FocusState.Keyboard);
+            editor.Focus(Microsoft.UI.Xaml.FocusState.Keyboard);
             currentColor = color;
         }
 
@@ -152,8 +153,8 @@ namespace AppUIBasics.ControlPages
             string textToFind = findBox.Text;
             if (textToFind != null)
             {
-                ITextRange searchRange = editor.Document.GetRange(0, 0);
-                while (searchRange.FindText(textToFind, TextConstants.MaxUnitCount, FindOptions.None) > 0)
+                Microsoft.UI.Text.ITextRange searchRange = editor.Document.GetRange(0, 0);
+                while (searchRange.FindText(textToFind, TextConstants.MaxUnitCount, Microsoft.UI.Text.FindOptions.None) > 0)
                 {
                     searchRange.CharacterFormat.BackgroundColor = highlightBackgroundColor;
                     searchRange.CharacterFormat.ForegroundColor = highlightForegroundColor;
@@ -163,7 +164,7 @@ namespace AppUIBasics.ControlPages
 
         private void FindBoxRemoveHighlights()
         {
-            ITextRange documentRange = editor.Document.GetRange(0, TextConstants.MaxUnitCount);
+            Microsoft.UI.Text.ITextRange documentRange = editor.Document.GetRange(0, TextConstants.MaxUnitCount);
             SolidColorBrush defaultBackground = editor.Background as SolidColorBrush;
             SolidColorBrush defaultForeground = editor.Foreground as SolidColorBrush;
 
@@ -173,10 +174,10 @@ namespace AppUIBasics.ControlPages
 
         private void Editor_GotFocus(object sender, RoutedEventArgs e)
         {
-            editor.Document.GetText(TextGetOptions.UseCrlf, out string currentRawText);
+            editor.Document.GetText(Microsoft.UI.Text.TextGetOptions.UseCrlf, out string currentRawText);
             
             // reset colors to correct defaults for Focused state
-            ITextRange documentRange = editor.Document.GetRange(0, TextConstants.MaxUnitCount);
+            Microsoft.UI.Text.ITextRange documentRange = editor.Document.GetRange(0, TextConstants.MaxUnitCount);
             SolidColorBrush background = (SolidColorBrush)App.Current.Resources["TextControlBackgroundFocused"];
 
             if (background != null)

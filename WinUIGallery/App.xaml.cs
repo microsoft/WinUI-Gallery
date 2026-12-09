@@ -15,14 +15,12 @@ using System.Threading.Tasks;
 using AppUIBasics.Common;
 using AppUIBasics.Data;
 using AppUIBasics.Helper;
-using Windows.ApplicationModel;
 using Windows.ApplicationModel.Activation;
-using Windows.ApplicationModel.Core;
 using Windows.Foundation.Metadata;
 using Windows.System.Profile;
-using Windows.UI.Xaml;
-using Windows.UI.Xaml.Controls;
-using Windows.UI.Xaml.Navigation;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Navigation;
 
 namespace AppUIBasics
 {
@@ -31,7 +29,9 @@ namespace AppUIBasics
     /// </summary>
     sealed partial class App : Application
     {
-        
+        private bool _closePreparationInProgress;
+        private bool _closePreparationCompleted;
+
         /// <summary>
         /// Initializes the singleton Application object.  This is the first line of authored code
         /// executed, and as such is the logical equivalent of main() or WinMain().
@@ -39,9 +39,7 @@ namespace AppUIBasics
         public App()
         {
             this.InitializeComponent();
-            this.Suspending += OnSuspending;
-            this.Resuming += App_Resuming;
-            this.RequiresPointerMode = ApplicationRequiresPointerMode.WhenRequested;
+            
 
             if (ApiInformation.IsApiContractPresent("Windows.Foundation.UniversalApiContract", 6))
             {
@@ -68,36 +66,18 @@ namespace AppUIBasics
             return (TEnum)Enum.Parse(typeof(TEnum), text);
         }
 
-        private async void App_Resuming(object sender, object e)
-        {
-            // We are being resumed, so lets restore our state!
-            try
-            {
-                await SuspensionManager.RestoreAsync();
-            }
-            finally
-            {
-                switch (NavigationRootPage.RootFrame?.Content)
-                {
-                    case ItemPage itemPage:
-                        itemPage.SetInitialVisuals();
-                        break;
-                    case NewControlsPage _:
-                    case AllControlsPage _:
-                        NavigationRootPage.Current.NavigationView.AlwaysShowHeader = false;
-                        break;
-                }
-            }
-
-        }
-
         /// <summary>
-        /// Invoked when the application is launched normally by the end user.  Other entry points
-        /// will be used such as when the application is launched to open a specific file.
+        /// Invoked when the application starts, including protocol and file activation.
         /// </summary>
-        /// <param name="e">Details about the launch request and process.</param>
-        protected override async void OnLaunched(LaunchActivatedEventArgs args)
+        /// <param name="args">Details about the launch request and process.</param>
+        protected override async void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
         {
+            if (MainWindow == null)
+            {
+                MainWindow = new global::Microsoft.UI.Xaml.Window();
+                MainWindow.Title = global::Windows.ApplicationModel.Package.Current.DisplayName;
+                MainWindow.AppWindow.Closing += MainWindow_Closing;
+            }
 #if DEBUG
             //if (System.Diagnostics.Debugger.IsAttached)
             //{
@@ -110,21 +90,15 @@ namespace AppUIBasics
             }
 #endif
             //draw into the title bar
-            CoreApplication.GetCurrentView().TitleBar.ExtendViewIntoTitleBar = true;
-            
-            await EnsureWindow(args);
+            global::AppUIBasics.App.MainWindow.ExtendsContentIntoTitleBar = true;
+
+            var activation = Microsoft.Windows.AppLifecycle.AppInstance.GetCurrent().GetActivatedEventArgs();
+            await EnsureWindow((IActivatedEventArgs)activation.Data);
         }
 
         private void DebugSettings_BindingFailed(object sender, BindingFailedEventArgs e)
         {
             
-        }
-
-        protected async override void OnActivated(IActivatedEventArgs args)
-        {
-            await EnsureWindow(args);
-
-            base.OnActivated(args);
         }
 
         private async Task EnsureWindow(IActivatedEventArgs args)
@@ -150,7 +124,7 @@ namespace AppUIBasics
                     //Assume there is no state and continue
                 }
 
-                Window.Current.Activate();
+                global::AppUIBasics.App.MainWindow.Activate();
 
                 UpdateNavigationBasedOnSelectedPage(rootFrame);
                 return;
@@ -161,7 +135,7 @@ namespace AppUIBasics
 
             if (args.Kind == ActivationKind.Launch)
             {
-                targetPageArguments = ((LaunchActivatedEventArgs)args).Arguments;
+                targetPageArguments = ((ILaunchActivatedEventArgs)args).Arguments;
             }
             else if (args.Kind == ActivationKind.Protocol)
             {
@@ -169,7 +143,7 @@ namespace AppUIBasics
 
                 string targetId = string.Empty;
 
-                switch (((ProtocolActivatedEventArgs)args).Uri?.AbsoluteUri)
+                switch (((IProtocolActivatedEventArgs)args).Uri?.AbsoluteUri)
                 {
                     case string s when IsMatching(s, "(/*)category/(.*)"):
                         targetId = match.Groups[2]?.ToString();
@@ -209,7 +183,7 @@ namespace AppUIBasics
 
             if (targetPageType == typeof(NewControlsPage))
             {
-                ((Microsoft.UI.Xaml.Controls.NavigationViewItem)((NavigationRootPage)Window.Current.Content).NavigationView.MenuItems[0]).IsSelected = true;
+                ((Microsoft.UI.Xaml.Controls.NavigationViewItem)((NavigationRootPage)global::AppUIBasics.App.MainWindow.Content).NavigationView.MenuItems[0]).IsSelected = true;
             }
             else if (targetPageType == typeof(ItemPage))
             {
@@ -217,7 +191,7 @@ namespace AppUIBasics
             }
 
             // Ensure the current window is active
-            Window.Current.Activate();
+            global::AppUIBasics.App.MainWindow.Activate();
         }
 
         private static void UpdateNavigationBasedOnSelectedPage(Frame rootFrame)
@@ -227,7 +201,7 @@ namespace AppUIBasics
             {
                 // We did, so bring the selected item back into view
                 string name = itemPage.Item.Title;
-                if (Window.Current.Content is NavigationRootPage nav)
+                if (global::AppUIBasics.App.MainWindow.Content is NavigationRootPage nav)
                 {
                     // Finally brings back into view the correct item.
                     // But first: Update page layout!
@@ -239,7 +213,7 @@ namespace AppUIBasics
         private Frame GetRootFrame()
         {
             Frame rootFrame;
-            if (!(Window.Current.Content is NavigationRootPage rootPage))
+            if (!(global::AppUIBasics.App.MainWindow.Content is NavigationRootPage rootPage))
             {
                 rootPage = new NavigationRootPage();
                 rootFrame = (Frame)rootPage.FindName("rootFrame");
@@ -251,7 +225,8 @@ namespace AppUIBasics
                 rootFrame.Language = Windows.Globalization.ApplicationLanguages.Languages[0];
                 rootFrame.NavigationFailed += OnNavigationFailed;
 
-                Window.Current.Content = rootPage;
+                global::AppUIBasics.App.MainWindow.Content = rootPage;
+                global::AppUIBasics.App.MainWindow.SystemBackdrop = new global::Microsoft.UI.Xaml.Media.MicaBackdrop();
             }
             else
             {
@@ -271,19 +246,44 @@ namespace AppUIBasics
             throw new Exception("Failed to load Page " + e.SourcePageType.FullName);
         }
 
-        /// <summary>
-        /// Invoked when application execution is being suspended.  Application state is saved
-        /// without knowing whether the application will be terminated or resumed with the contents
-        /// of memory still intact.
-        /// </summary>
-        /// <param name="sender">The source of the suspend request.</param>
-        /// <param name="e">Details about the suspend request.</param>
-        private async void OnSuspending(object sender, SuspendingEventArgs e)
+        private async Task PrepareForCloseAsync()
         {
-            var deferral = e.SuspendingOperation.GetDeferral();
             await SuspensionManager.SaveAsync();
             UpdateNavigationBasedOnSelectedPage(GetRootFrame());
-            deferral.Complete();
         }
+
+        private async void MainWindow_Closing(Microsoft.UI.Windowing.AppWindow sender, Microsoft.UI.Windowing.AppWindowClosingEventArgs args)
+        {
+            if (_closePreparationCompleted)
+            {
+                return;
+            }
+
+            args.Cancel = true;
+            if (_closePreparationInProgress)
+            {
+                return;
+            }
+
+            _closePreparationInProgress = true;
+            try
+            {
+                await PrepareForCloseAsync();
+            }
+            catch (Exception exception)
+            {
+                System.Diagnostics.Trace.TraceError("Primary window close preparation failed: {0}", exception);
+                return;
+            }
+            finally
+            {
+                _closePreparationInProgress = false;
+            }
+
+            _closePreparationCompleted = true;
+            MainWindow.Close();
+        }
+
+    public static global::Microsoft.UI.Xaml.Window MainWindow { get; private set; } = null!;
     }
 }

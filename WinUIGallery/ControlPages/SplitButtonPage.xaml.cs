@@ -1,21 +1,21 @@
 using Windows.UI;
-using Windows.UI.Xaml;
-using Windows.UI.Xaml.Controls;
-using Windows.UI.Xaml.Media;
-using Windows.UI.Xaml.Shapes;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Media;
+using Microsoft.UI.Xaml.Shapes;
 
 namespace AppUIBasics.ControlPages
 {
     public sealed partial class SplitButtonPage : Page
     {
-        private Color currentColor = Colors.Green;
+        private Color currentColor = Microsoft.UI.Colors.Green;
 
         public SplitButtonPage()
         {
             this.InitializeComponent();
 
             myRichEditBox.Document.Selection.CharacterFormat.ForegroundColor = currentColor;
-            myRichEditBox.Document.Selection.SetText(Windows.UI.Text.TextSetOptions.None,
+            myRichEditBox.Document.Selection.SetText(Microsoft.UI.Text.TextSetOptions.None,
                 "Lorem ipsum dolor sit amet, consectetur adipiscing elit, " +
                 "sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Tempor commodo ullamcorper a lacus.");
         }
@@ -28,7 +28,7 @@ namespace AppUIBasics.ControlPages
             CurrentColor.Background = new SolidColorBrush(color);
 
             myColorButton.Flyout.Hide();
-            myRichEditBox.Focus(Windows.UI.Xaml.FocusState.Keyboard);
+            myRichEditBox.Focus(Microsoft.UI.Xaml.FocusState.Keyboard);
             currentColor = color;
         }
 
@@ -39,7 +39,7 @@ namespace AppUIBasics.ControlPages
         private void myColorButton_Click(Microsoft.UI.Xaml.Controls.SplitButton sender, Microsoft.UI.Xaml.Controls.SplitButtonClickEventArgs args)
         {
             var border = (Border)sender.Content;
-            var color = ((Windows.UI.Xaml.Media.SolidColorBrush)border.Background).Color;
+            var color = ((Microsoft.UI.Xaml.Media.SolidColorBrush)border.Background).Color;
 
             myRichEditBox.Document.Selection.CharacterFormat.ForegroundColor = color;
             currentColor = color;

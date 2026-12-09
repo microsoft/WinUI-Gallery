@@ -1,13 +1,13 @@
 ﻿using Windows.UI.Text;
-using Windows.UI.Xaml;
-using Windows.UI.Xaml.Automation;
-using Windows.UI.Xaml.Controls;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
+using Microsoft.UI.Xaml.Controls;
 
 namespace AppUIBasics.ControlPages
 {
     public sealed partial class ToggleSplitButtonPage : Page
     {
-        private MarkerType _type = MarkerType.Bullet;
+        private Microsoft.UI.Text.MarkerType _type = Microsoft.UI.Text.MarkerType.Bullet;
         public ToggleSplitButtonPage()
         {
             this.InitializeComponent();
@@ -20,13 +20,13 @@ namespace AppUIBasics.ControlPages
 
             if (symbol.Symbol == Symbol.List)
             {
-                _type = MarkerType.Bullet;
+                _type = Microsoft.UI.Text.MarkerType.Bullet;
                 mySymbolIcon.Symbol = Symbol.List;
                 myListButton.SetValue(AutomationProperties.NameProperty, "Bullets");
             }
             else if (symbol.Symbol == Symbol.Bullets)
             {
-                _type = MarkerType.UppercaseRoman;
+                _type = Microsoft.UI.Text.MarkerType.UppercaseRoman;
                 mySymbolIcon.Symbol = Symbol.Bullets;
                 myListButton.SetValue(AutomationProperties.NameProperty, "Roman Numerals");
             }
@@ -47,7 +47,7 @@ namespace AppUIBasics.ControlPages
             else
             {
                 //remove bulleted list
-                myRichEditBox.Document.Selection.ParagraphFormat.ListType = MarkerType.None;
+                myRichEditBox.Document.Selection.ParagraphFormat.ListType = Microsoft.UI.Text.MarkerType.None;
             }
         }
     }

@@ -16,14 +16,13 @@ using System.Runtime.InteropServices.WindowsRuntime;
 using System.Threading.Tasks;
 using Windows.Foundation;
 using Windows.Foundation.Metadata;
-using Windows.Graphics.Display;
 using Windows.Graphics.Imaging;
 using Windows.Storage;
-using Windows.UI.Xaml;
-using Windows.UI.Xaml.Controls;
-using Windows.UI.Xaml.Markup;
-using Windows.UI.Xaml.Media;
-using Windows.UI.Xaml.Media.Imaging;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Markup;
+using Microsoft.UI.Xaml.Media;
+using Microsoft.UI.Xaml.Media.Imaging;
 using Windows.Media.AppRecording;
 using Windows.ApplicationModel.Core;
 using ColorCode;
@@ -230,6 +229,7 @@ namespace AppUIBasics
             // Using RTB doesn't capture popups; but in the non-delay case, that probably isn't necessary.
             // This method seems more robust than using AppRecordingManager and also will work on non-desktop devices.
 
+            var dpi = 96.0 * ControlPresenter.XamlRoot.RasterizationScale;
             RenderTargetBitmap rtb = new RenderTargetBitmap();
             await rtb.RenderAsync(ControlPresenter);
 
@@ -239,14 +239,13 @@ namespace AppUIBasics
             var file = await UIHelper.ScreenshotStorageFolder.CreateFileAsync(GetBestScreenshotName(), CreationCollisionOption.ReplaceExisting);
             using (var stream = await file.OpenAsync(FileAccessMode.ReadWrite))
             {
-                var displayInformation = DisplayInformation.GetForCurrentView();
                 var encoder = await BitmapEncoder.CreateAsync(BitmapEncoder.PngEncoderId, stream);
                 encoder.SetPixelData(BitmapPixelFormat.Bgra8,
                     BitmapAlphaMode.Premultiplied,
                     (uint)rtb.PixelWidth,
                     (uint)rtb.PixelHeight,
-                    displayInformation.RawDpiX,
-                    displayInformation.RawDpiY,
+                    dpi,
+                    dpi,
                     pixels);
 
                 await encoder.FlushAsync();
@@ -292,10 +291,10 @@ namespace AppUIBasics
                             var decoder = await BitmapDecoder.CreateAsync(stream);
 
                             // Find the control in the picture
-                            GeneralTransform t = ControlPresenter.TransformToVisual(Window.Current.Content);
+                            GeneralTransform t = ControlPresenter.TransformToVisual(global::AppUIBasics.App.MainWindow.Content);
                             Point pos = t.TransformPoint(new Point(0, 0));
 ;
-                            if (!CoreApplication.GetCurrentView().TitleBar.ExtendViewIntoTitleBar)
+                            if (!global::AppUIBasics.App.MainWindow.ExtendsContentIntoTitleBar)
                             {
                                 // Add the height of the title bar, which I really wish was programmatically available anywhere.
                                 pos.Y += 32.0;
@@ -378,7 +377,7 @@ namespace AppUIBasics
             ControlPaddingBox.Text = ControlPresenter.Padding.ToString();
         }
 
-        private void ControlPaddingBox_KeyUp(object sender, Windows.UI.Xaml.Input.KeyRoutedEventArgs e)
+        private void ControlPaddingBox_KeyUp(object sender, Microsoft.UI.Xaml.Input.KeyRoutedEventArgs e)
         {
             if (e.Key == Windows.System.VirtualKey.Enter && !String.IsNullOrWhiteSpace(ControlPaddingBox.Text))
             {

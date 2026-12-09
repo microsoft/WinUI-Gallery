@@ -11,10 +11,10 @@ using System;
 using Windows.Foundation.Metadata;
 using Windows.UI;
 using Windows.UI.ViewManagement;
-using Windows.UI.Xaml;
-using Windows.UI.Xaml.Automation;
-using Windows.UI.Xaml.Controls;
-using Windows.UI.Xaml.Media;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Media;
 
 namespace AppUIBasics.ControlPages
 {
@@ -44,13 +44,13 @@ namespace AppUIBasics.ControlPages
         {
             if (exampleButton.ActualTheme == ElementTheme.Light)
             {
-                myPrimaryColorPicker.Color = Colors.Black;
-                mySecondaryColorPicker.Color = Colors.White;
+                myPrimaryColorPicker.Color = Microsoft.UI.Colors.Black;
+                mySecondaryColorPicker.Color = Microsoft.UI.Colors.White;
             }
             else if (exampleButton.ActualTheme == ElementTheme.Dark)
             {
-                myPrimaryColorPicker.Color = Colors.White;
-                mySecondaryColorPicker.Color = Colors.Black;
+                myPrimaryColorPicker.Color = Microsoft.UI.Colors.White;
+                mySecondaryColorPicker.Color = Microsoft.UI.Colors.Black;
             }
 
             primaryColorPickerButton.Background = new SolidColorBrush(myPrimaryColorPicker.Color);
@@ -83,9 +83,9 @@ namespace AppUIBasics.ControlPages
         private void confirmColor_Click(object sender, RoutedEventArgs e)
         {
             AutomationProperties.SetName(primaryColorPickerButton,
-                "Select primary color, currently selected: " + ColorHelper.ToDisplayName(myPrimaryColorPicker.Color) + " , " + myPrimaryColorPicker.Color.ToString());
+                "Select primary color, currently selected: " + Microsoft.UI.ColorHelper.ToDisplayName(myPrimaryColorPicker.Color) + " , " + myPrimaryColorPicker.Color.ToString());
             AutomationProperties.SetName(secondaryColorPickerButton,
-                "Select secondary color, currently selected: " + ColorHelper.ToDisplayName(mySecondaryColorPicker.Color) + " , " + mySecondaryColorPicker.Color.ToString());
+                "Select secondary color, currently selected: " + Microsoft.UI.ColorHelper.ToDisplayName(mySecondaryColorPicker.Color) + " , " + mySecondaryColorPicker.Color.ToString());
 
             primaryColorPickerButton.Background = new SolidColorBrush(myPrimaryColorPicker.Color);
             secondaryColorPickerButton.Background = new SolidColorBrush(mySecondaryColorPicker.Color);
@@ -109,13 +109,13 @@ namespace AppUIBasics.ControlPages
         {
             if (Example2.ActualTheme == ElementTheme.Light)
             {
-                myPrimaryColorPicker.Color = Colors.Black;
-                mySecondaryColorPicker.Color = Colors.White;
+                myPrimaryColorPicker.Color = Microsoft.UI.Colors.Black;
+                mySecondaryColorPicker.Color = Microsoft.UI.Colors.White;
             }
             else if (Example2.ActualTheme == ElementTheme.Dark)
             {
-                myPrimaryColorPicker.Color = Colors.White;
-                mySecondaryColorPicker.Color = Colors.Black;
+                myPrimaryColorPicker.Color = Microsoft.UI.Colors.White;
+                mySecondaryColorPicker.Color = Microsoft.UI.Colors.Black;
             }
         }
 

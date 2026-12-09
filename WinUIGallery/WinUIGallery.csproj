@@ -1,145 +1,293 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+<Project Sdk="Microsoft.NET.Sdk">
+
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <ProjectGuid>{3F68773A-31A5-59FE-926C-0569E415C9D9}</ProjectGuid>
-    <OutputType>AppContainerExe</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <_WinUIMigrateSdkDefineConstants>$(DefineConstants)</_WinUIMigrateSdkDefineConstants>
+    <OutputType>WinExe</OutputType>
+    <Platforms>x86;x64;ARM64</Platforms>
+    <RuntimeIdentifier Condition="'$(Platform)' == 'x86'">win-x86</RuntimeIdentifier>
+    <RuntimeIdentifier Condition="'$(Platform)' == 'x64'">win-x64</RuntimeIdentifier>
+    <RuntimeIdentifier Condition="'$(Platform)' == 'ARM64'">win-arm64</RuntimeIdentifier>
+    <UseWinUI>true</UseWinUI>
+    <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <WindowsPackageType>MSIX</WindowsPackageType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Common\ColorSlideTransitionHelper.cs" />
+    <Compile Remove="CompactSizePage.xaml.cs" />
+    <Compile Remove="ControlPages\CompactSpacingPage.xaml.cs" />
+    <Compile Remove="ControlPages\InputValidationPage.xaml.cs" />
+    <Compile Remove="ControlPages\ScrollViewer2Page.xaml.cs" />
+    <Page Remove="CompactSizePage.xaml" />
+    <Page Remove="ControlPages\CompactSpacingPage.xaml" />
+    <Page Remove="ControlPages\InputValidationPage.xaml" />
+    <Page Remove="ControlPages\ScrollViewer2Page.xaml" />
+    <Compile Remove="AnimatedVisuals\LottieLogo1.cs" />
+    <Compile Remove="App.xaml.cs" />
+    <Compile Remove="Behaviors\ImageScrollBehavior.cs" />
+    <Compile Remove="Common\ActivityFeedLayout.cs" />
+    <Compile Remove="Common\BooleanToValueConverter.cs" />
+    <Compile Remove="Common\Category.cs" />
+    <Compile Remove="Common\DefaultElementAnimator.cs" />
+    <Compile Remove="Common\DeviceFamilyTrigger.cs" />
+    <Compile Remove="Common\DoubleToThicknessConverter.cs" />
+    <Compile Remove="Common\LanguageList.cs" />
+    <Compile Remove="Common\MenuItemTemplateSelector.cs" />
+    <Compile Remove="Common\ImageLoader.cs" />
+    <Compile Remove="ControlPages\AnimatedIconPage.xaml.cs" />
+    <Compile Remove="ControlPages\InfoBadgePage.xaml.cs" />
+    <Compile Remove="ControlPages\BreadcrumbBarPage.xaml.cs" />
+    <Compile Remove="ControlPages\ContentDialogContent.xaml.cs" />
+    <Compile Remove="ControlPages\ExpanderPage.xaml.cs" />
+    <Compile Remove="ControlPages\IconElementPage.xaml.cs" />
+    <Compile Remove="ControlPages\InfoBarPage.xaml.cs" />
+    <Compile Remove="ControlPages\PipsPagerPage.xaml.cs" />
+    <Compile Remove="ControlPages\RadioButtonsPage.xaml.cs" />
+    <Compile Remove="Controls\SampleCodePresenter.xaml.cs" />
+    <Compile Remove="HeaderTiles.xaml.cs" />
+    <Compile Remove="Helper\ProtocolActivationClipboardHelper.cs" />
+    <Compile Remove="Helper\NavigationHelper.cs" />
+    <Compile Remove="Common\NullableBooleanToBooleanConverter.cs" />
+    <Compile Remove="Common\ObservableDictionary.cs" />
+    <Compile Remove="Common\OrientedSize.cs" />
+    <Compile Remove="Common\RelayCommand.cs" />
+    <Compile Remove="Common\SuspensionManager.cs" />
+    <Compile Remove="Helper\NavigationOrientationHelper.cs" />
+    <Compile Remove="Helper\ThemeHelper.cs" />
+    <Compile Remove="Helper\UIHelper.cs" />
+    <Compile Remove="Common\VariedImageSizeLayout.cs" />
+    <Compile Remove="Common\WrapPanel.cs" />
+    <Compile Remove="ConnectedAnimationPages\CardPage.xaml.cs" />
+    <Compile Remove="ConnectedAnimationPages\CollectionPage.xaml.cs" />
+    <Compile Remove="ConnectedAnimationPages\DetailedInfoPage.xaml.cs" />
+    <Compile Remove="Controls\ControlExample.xaml.cs" />
+    <Compile Remove="ControlPages\AutomationPropertiesPage.xaml.cs" />
+    <Compile Remove="ControlPages\AcrylicPage.xaml.cs" />
+    <Compile Remove="ControlPages\AnimatedVisualPlayerPage.xaml.cs" />
+    <Compile Remove="ControlPages\AppBarButtonPage.xaml.cs" />
+    <Compile Remove="ControlPages\AppBarPage.xaml.cs" />
+    <Compile Remove="ControlPages\AppBarSeparatorPage.xaml.cs" />
+    <Compile Remove="ControlPages\AppBarToggleButtonPage.xaml.cs" />
+    <Compile Remove="ControlPages\RadialGradientBrushPage.xaml.cs" />
+    <Compile Remove="ControlPages\ConnectedAnimationPage.xaml.cs" />
+    <Compile Remove="ControlPages\AutoSuggestBoxPage.xaml.cs" />
+    <Compile Remove="ControlPages\BorderPage.xaml.cs" />
+    <Compile Remove="ControlPages\ButtonPage.xaml.cs" />
+    <Compile Remove="ControlPages\CalendarDatePickerPage.xaml.cs" />
+    <Compile Remove="ControlPages\CalendarViewPage.xaml.cs" />
+    <Compile Remove="ControlPages\CanvasPage.xaml.cs" />
+    <Compile Remove="ControlPages\CheckBoxPage.xaml.cs" />
+    <Compile Remove="ControlPages\ColorPickerPage.xaml.cs" />
+    <Compile Remove="ControlPages\ColorPaletteResourcesPage.xaml.cs" />
+    <Compile Remove="ControlPages\ComboBoxPage.xaml.cs" />
+    <Compile Remove="ControlPages\CommandBarFlyoutPage.xaml.cs" />
+    <Compile Remove="ControlPages\CommandBarPage.xaml.cs" />
+    <Compile Remove="ControlPages\CompactSizingPage.xaml.cs" />
+    <Compile Remove="ControlPages\ContentDialogExample.xaml.cs" />
+    <Compile Remove="ControlPages\ContentDialogPage.xaml.cs" />
+    <Compile Remove="ControlPages\DataGridPage.xaml.cs" />
+    <Compile Remove="ControlPages\DatePickerPage.xaml.cs" />
+    <Compile Remove="ControlPages\DropDownButtonPage.xaml.cs" />
+    <Compile Remove="ControlPages\EasingFunctionPage.xaml.cs" />
+    <Compile Remove="ControlPages\FlipViewPage.xaml.cs" />
+    <Compile Remove="ControlPages\FlyoutPage.xaml.cs" />
+    <Compile Remove="ControlPages\GridPage.xaml.cs" />
+    <Compile Remove="ControlPages\GridViewPage.xaml.cs" />
+    <Compile Remove="ControlPages\HyperlinkButtonPage.xaml.cs" />
+    <Compile Remove="ControlPages\ImagePage.xaml.cs" />
+    <Compile Remove="ControlPages\ImplicitTransitionPage.xaml.cs" />
+    <Compile Remove="ControlPages\InkCanvasPage.xaml.cs" />
+    <Compile Remove="ControlPages\InkToolbarPage.xaml.cs" />
+    <Compile Remove="ControlPages\ItemsRepeaterPage.xaml.cs" />
+    <Compile Remove="ControlPages\ListBoxPage.xaml.cs" />
+    <Compile Remove="ControlPages\ListViewPage.xaml.cs" />
+    <Compile Remove="ControlPages\MediaPlayerElementPage.xaml.cs" />
+    <Compile Remove="ControlPages\MenuBarPage.xaml.cs" />
+    <Compile Remove="ControlPages\MenuFlyoutPage.xaml.cs" />
+    <Compile Remove="ControlPages\NavigationViewPage.xaml.cs" />
+    <Compile Remove="ControlPages\PageTransitionPage.xaml.cs" />
+    <Compile Remove="ControlPages\TabViewPage.xaml.cs" />
+    <Compile Remove="ControlPages\NumberBoxPage.xaml.cs" />
+    <Compile Remove="ControlPages\TeachingTipPage.xaml.cs" />
+    <Compile Remove="ControlPages\WebView2Page.xaml.cs" />
+    <Compile Remove="ControlPages\WebViewPage.xaml.cs" />
+    <Compile Remove="ControlPages\ParallaxViewPage.xaml.cs" />
+    <Compile Remove="ControlPages\PasswordBoxPage.xaml.cs" />
+    <Compile Remove="ControlPages\PersonPicturePage.xaml.cs" />
+    <Compile Remove="ControlPages\PivotPage.xaml.cs" />
+    <Compile Remove="ControlPages\ProgressBarPage.xaml.cs" />
+    <Compile Remove="ControlPages\ProgressRingPage.xaml.cs" />
+    <Compile Remove="ControlPages\PullToRefreshPage.xaml.cs" />
+    <Compile Remove="ControlPages\RadioButtonPage.xaml.cs" />
+    <Compile Remove="ControlPages\RatingControlPage.xaml.cs" />
+    <Compile Remove="ControlPages\RelativePanelPage.xaml.cs" />
+    <Compile Remove="ControlPages\RepeatButtonPage.xaml.cs" />
+    <Compile Remove="ControlPages\RevealFocusPage.xaml.cs" />
+    <Compile Remove="ControlPages\RevealPage.xaml.cs" />
+    <Compile Remove="ControlPages\RichEditBoxPage.xaml.cs" />
+    <Compile Remove="ControlPages\RichTextBlockPage.xaml.cs" />
+    <Compile Remove="ControlPages\ScrollViewerPage.xaml.cs" />
+    <Compile Remove="ControlPages\SemanticZoomPage.xaml.cs" />
+    <Compile Remove="ControlPages\SliderPage.xaml.cs" />
+    <Compile Remove="ControlPages\SoundPage.xaml.cs" />
+    <Compile Remove="ControlPages\SplitButtonPage.xaml.cs" />
+    <Compile Remove="ControlPages\SplitViewPage.xaml.cs" />
+    <Compile Remove="ControlPages\StackPanelPage.xaml.cs" />
+    <Compile Remove="ControlPages\SwipeControlPage.xaml.cs" />
+    <Compile Remove="ControlPages\TextBlockPage.xaml.cs" />
+    <Compile Remove="ControlPages\TextBoxPage.xaml.cs" />
+    <Compile Remove="ControlPages\ThemeTransitionPage.xaml.cs" />
+    <Compile Remove="ControlPages\TimePickerPage.xaml.cs" />
+    <Compile Remove="ControlPages\ToggleButtonPage.xaml.cs" />
+    <Compile Remove="ControlPages\ToggleSplitButtonPage.xaml.cs" />
+    <Compile Remove="ControlPages\ToggleSwitchPage.xaml.cs" />
+    <Compile Remove="ControlPages\ToolTipPage.xaml.cs" />
+    <Compile Remove="ControlPages\TreeViewPage.xaml.cs" />
+    <Compile Remove="ControlPages\StandardUICommandPage.xaml.cs" />
+    <Compile Remove="ControlPages\VariableSizedWrapGridPage.xaml.cs" />
+    <Compile Remove="ControlPages\ViewBoxPage.xaml.cs" />
+    <Compile Remove="Common\NullToVisibilityConverter.cs" />
+    <Compile Remove="ControlPages\XamlCompInteropPage.xaml.cs" />
+    <Compile Remove="ControlPages\XamlUICommandPage.xaml.cs" />
+    <Compile Remove="DataModel\ControlInfoDataSource.cs" />
+    <Compile Remove="ItemPage.xaml.cs" />
+    <Compile Remove="ItemTemplates.xaml.cs" />
+    <Compile Remove="AllControlsPage.xaml.cs" />
+    <Compile Remove="Navigation\NavigationRootPage.xaml.cs" />
+    <Compile Remove="NewControlsPage.xaml.cs" />
+    <Compile Remove="ItemsPageBase.cs" />
+    <Compile Remove="PageHeader.xaml.cs" />
+    <Compile Remove="Properties\AssemblyInfo.cs" />
+    <Compile Remove="SamplePages\SampleCompactSizingPage.xaml.cs" />
+    <Compile Remove="SamplePages\SamplePage1.xaml.cs" />
+    <Compile Remove="SamplePages\SamplePage2.xaml.cs" />
+    <Compile Remove="SamplePages\SamplePage4.xaml.cs" />
+    <Compile Remove="SamplePages\SamplePage3.xaml.cs" />
+    <Compile Remove="SamplePages\SamplePage5.xaml.cs" />
+    <Compile Remove="SamplePages\SamplePage6.xaml.cs" />
+    <Compile Remove="SamplePages\SamplePage7.xaml.cs" />
+    <Compile Remove="SamplePages\SampleSettingsPage.xaml.cs" />
+    <Compile Remove="SamplePages\SampleStandardSizingPage.xaml.cs" />
+    <Compile Remove="SearchResultsPage.xaml.cs" />
+    <Compile Remove="SectionPage.xaml.cs" />
+    <Compile Remove="SettingsPage.xaml.cs" />
+    <Compile Remove="TabViewPages\MyTabContentControl.xaml.cs" />
+    <Compile Remove="TabViewPages\TabViewWindowingSamplePage.xaml.cs" />
+    <Page Remove="App.xaml" />
+  </ItemGroup>
+
+  <PropertyGroup>
     <RootNamespace>AppUIBasics</RootNamespace>
     <AssemblyName>AppUIBasics</AssemblyName>
     <DefaultLanguage>en-US</DefaultLanguage>
-    <TargetPlatformIdentifier>UAP</TargetPlatformIdentifier>
-    <TargetPlatformVersion>10.0.18362.0</TargetPlatformVersion>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
     <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
     <AppxOSMinVersionReplaceManifestVersion>false</AppxOSMinVersionReplaceManifestVersion>
     <AppxOSMaxVersionTestedReplaceManifestVersion>false</AppxOSMaxVersionTestedReplaceManifestVersion>
-    <MinimumVisualStudioVersion>14</MinimumVisualStudioVersion>
-    <EnableDotNetNativeCompatibleProfile>true</EnableDotNetNativeCompatibleProfile>
-    <FileAlignment>512</FileAlignment>
-    <ProjectTypeGuids>{A5A43C5B-DE2A-4C0C-9213-0A381AF9435A};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
-    <PackageCertificateKeyFile>WinUIGallery_TemporaryKey.pfx</PackageCertificateKeyFile>
-    <GenerateAppInstallerFile>False</GenerateAppInstallerFile>
-    <AppxPackageSigningEnabled>True</AppxPackageSigningEnabled>
     <AppxPackageSigningTimestampDigestAlgorithm>SHA256</AppxPackageSigningTimestampDigestAlgorithm>
-    <AppxAutoIncrementPackageRevision>False</AppxAutoIncrementPackageRevision>
-    <GenerateTestArtifacts>True</GenerateTestArtifacts>
-    <AppxBundle>Always</AppxBundle>
-    <AppxBundlePlatforms>x86|x64|arm|arm64</AppxBundlePlatforms>
     <HoursBetweenUpdateChecks>0</HoursBetweenUpdateChecks>
-    <PackageCertificateThumbprint>
-    </PackageCertificateThumbprint>
   </PropertyGroup>
+
   <PropertyGroup>
     <EnableTypeInfoReflection>false</EnableTypeInfoReflection>
     <IsWinUIPrerelease>False</IsWinUIPrerelease>
   </PropertyGroup>
+
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|ARM'">
     <DebugSymbols>true</DebugSymbols>
-    <OutputPath>bin\ARM\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE;NETFX_CORE;WINDOWS_APP</DefineConstants>
+    <DefineConstants>DEBUG;TRACE;WINDOWS_APP;$(_WinUIMigrateSdkDefineConstants)</DefineConstants>
     <NoWarn>;2008</NoWarn>
     <DebugType>full</DebugType>
     <PlatformTarget>ARM</PlatformTarget>
-    <UseVSHostingProcess>false</UseVSHostingProcess>
     <ErrorReport>prompt</ErrorReport>
     <Prefer32Bit>true</Prefer32Bit>
   </PropertyGroup>
+
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|ARM'">
-    <OutputPath>bin\ARM\Release\</OutputPath>
-    <DefineConstants>TRACE;NETFX_CORE;WINDOWS_APP</DefineConstants>
+    <DefineConstants>TRACE;WINDOWS_APP;$(_WinUIMigrateSdkDefineConstants)</DefineConstants>
     <Optimize>true</Optimize>
     <NoWarn>;2008</NoWarn>
     <DebugType>pdbonly</DebugType>
     <PlatformTarget>ARM</PlatformTarget>
-    <UseVSHostingProcess>false</UseVSHostingProcess>
     <ErrorReport>prompt</ErrorReport>
     <Prefer32Bit>true</Prefer32Bit>
-    <UseDotNetNativeToolchain>true</UseDotNetNativeToolchain>
   </PropertyGroup>
+
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|ARM64'">
     <DebugSymbols>true</DebugSymbols>
-    <OutputPath>bin\ARM64\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE;NETFX_CORE;WINDOWS_APP</DefineConstants>
+    <DefineConstants>DEBUG;TRACE;WINDOWS_APP;$(_WinUIMigrateSdkDefineConstants)</DefineConstants>
     <NoWarn>;2008</NoWarn>
     <DebugType>full</DebugType>
     <PlatformTarget>ARM64</PlatformTarget>
-    <UseVSHostingProcess>false</UseVSHostingProcess>
     <ErrorReport>prompt</ErrorReport>
     <Prefer32Bit>true</Prefer32Bit>
   </PropertyGroup>
+
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|ARM64'">
-    <OutputPath>bin\ARM64\Release\</OutputPath>
-    <DefineConstants>TRACE;NETFX_CORE;WINDOWS_APP</DefineConstants>
+    <DefineConstants>TRACE;WINDOWS_APP;$(_WinUIMigrateSdkDefineConstants)</DefineConstants>
     <Optimize>true</Optimize>
     <NoWarn>;2008</NoWarn>
     <DebugType>pdbonly</DebugType>
     <PlatformTarget>ARM64</PlatformTarget>
-    <UseVSHostingProcess>false</UseVSHostingProcess>
     <ErrorReport>prompt</ErrorReport>
     <Prefer32Bit>true</Prefer32Bit>
-    <UseDotNetNativeToolchain>true</UseDotNetNativeToolchain>
   </PropertyGroup>
+
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
     <DebugSymbols>true</DebugSymbols>
-    <OutputPath>bin\x64\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE;NETFX_CORE;WINDOWS_APP</DefineConstants>
+    <DefineConstants>DEBUG;TRACE;WINDOWS_APP;$(_WinUIMigrateSdkDefineConstants)</DefineConstants>
     <NoWarn>;2008</NoWarn>
     <DebugType>full</DebugType>
     <PlatformTarget>x64</PlatformTarget>
-    <UseVSHostingProcess>false</UseVSHostingProcess>
     <ErrorReport>prompt</ErrorReport>
     <Prefer32Bit>true</Prefer32Bit>
-    <UseDotNetNativeToolchain>true</UseDotNetNativeToolchain>
   </PropertyGroup>
+
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
-    <OutputPath>bin\x64\Release\</OutputPath>
-    <DefineConstants>TRACE;NETFX_CORE;WINDOWS_APP</DefineConstants>
+    <DefineConstants>TRACE;WINDOWS_APP;$(_WinUIMigrateSdkDefineConstants)</DefineConstants>
     <Optimize>true</Optimize>
     <NoWarn>;2008</NoWarn>
     <DebugType>pdbonly</DebugType>
     <PlatformTarget>x64</PlatformTarget>
-    <UseVSHostingProcess>false</UseVSHostingProcess>
     <ErrorReport>prompt</ErrorReport>
     <Prefer32Bit>true</Prefer32Bit>
-    <UseDotNetNativeToolchain>true</UseDotNetNativeToolchain>
   </PropertyGroup>
+
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
     <DebugSymbols>true</DebugSymbols>
-    <OutputPath>bin\x86\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE;NETFX_CORE;WINDOWS_APP</DefineConstants>
+    <DefineConstants>DEBUG;TRACE;WINDOWS_APP;$(_WinUIMigrateSdkDefineConstants)</DefineConstants>
     <NoWarn>;2008</NoWarn>
     <DebugType>full</DebugType>
     <PlatformTarget>x86</PlatformTarget>
-    <UseVSHostingProcess>false</UseVSHostingProcess>
     <ErrorReport>prompt</ErrorReport>
     <Prefer32Bit>true</Prefer32Bit>
-    <UseDotNetNativeToolchain>true</UseDotNetNativeToolchain>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
   </PropertyGroup>
+
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
-    <OutputPath>bin\x86\Release\</OutputPath>
-    <DefineConstants>TRACE;NETFX_CORE;WINDOWS_APP</DefineConstants>
+    <DefineConstants>TRACE;WINDOWS_APP;$(_WinUIMigrateSdkDefineConstants)</DefineConstants>
     <Optimize>true</Optimize>
     <NoWarn>;2008</NoWarn>
     <DebugType>pdbonly</DebugType>
     <PlatformTarget>x86</PlatformTarget>
-    <UseVSHostingProcess>false</UseVSHostingProcess>
     <ErrorReport>prompt</ErrorReport>
     <Prefer32Bit>true</Prefer32Bit>
-    <UseDotNetNativeToolchain>true</UseDotNetNativeToolchain>
   </PropertyGroup>
+
   <PropertyGroup>
     <NoWarn>$(NoWarn);8305</NoWarn>
   </PropertyGroup>
+
   <PropertyGroup Condition="$(IsWinUIPrerelease) == 'True'">
-    <DefineConstants>$DefineConstants;WINUI_PRERELEASE</DefineConstants>
+    <DefineConstants>$DefineConstants;WINUI_PRERELEASE;$(_WinUIMigrateSdkDefineConstants)</DefineConstants>
   </PropertyGroup>
+
   <ItemGroup>
-    <Content Include="..\SharedContent\cs\Default.rd.xml">
-      <Link>Properties\Default.rd.xml</Link>
-    </Content>
     <Content Include="Assets\ControlIcons\AcrylicBrushIcon.png" />
     <Content Include="Assets\ControlIcons\AnimationsIcon.png" />
     <Content Include="Assets\ControlIcons\AppBarButtonIcon.png" />
@@ -483,11 +631,10 @@
     <Content Include="ControlPagesSampleCode\CommandBarFlyout\CommandBarFlyoutSample1_cs.txt" />
     <Content Include="ControlPagesSampleCode\CommandBarFlyout\CommandBarFlyoutSample1_xaml.txt" />
   </ItemGroup>
+
   <ItemGroup>
     <Compile Include="AnimatedVisuals\LottieLogo1.cs" />
-    <Compile Include="App.xaml.cs">
-      <DependentUpon>App.xaml</DependentUpon>
-    </Compile>
+    <Compile Include="App.xaml.cs" />
     <Compile Include="Behaviors\ImageScrollBehavior.cs" />
     <Compile Include="Common\ActivityFeedLayout.cs" />
     <Compile Include="Common\BooleanToValueConverter.cs" />
@@ -498,39 +645,17 @@
     <Compile Include="Common\LanguageList.cs" />
     <Compile Include="Common\MenuItemTemplateSelector.cs" />
     <Compile Include="Common\ImageLoader.cs" />
-    <Compile Include="ControlPages\AnimatedIconPage.xaml.cs">
-      <DependentUpon>AnimatedIconPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\InfoBadgePage.xaml.cs">
-      <DependentUpon>InfoBadgePage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\BreadcrumbBarPage.xaml.cs">
-      <DependentUpon>BreadcrumbBarPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\ContentDialogContent.xaml.cs">
-      <DependentUpon>ContentDialogContent.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\ExpanderPage.xaml.cs">
-      <DependentUpon>ExpanderPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\IconElementPage.xaml.cs">
-      <DependentUpon>IconElementPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\InfoBarPage.xaml.cs">
-      <DependentUpon>InfoBarPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\PipsPagerPage.xaml.cs">
-      <DependentUpon>PipsPagerPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\RadioButtonsPage.xaml.cs">
-      <DependentUpon>RadioButtonsPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Controls\SampleCodePresenter.xaml.cs">
-      <DependentUpon>SampleCodePresenter.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="HeaderTiles.xaml.cs">
-      <DependentUpon>HeaderTiles.xaml</DependentUpon>
-    </Compile>
+    <Compile Include="ControlPages\AnimatedIconPage.xaml.cs" />
+    <Compile Include="ControlPages\InfoBadgePage.xaml.cs" />
+    <Compile Include="ControlPages\BreadcrumbBarPage.xaml.cs" />
+    <Compile Include="ControlPages\ContentDialogContent.xaml.cs" />
+    <Compile Include="ControlPages\ExpanderPage.xaml.cs" />
+    <Compile Include="ControlPages\IconElementPage.xaml.cs" />
+    <Compile Include="ControlPages\InfoBarPage.xaml.cs" />
+    <Compile Include="ControlPages\PipsPagerPage.xaml.cs" />
+    <Compile Include="ControlPages\RadioButtonsPage.xaml.cs" />
+    <Compile Include="Controls\SampleCodePresenter.xaml.cs" />
+    <Compile Include="HeaderTiles.xaml.cs" />
     <Compile Include="Helper\ProtocolActivationClipboardHelper.cs" />
     <Compile Include="Helper\NavigationHelper.cs" />
     <Compile Include="Common\NullableBooleanToBooleanConverter.cs" />
@@ -543,354 +668,127 @@
     <Compile Include="Helper\UIHelper.cs" />
     <Compile Include="Common\VariedImageSizeLayout.cs" />
     <Compile Include="Common\WrapPanel.cs" />
-    <Compile Include="ConnectedAnimationPages\CardPage.xaml.cs">
-      <DependentUpon>CardPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ConnectedAnimationPages\CollectionPage.xaml.cs">
-      <DependentUpon>CollectionPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ConnectedAnimationPages\DetailedInfoPage.xaml.cs">
-      <DependentUpon>DetailedInfoPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Controls\ControlExample.xaml.cs">
-      <DependentUpon>ControlExample.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\AutomationPropertiesPage.xaml.cs">
-      <DependentUpon>AutomationPropertiesPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\AcrylicPage.xaml.cs">
-      <DependentUpon>AcrylicPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\AnimatedVisualPlayerPage.xaml.cs">
-      <DependentUpon>AnimatedVisualPlayerPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\AppBarButtonPage.xaml.cs">
-      <DependentUpon>AppBarButtonPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\AppBarPage.xaml.cs">
-      <DependentUpon>AppBarPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\AppBarSeparatorPage.xaml.cs">
-      <DependentUpon>AppBarSeparatorPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\AppBarToggleButtonPage.xaml.cs">
-      <DependentUpon>AppBarToggleButtonPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\RadialGradientBrushPage.xaml.cs">
-      <DependentUpon>RadialGradientBrushPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\ConnectedAnimationPage.xaml.cs">
-      <DependentUpon>ConnectedAnimationPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\AutoSuggestBoxPage.xaml.cs">
-      <DependentUpon>AutoSuggestBoxPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\BorderPage.xaml.cs">
-      <DependentUpon>BorderPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\ButtonPage.xaml.cs">
-      <DependentUpon>ButtonPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\CalendarDatePickerPage.xaml.cs">
-      <DependentUpon>CalendarDatePickerPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\CalendarViewPage.xaml.cs">
-      <DependentUpon>CalendarViewPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\CanvasPage.xaml.cs">
-      <DependentUpon>CanvasPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\CheckBoxPage.xaml.cs">
-      <DependentUpon>CheckBoxPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\ColorPickerPage.xaml.cs">
-      <DependentUpon>ColorPickerPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\ColorPaletteResourcesPage.xaml.cs">
-      <DependentUpon>ColorPaletteResourcesPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\ComboBoxPage.xaml.cs">
-      <DependentUpon>ComboBoxPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\CommandBarFlyoutPage.xaml.cs">
-      <DependentUpon>CommandBarFlyoutPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\CommandBarPage.xaml.cs">
-      <DependentUpon>CommandBarPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\CompactSizingPage.xaml.cs">
-      <DependentUpon>CompactSizingPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\ContentDialogExample.xaml.cs">
-      <DependentUpon>ContentDialogExample.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\ContentDialogPage.xaml.cs">
-      <DependentUpon>ContentDialogPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\DataGridPage.xaml.cs">
-      <DependentUpon>DataGridPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\DatePickerPage.xaml.cs">
-      <DependentUpon>DatePickerPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\DropDownButtonPage.xaml.cs">
-      <DependentUpon>DropDownButtonPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\EasingFunctionPage.xaml.cs">
-      <DependentUpon>EasingFunctionPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\FlipViewPage.xaml.cs">
-      <DependentUpon>FlipViewPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\FlyoutPage.xaml.cs">
-      <DependentUpon>FlyoutPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\GridPage.xaml.cs">
-      <DependentUpon>GridPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\GridViewPage.xaml.cs">
-      <DependentUpon>GridViewPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\HyperlinkButtonPage.xaml.cs">
-      <DependentUpon>HyperlinkButtonPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\ImagePage.xaml.cs">
-      <DependentUpon>ImagePage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\ImplicitTransitionPage.xaml.cs">
-      <DependentUpon>ImplicitTransitionPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\InkCanvasPage.xaml.cs">
-      <DependentUpon>InkCanvasPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\InkToolbarPage.xaml.cs">
-      <DependentUpon>InkToolbarPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\ItemsRepeaterPage.xaml.cs">
-      <DependentUpon>ItemsRepeaterPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\ListBoxPage.xaml.cs">
-      <DependentUpon>ListBoxPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\ListViewPage.xaml.cs">
-      <DependentUpon>ListViewPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\MediaPlayerElementPage.xaml.cs">
-      <DependentUpon>MediaPlayerElementPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\MenuBarPage.xaml.cs">
-      <DependentUpon>MenuBarPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\MenuFlyoutPage.xaml.cs">
-      <DependentUpon>MenuFlyoutPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\NavigationViewPage.xaml.cs">
-      <DependentUpon>NavigationViewPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\PageTransitionPage.xaml.cs">
-      <DependentUpon>PageTransitionPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\TabViewPage.xaml.cs">
-      <DependentUpon>TabViewPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\NumberBoxPage.xaml.cs">
-      <DependentUpon>NumberBoxPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\TeachingTipPage.xaml.cs">
-      <DependentUpon>TeachingTipPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\WebView2Page.xaml.cs">
-      <DependentUpon>WebView2Page.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\WebViewPage.xaml.cs">
-      <DependentUpon>WebViewPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\ParallaxViewPage.xaml.cs">
-      <DependentUpon>ParallaxViewPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\PasswordBoxPage.xaml.cs">
-      <DependentUpon>PasswordBoxPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\PersonPicturePage.xaml.cs">
-      <DependentUpon>PersonPicturePage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\PivotPage.xaml.cs">
-      <DependentUpon>PivotPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\ProgressBarPage.xaml.cs">
-      <DependentUpon>ProgressBarPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\ProgressRingPage.xaml.cs">
-      <DependentUpon>ProgressRingPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\PullToRefreshPage.xaml.cs">
-      <DependentUpon>PullToRefreshPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\RadioButtonPage.xaml.cs">
-      <DependentUpon>RadioButtonPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\RatingControlPage.xaml.cs">
-      <DependentUpon>RatingControlPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\RelativePanelPage.xaml.cs">
-      <DependentUpon>RelativePanelPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\RepeatButtonPage.xaml.cs">
-      <DependentUpon>RepeatButtonPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\RevealFocusPage.xaml.cs">
-      <DependentUpon>RevealFocusPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\RevealPage.xaml.cs">
-      <DependentUpon>RevealPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\RichEditBoxPage.xaml.cs">
-      <DependentUpon>RichEditBoxPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\RichTextBlockPage.xaml.cs">
-      <DependentUpon>RichTextBlockPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\ScrollViewerPage.xaml.cs">
-      <DependentUpon>ScrollViewerPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\SemanticZoomPage.xaml.cs">
-      <DependentUpon>SemanticZoomPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\SliderPage.xaml.cs">
-      <DependentUpon>SliderPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\SoundPage.xaml.cs">
-      <DependentUpon>SoundPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\SplitButtonPage.xaml.cs">
-      <DependentUpon>SplitButtonPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\SplitViewPage.xaml.cs">
-      <DependentUpon>SplitViewPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\StackPanelPage.xaml.cs">
-      <DependentUpon>StackPanelPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\SwipeControlPage.xaml.cs">
-      <DependentUpon>SwipeControlPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\TextBlockPage.xaml.cs">
-      <DependentUpon>TextBlockPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\TextBoxPage.xaml.cs">
-      <DependentUpon>TextBoxPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\ThemeTransitionPage.xaml.cs">
-      <DependentUpon>ThemeTransitionPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\TimePickerPage.xaml.cs">
-      <DependentUpon>TimePickerPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\ToggleButtonPage.xaml.cs">
-      <DependentUpon>ToggleButtonPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\ToggleSplitButtonPage.xaml.cs">
-      <DependentUpon>ToggleSplitButtonPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\ToggleSwitchPage.xaml.cs">
-      <DependentUpon>ToggleSwitchPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\ToolTipPage.xaml.cs">
-      <DependentUpon>ToolTipPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\TreeViewPage.xaml.cs">
-      <DependentUpon>TreeViewPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\StandardUICommandPage.xaml.cs">
-      <DependentUpon>StandardUICommandPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\VariableSizedWrapGridPage.xaml.cs">
-      <DependentUpon>VariableSizedWrapGridPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\ViewBoxPage.xaml.cs">
-      <DependentUpon>ViewBoxPage.xaml</DependentUpon>
-    </Compile>
+    <Compile Include="ConnectedAnimationPages\CardPage.xaml.cs" />
+    <Compile Include="ConnectedAnimationPages\CollectionPage.xaml.cs" />
+    <Compile Include="ConnectedAnimationPages\DetailedInfoPage.xaml.cs" />
+    <Compile Include="Controls\ControlExample.xaml.cs" />
+    <Compile Include="ControlPages\AutomationPropertiesPage.xaml.cs" />
+    <Compile Include="ControlPages\AcrylicPage.xaml.cs" />
+    <Compile Include="ControlPages\AnimatedVisualPlayerPage.xaml.cs" />
+    <Compile Include="ControlPages\AppBarButtonPage.xaml.cs" />
+    <Compile Include="ControlPages\AppBarPage.xaml.cs" />
+    <Compile Include="ControlPages\AppBarSeparatorPage.xaml.cs" />
+    <Compile Include="ControlPages\AppBarToggleButtonPage.xaml.cs" />
+    <Compile Include="ControlPages\RadialGradientBrushPage.xaml.cs" />
+    <Compile Include="ControlPages\ConnectedAnimationPage.xaml.cs" />
+    <Compile Include="ControlPages\AutoSuggestBoxPage.xaml.cs" />
+    <Compile Include="ControlPages\BorderPage.xaml.cs" />
+    <Compile Include="ControlPages\ButtonPage.xaml.cs" />
+    <Compile Include="ControlPages\CalendarDatePickerPage.xaml.cs" />
+    <Compile Include="ControlPages\CalendarViewPage.xaml.cs" />
+    <Compile Include="ControlPages\CanvasPage.xaml.cs" />
+    <Compile Include="ControlPages\CheckBoxPage.xaml.cs" />
+    <Compile Include="ControlPages\ColorPickerPage.xaml.cs" />
+    <Compile Include="ControlPages\ColorPaletteResourcesPage.xaml.cs" />
+    <Compile Include="ControlPages\ComboBoxPage.xaml.cs" />
+    <Compile Include="ControlPages\CommandBarFlyoutPage.xaml.cs" />
+    <Compile Include="ControlPages\CommandBarPage.xaml.cs" />
+    <Compile Include="ControlPages\CompactSizingPage.xaml.cs" />
+    <Compile Include="ControlPages\ContentDialogExample.xaml.cs" />
+    <Compile Include="ControlPages\ContentDialogPage.xaml.cs" />
+    <Compile Include="ControlPages\DataGridPage.xaml.cs" />
+    <Compile Include="ControlPages\DatePickerPage.xaml.cs" />
+    <Compile Include="ControlPages\DropDownButtonPage.xaml.cs" />
+    <Compile Include="ControlPages\EasingFunctionPage.xaml.cs" />
+    <Compile Include="ControlPages\FlipViewPage.xaml.cs" />
+    <Compile Include="ControlPages\FlyoutPage.xaml.cs" />
+    <Compile Include="ControlPages\GridPage.xaml.cs" />
+    <Compile Include="ControlPages\GridViewPage.xaml.cs" />
+    <Compile Include="ControlPages\HyperlinkButtonPage.xaml.cs" />
+    <Compile Include="ControlPages\ImagePage.xaml.cs" />
+    <Compile Include="ControlPages\ImplicitTransitionPage.xaml.cs" />
+    <Compile Include="ControlPages\InkCanvasPage.xaml.cs" />
+    <Compile Include="ControlPages\InkToolbarPage.xaml.cs" />
+    <Compile Include="ControlPages\ItemsRepeaterPage.xaml.cs" />
+    <Compile Include="ControlPages\ListBoxPage.xaml.cs" />
+    <Compile Include="ControlPages\ListViewPage.xaml.cs" />
+    <Compile Include="ControlPages\MediaPlayerElementPage.xaml.cs" />
+    <Compile Include="ControlPages\MenuBarPage.xaml.cs" />
+    <Compile Include="ControlPages\MenuFlyoutPage.xaml.cs" />
+    <Compile Include="ControlPages\NavigationViewPage.xaml.cs" />
+    <Compile Include="ControlPages\PageTransitionPage.xaml.cs" />
+    <Compile Include="ControlPages\TabViewPage.xaml.cs" />
+    <Compile Include="ControlPages\NumberBoxPage.xaml.cs" />
+    <Compile Include="ControlPages\TeachingTipPage.xaml.cs" />
+    <Compile Include="ControlPages\WebView2Page.xaml.cs" />
+    <Compile Include="ControlPages\WebViewPage.xaml.cs" />
+    <Compile Include="ControlPages\ParallaxViewPage.xaml.cs" />
+    <Compile Include="ControlPages\PasswordBoxPage.xaml.cs" />
+    <Compile Include="ControlPages\PersonPicturePage.xaml.cs" />
+    <Compile Include="ControlPages\PivotPage.xaml.cs" />
+    <Compile Include="ControlPages\ProgressBarPage.xaml.cs" />
+    <Compile Include="ControlPages\ProgressRingPage.xaml.cs" />
+    <Compile Include="ControlPages\PullToRefreshPage.xaml.cs" />
+    <Compile Include="ControlPages\RadioButtonPage.xaml.cs" />
+    <Compile Include="ControlPages\RatingControlPage.xaml.cs" />
+    <Compile Include="ControlPages\RelativePanelPage.xaml.cs" />
+    <Compile Include="ControlPages\RepeatButtonPage.xaml.cs" />
+    <Compile Include="ControlPages\RevealFocusPage.xaml.cs" />
+    <Compile Include="ControlPages\RevealPage.xaml.cs" />
+    <Compile Include="ControlPages\RichEditBoxPage.xaml.cs" />
+    <Compile Include="ControlPages\RichTextBlockPage.xaml.cs" />
+    <Compile Include="ControlPages\ScrollViewerPage.xaml.cs" />
+    <Compile Include="ControlPages\SemanticZoomPage.xaml.cs" />
+    <Compile Include="ControlPages\SliderPage.xaml.cs" />
+    <Compile Include="ControlPages\SoundPage.xaml.cs" />
+    <Compile Include="ControlPages\SplitButtonPage.xaml.cs" />
+    <Compile Include="ControlPages\SplitViewPage.xaml.cs" />
+    <Compile Include="ControlPages\StackPanelPage.xaml.cs" />
+    <Compile Include="ControlPages\SwipeControlPage.xaml.cs" />
+    <Compile Include="ControlPages\TextBlockPage.xaml.cs" />
+    <Compile Include="ControlPages\TextBoxPage.xaml.cs" />
+    <Compile Include="ControlPages\ThemeTransitionPage.xaml.cs" />
+    <Compile Include="ControlPages\TimePickerPage.xaml.cs" />
+    <Compile Include="ControlPages\ToggleButtonPage.xaml.cs" />
+    <Compile Include="ControlPages\ToggleSplitButtonPage.xaml.cs" />
+    <Compile Include="ControlPages\ToggleSwitchPage.xaml.cs" />
+    <Compile Include="ControlPages\ToolTipPage.xaml.cs" />
+    <Compile Include="ControlPages\TreeViewPage.xaml.cs" />
+    <Compile Include="ControlPages\StandardUICommandPage.xaml.cs" />
+    <Compile Include="ControlPages\VariableSizedWrapGridPage.xaml.cs" />
+    <Compile Include="ControlPages\ViewBoxPage.xaml.cs" />
     <Compile Include="Common\NullToVisibilityConverter.cs" />
-    <Compile Include="ControlPages\XamlCompInteropPage.xaml.cs">
-      <DependentUpon>XamlCompInteropPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ControlPages\XamlUICommandPage.xaml.cs">
-      <DependentUpon>XamlUICommandPage.xaml</DependentUpon>
-    </Compile>
+    <Compile Include="ControlPages\XamlCompInteropPage.xaml.cs" />
+    <Compile Include="ControlPages\XamlUICommandPage.xaml.cs" />
     <Compile Include="DataModel\ControlInfoDataSource.cs" />
-    <Compile Include="ItemPage.xaml.cs">
-      <DependentUpon>ItemPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ItemTemplates.xaml.cs">
-      <DependentUpon>ItemTemplates.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="AllControlsPage.xaml.cs">
-      <DependentUpon>AllControlsPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Navigation\NavigationRootPage.xaml.cs">
-      <DependentUpon>NavigationRootPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="NewControlsPage.xaml.cs">
-      <DependentUpon>NewControlsPage.xaml</DependentUpon>
-    </Compile>
+    <Compile Include="ItemPage.xaml.cs" />
+    <Compile Include="ItemTemplates.xaml.cs" />
+    <Compile Include="AllControlsPage.xaml.cs" />
+    <Compile Include="Navigation\NavigationRootPage.xaml.cs" />
+    <Compile Include="NewControlsPage.xaml.cs" />
     <Compile Include="ItemsPageBase.cs" />
-    <Compile Include="PageHeader.xaml.cs">
-      <DependentUpon>PageHeader.xaml</DependentUpon>
-    </Compile>
+    <Compile Include="PageHeader.xaml.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="SamplePages\SampleCompactSizingPage.xaml.cs">
-      <DependentUpon>SampleCompactSizingPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="SamplePages\SamplePage1.xaml.cs">
-      <DependentUpon>SamplePage1.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="SamplePages\SamplePage2.xaml.cs">
-      <DependentUpon>SamplePage2.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="SamplePages\SamplePage4.xaml.cs">
-      <DependentUpon>SamplePage4.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="SamplePages\SamplePage3.xaml.cs">
-      <DependentUpon>SamplePage3.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="SamplePages\SamplePage5.xaml.cs">
-      <DependentUpon>SamplePage5.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="SamplePages\SamplePage6.xaml.cs">
-      <DependentUpon>SamplePage6.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="SamplePages\SamplePage7.xaml.cs">
-      <DependentUpon>SamplePage7.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="SamplePages\SampleSettingsPage.xaml.cs">
-      <DependentUpon>SampleSettingsPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="SamplePages\SampleStandardSizingPage.xaml.cs">
-      <DependentUpon>SampleStandardSizingPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="SearchResultsPage.xaml.cs">
-      <DependentUpon>SearchResultsPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="SectionPage.xaml.cs">
-      <DependentUpon>SectionPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="SettingsPage.xaml.cs">
-      <DependentUpon>SettingsPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="TabViewPages\MyTabContentControl.xaml.cs">
-      <DependentUpon>MyTabContentControl.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="TabViewPages\TabViewWindowingSamplePage.xaml.cs">
-      <DependentUpon>TabViewWindowingSamplePage.xaml</DependentUpon>
-    </Compile>
+    <Compile Include="SamplePages\SampleCompactSizingPage.xaml.cs" />
+    <Compile Include="SamplePages\SamplePage1.xaml.cs" />
+    <Compile Include="SamplePages\SamplePage2.xaml.cs" />
+    <Compile Include="SamplePages\SamplePage4.xaml.cs" />
+    <Compile Include="SamplePages\SamplePage3.xaml.cs" />
+    <Compile Include="SamplePages\SamplePage5.xaml.cs" />
+    <Compile Include="SamplePages\SamplePage6.xaml.cs" />
+    <Compile Include="SamplePages\SamplePage7.xaml.cs" />
+    <Compile Include="SamplePages\SampleSettingsPage.xaml.cs" />
+    <Compile Include="SamplePages\SampleStandardSizingPage.xaml.cs" />
+    <Compile Include="SearchResultsPage.xaml.cs" />
+    <Compile Include="SectionPage.xaml.cs" />
+    <Compile Include="SettingsPage.xaml.cs" />
+    <Compile Include="TabViewPages\MyTabContentControl.xaml.cs" />
+    <Compile Include="TabViewPages\TabViewWindowingSamplePage.xaml.cs" />
   </ItemGroup>
+
   <ItemGroup>
-    <AppxManifest Include="Package.appxmanifest" Condition="!('$(Configuration)' == 'Debug')">
-      <SubType>Designer</SubType>
-    </AppxManifest>
-    <AppxManifest Include="Debug.appxmanifest" Condition="'$(Configuration)' == 'Debug'">
-      <SubType>Designer</SubType>
-    </AppxManifest>
+    <AppxManifest Include="Package.appxmanifest" Condition="!('$(Configuration)' == 'Debug')" />
+    <AppxManifest Include="Debug.appxmanifest" Condition="'$(Configuration)' == 'Debug'" />
     <Content Include="Assets\ContentDialog.png" />
     <Content Include="Assets\ninegrid.gif" />
     <Content Include="Assets\Tiles\Tile_General.png" />
@@ -899,8 +797,8 @@
     <Content Include="ControlPagesSampleCode\XamlUICommand\XamlUICommandSample1_cs.txt" />
     <Content Include="ControlPagesSampleCode\XamlUICommand\XamlUICommandSample1_xaml.txt" />
     <Content Include="DataModel\ControlInfoData.json" />
-    <PRIResource Include="Strings\en-US\Resources.resw" />
   </ItemGroup>
+
   <ItemGroup>
     <Content Include="Assets\DarkGray.png" />
     <Content Include="Assets\LightGray.png" />
@@ -915,539 +813,21 @@
     <Content Include="Assets\Tiles\WideLogo.scale-80.png" />
     <Content Include="Common\ReadMe.txt" />
   </ItemGroup>
+
   <ItemGroup>
-    <ApplicationDefinition Include="App.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </ApplicationDefinition>
-    <Page Include="ConnectedAnimationPages\CardPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ConnectedAnimationPages\CollectionPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ConnectedAnimationPages\DetailedInfoPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\AnimatedIconPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\AutomationPropertiesPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\AnimatedVisualPlayerPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\InfoBadgePage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\BreadcrumbBarPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\ContentDialogContent.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\ExpanderPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\IconElementPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\InfoBarPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\PipsPagerPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\RadialGradientBrushPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\CompactSizingPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\DataGridPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\DropDownButtonPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\InkToolbarPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\RadioButtonsPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\TabViewPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\NumberBoxPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\TeachingTipPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\WebView2Page.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\WebViewPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\SplitButtonPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\ImplicitTransitionPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="Controls\ControlExample.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\AcrylicPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\AppBarButtonPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\AppBarPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\AppBarSeparatorPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\AppBarToggleButtonPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\ConnectedAnimationPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\AutoSuggestBoxPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\BorderPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\ButtonPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\CalendarDatePickerPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\CalendarViewPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\CanvasPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\CheckBoxPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\ColorPickerPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\ColorPaletteResourcesPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\ComboBoxPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\CommandBarFlyoutPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\CommandBarPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\ContentDialogExample.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\ContentDialogPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\DatePickerPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\EasingFunctionPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\FlipViewPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\FlyoutPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\GridPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\GridViewPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\HyperlinkButtonPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\ImagePage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\InkCanvasPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\ItemsRepeaterPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\ListBoxPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\ListViewPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\MediaPlayerElementPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\MenuBarPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\MenuFlyoutPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\NavigationViewPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\PageTransitionPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\ParallaxViewPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\PasswordBoxPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\PersonPicturePage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\PivotPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\ProgressBarPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\ProgressRingPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\PullToRefreshPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\RadioButtonPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\RatingControlPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\RelativePanelPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\RepeatButtonPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\RevealFocusPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\RevealPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\RichEditBoxPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\RichTextBlockPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\ScrollViewerPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\SemanticZoomPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\SliderPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\SoundPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\SplitViewPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\StackPanelPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\SwipeControlPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\TextBlockPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\TextBoxPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\ThemeTransitionPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\TimePickerPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\ToggleButtonPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\ToggleSplitButtonPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\ToggleSwitchPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\ToolTipPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\TreeViewPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\StandardUICommandPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\VariableSizedWrapGridPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\ViewBoxPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ControlPages\XamlCompInteropPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ControlPages\XamlUICommandPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="Controls\SampleCodePresenter.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="HeaderTiles.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="ItemPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="ItemTemplates.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="AllControlsPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="Navigation\NavigationRootPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="NewControlsPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="PageHeader.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="SamplePages\SampleCompactSizingPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="SamplePages\SamplePage1.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="SamplePages\SamplePage2.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="SamplePages\SamplePage3.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="SamplePages\SamplePage4.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="SamplePages\SamplePage5.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="SamplePages\SamplePage6.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="SamplePages\SamplePage7.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="SamplePages\SampleSettingsPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="SamplePages\SampleStandardSizingPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="SearchResultsPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="SectionPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="SettingsPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="TabViewPages\MyTabContentControl.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="TabViewPages\TabViewWindowingSamplePage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
+    <ApplicationDefinition Include="App.xaml" />
   </ItemGroup>
+
   <ItemGroup>
-    <PackageReference Include="ColorCode.UWP">
-      <Version>2.0.5</Version>
-    </PackageReference>
-    <PackageReference Include="Microsoft.NETCore.UniversalWindowsPlatform">
-      <Version>6.2.14</Version>
-    </PackageReference>
-    <PackageReference Include="Microsoft.UI.Xaml">
-      <Version>2.8</Version>
-    </PackageReference>
-    <PackageReference Include="Microsoft.Xaml.Behaviors.Uwp.Managed">
-      <Version>2.0.1</Version>
-    </PackageReference>
-    <PackageReference Include="Win2D.uwp">
-      <Version>1.26.0</Version>
-    </PackageReference>
+    <PackageReference Include="ColorCode.WinUI" Version="2.0.15" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.0" />
+    <PackageReference Include="Microsoft.Xaml.Behaviors.WinUI.Managed" Version="3.0.1" />
+    <PackageReference Include="Microsoft.Graphics.Win2D" Version="1.4.0" />
   </ItemGroup>
+
   <ItemGroup>
     <None Include=".editorconfig" />
     <None Include="WinUIGallery_TemporaryKey.pfx" />
   </ItemGroup>
-  <ItemGroup>
-    <SDKReference Include="WindowsDesktop, Version=10.0.18362.0">
-      <Name>Windows Desktop Extensions for the UWP</Name>
-    </SDKReference>
-  </ItemGroup>
-  <PropertyGroup Condition=" '$(VisualStudioVersion)' == '' or '$(VisualStudioVersion)' &lt; '14.0' ">
-    <VisualStudioVersion>14.0</VisualStudioVersion>
-  </PropertyGroup>
-  <Import Project="$(MSBuildExtensionsPath)\Microsoft\WindowsXaml\v$(VisualStudioVersion)\Microsoft.Windows.UI.Xaml.CSharp.targets" />
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
-       Other similar extension points exist, see Microsoft.Common.targets.
-  <Target Name="BeforeBuild">
-  </Target>
-  <Target Name="AfterBuild">
-  </Target>
-  -->
+
 </Project>

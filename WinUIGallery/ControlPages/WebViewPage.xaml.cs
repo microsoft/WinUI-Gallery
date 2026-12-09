@@ -8,7 +8,8 @@
 //
 //*********************************************************
 using System;
-using Windows.UI.Xaml.Controls;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
 
 namespace AppUIBasics.ControlPages
 {
@@ -17,6 +18,15 @@ namespace AppUIBasics.ControlPages
         public WebViewPage()
         {
             this.InitializeComponent();
+        }
+
+        private async void WebViewPage_Loaded(object sender, RoutedEventArgs e)
+        {
+            await WebViewControl.EnsureCoreWebView2Async();
+            if (WebViewControl.Source == null)
+            {
+                WebViewControl.Source = new Uri("https://docs.microsoft.com/en-us/windows/uwp/design/controls-and-patterns/web-view");
+            }
         }
     }
 }

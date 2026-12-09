@@ -9,12 +9,33 @@
     mc:Ignorable="d">
 
     <StackPanel>
-        <local:ControlExample x:Name="Example1" HeaderText="Basic InkCanvas with InkToolbar.">
+        <local:ControlExample x:Name="Example1" HeaderText="Pointer-based inking with a CommandBar.">
             <StackPanel BorderBrush="Gray" BorderThickness="1">
-                <InkToolbar x:Name="inkToolbar" TargetInkCanvas="{x:Bind inkCanvas}"/>
+                <CommandBar x:Name="inkToolbar" DefaultLabelPosition="Bottom">
+                    <AppBarToggleButton x:Name="penButton" Label="Pen" Icon="Edit" IsChecked="True" Click="Tool_Click"/>
+                    <AppBarToggleButton x:Name="highlighterButton" Label="Highlighter" Icon="Highlight" Click="Tool_Click"/>
+                    <AppBarToggleButton x:Name="eraserButton" Label="Eraser" Icon="Clear" Click="Tool_Click"/>
+                    <AppBarButton Label="Colour" Icon="FontColor">
+                        <AppBarButton.Flyout>
+                            <MenuFlyout>
+                                <MenuFlyoutItem Text="Black" Tag="Black" Click="Colour_Click"/>
+                                <MenuFlyoutItem Text="Red" Tag="Red" Click="Colour_Click"/>
+                                <MenuFlyoutItem Text="Blue" Tag="Blue" Click="Colour_Click"/>
+                                <MenuFlyoutItem Text="Yellow" Tag="Yellow" Click="Colour_Click"/>
+                            </MenuFlyout>
+                        </AppBarButton.Flyout>
+                    </AppBarButton>
+                </CommandBar>
                 <Grid Width="300" Height="300" Background="{ThemeResource SystemControlBackgroundChromeWhiteBrush}">
-                    <InkCanvas x:Name="inkCanvas"/>
+                    <Canvas x:Name="inkCanvas" Background="Transparent"
+                            PointerPressed="InkCanvas_PointerPressed"
+                            PointerMoved="InkCanvas_PointerMoved"
+                            PointerReleased="InkCanvas_PointerReleased"
+                            PointerCanceled="InkCanvas_PointerCanceled"
+                            PointerCaptureLost="InkCanvas_PointerCaptureLost"/>
                 </Grid>
+                <TextBlock Margin="8" TextWrapping="Wrap" MaxWidth="300"
+                           Text="Pointer-based drawing does not support ink recognition, the ink stroke model, ink selection, or saving strokes."/>
             </StackPanel>
             
             <local:ControlExample.Options>
@@ -29,8 +50,27 @@
             
             <local:ControlExample.Xaml>
                 <x:String xml:space="preserve">
-&lt;InkToolbar x:Name="inkToolbar" TargetInkCanvas="{x:Bind inkCanvas}"/&gt;
-&lt;InkCanvas x:Name="inkCanvas"/&gt;
+&lt;CommandBar x:Name="inkToolbar" DefaultLabelPosition="Bottom"&gt;
+    &lt;AppBarToggleButton x:Name="penButton" Label="Pen" Icon="Edit" IsChecked="True" Click="Tool_Click"/&gt;
+    &lt;AppBarToggleButton x:Name="highlighterButton" Label="Highlighter" Icon="Highlight" Click="Tool_Click"/&gt;
+    &lt;AppBarToggleButton x:Name="eraserButton" Label="Eraser" Icon="Clear" Click="Tool_Click"/&gt;
+    &lt;AppBarButton Label="Colour" Icon="FontColor"&gt;
+        &lt;AppBarButton.Flyout&gt;
+            &lt;MenuFlyout&gt;
+                &lt;MenuFlyoutItem Text="Black" Tag="Black" Click="Colour_Click"/&gt;
+                &lt;MenuFlyoutItem Text="Red" Tag="Red" Click="Colour_Click"/&gt;
+                &lt;MenuFlyoutItem Text="Blue" Tag="Blue" Click="Colour_Click"/&gt;
+                &lt;MenuFlyoutItem Text="Yellow" Tag="Yellow" Click="Colour_Click"/&gt;
+            &lt;/MenuFlyout&gt;
+        &lt;/AppBarButton.Flyout&gt;
+    &lt;/AppBarButton&gt;
+&lt;/CommandBar&gt;
+&lt;Canvas x:Name="inkCanvas" Background="Transparent"
+        PointerPressed="InkCanvas_PointerPressed"
+        PointerMoved="InkCanvas_PointerMoved"
+        PointerReleased="InkCanvas_PointerReleased"
+        PointerCanceled="InkCanvas_PointerCanceled"
+        PointerCaptureLost="InkCanvas_PointerCaptureLost"/&gt;
                 </x:String>
             </local:ControlExample.Xaml>
         </local:ControlExample>    

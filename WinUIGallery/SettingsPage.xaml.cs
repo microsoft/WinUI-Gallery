@@ -13,10 +13,10 @@ using System.Linq;
 using Windows.Storage;
 using Windows.Storage.Pickers;
 using Windows.System;
-using Windows.UI.Xaml;
-using Windows.UI.Xaml.Controls;
-using Windows.UI.Xaml.Input;
-using Windows.UI.Xaml.Navigation;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Input;
+using Microsoft.UI.Xaml.Navigation;
 
 namespace AppUIBasics
 {
@@ -130,10 +130,9 @@ namespace AppUIBasics
 
         private async void FolderButton_Click(object sender, RoutedEventArgs e)
         {
-            FolderPicker folderPicker = new FolderPicker();
-            folderPicker.SuggestedStartLocation = PickerLocationId.PicturesLibrary;
-            folderPicker.FileTypeFilter.Add(".png"); // meaningless, but you have to have something
-            StorageFolder folder = await folderPicker.PickSingleFolderAsync();
+            global::Microsoft.Windows.Storage.Pickers.FolderPicker folderPicker = new global::Microsoft.Windows.Storage.Pickers.FolderPicker(this.XamlRoot.ContentIslandEnvironment.AppWindowId);
+            folderPicker.SuggestedStartLocation = global::Microsoft.Windows.Storage.Pickers.PickerLocationId.PicturesLibrary;
+            StorageFolder folder = ((await folderPicker.PickSingleFolderAsync()) is { } folderPickerPicked ? await global::Windows.Storage.StorageFolder.GetFolderFromPathAsync(folderPickerPicked.Path) : null);
 
             if (folder != null)
             {
@@ -152,7 +151,7 @@ namespace AppUIBasics
             ProtocolActivationClipboardHelper.ShowCopyLinkTeachingTip = true;
         }
 
-        private void soundPageHyperlink_Click(Windows.UI.Xaml.Documents.Hyperlink sender, Windows.UI.Xaml.Documents.HyperlinkClickEventArgs args)
+        private void soundPageHyperlink_Click(Microsoft.UI.Xaml.Documents.Hyperlink sender, Microsoft.UI.Xaml.Documents.HyperlinkClickEventArgs args)
         {
             this.Frame.Navigate(typeof(ItemPage), "Sound");
         }

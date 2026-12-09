@@ -38,15 +38,15 @@ namespace AppUIBasics.Helper
 
         public static void UpdateTitleBar(bool isLeftMode)
         {
-            CoreApplication.GetCurrentView().TitleBar.ExtendViewIntoTitleBar = isLeftMode;
+            global::AppUIBasics.App.MainWindow.ExtendsContentIntoTitleBar = isLeftMode;
 
-            ApplicationViewTitleBar titleBar = ApplicationView.GetForCurrentView().TitleBar;
+            global::Microsoft.UI.Windowing.AppWindowTitleBar titleBar = global::AppUIBasics.App.MainWindow.AppWindow.TitleBar;
 
             if (isLeftMode)
             {
                 NavigationRootPage.Current.NavigationView.PaneDisplayMode = Microsoft.UI.Xaml.Controls.NavigationViewPaneDisplayMode.Auto;
-                titleBar.ButtonBackgroundColor = Colors.Transparent;
-                titleBar.ButtonInactiveBackgroundColor = Colors.Transparent;
+                titleBar.ButtonBackgroundColor = Microsoft.UI.Colors.Transparent;
+                titleBar.ButtonInactiveBackgroundColor = Microsoft.UI.Colors.Transparent;
             }
             else
             {

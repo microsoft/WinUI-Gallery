@@ -3,15 +3,15 @@ using System;
 using System.Collections.ObjectModel;
 using Windows.Foundation;
 using Windows.Foundation.Metadata;
-using Windows.UI.Composition;
+using Microsoft.UI.Composition;
 using Windows.UI.Core;
 using Windows.UI.ViewManagement;
-using Windows.UI.Xaml;
-using Windows.UI.Xaml.Controls;
-using Windows.UI.Xaml.Hosting;
-using Windows.UI.Xaml.Media;
-using Windows.UI.Xaml.Media.Imaging;
-using Windows.UI.Xaml.Navigation;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Hosting;
+using Microsoft.UI.Xaml.Media;
+using Microsoft.UI.Xaml.Media.Imaging;
+using Microsoft.UI.Xaml.Navigation;
 
 namespace AppUIBasics.ControlPages
 {
@@ -120,35 +120,29 @@ namespace AppUIBasics.ControlPages
             this.Loaded -= PullToRefreshPage_Loaded;
         }
 
-        async private void Timer1_Tick(object sender, object e)
+        private void Timer1_Tick(object sender, object e)
         {
-            CoreDispatcher disp = Windows.ApplicationModel.Core.CoreApplication.MainView.CoreWindow.Dispatcher;
+            var disp = this.DispatcherQueue;
             if (disp.HasThreadAccess)
             {
                 Timer1_TickImpl();
             }
-            else
+            else if (!disp.TryEnqueue(() => Timer1_TickImpl()))
             {
-                await disp.RunAsync(CoreDispatcherPriority.Normal, () =>
-                {
-                    Timer1_TickImpl();
-                });
+                throw new InvalidOperationException("Could not enqueue the first refresh completion on its owning UI thread.");
             }
         }
 
-        async private void Timer2_Tick(object sender, object e)
+        private void Timer2_Tick(object sender, object e)
         {
-            CoreDispatcher disp = Windows.ApplicationModel.Core.CoreApplication.MainView.CoreWindow.Dispatcher;
+            var disp = this.DispatcherQueue;
             if (disp.HasThreadAccess)
             {
                 Timer2_TickImpl();
             }
-            else
+            else if (!disp.TryEnqueue(() => Timer2_TickImpl()))
             {
-                await disp.RunAsync(CoreDispatcherPriority.Normal, () =>
-                {
-                    Timer2_TickImpl();
-                });
+                throw new InvalidOperationException("Could not enqueue the second refresh completion on its owning UI thread.");
             }
         }
 

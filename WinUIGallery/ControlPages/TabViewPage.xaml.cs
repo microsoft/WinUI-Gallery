@@ -1,10 +1,9 @@
 using System;
-using Windows.UI.Xaml.Controls;
-using Windows.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Input;
 using AppUIBasics.SamplePages;
 using Windows.ApplicationModel.Core;
-using Windows.UI.Xaml;
+using Microsoft.UI.Xaml;
 using Windows.UI.ViewManagement;
 using Windows.UI.Core;
 using AppUIBasics.TabViewPages;
@@ -120,7 +119,7 @@ namespace AppUIBasics.ControlPages
 
         private void TabViewItemsSourceSample_AddTabButtonClick(TabView sender, object args)
         {
-            // Add a new MyData item to the collection. TabView automatically generates a TabViewItem.
+            // Add a new MyData object to the collection. TabView automatically generates a TabViewItem.
             myDatas.Add(CreateNewMyData(myDatas.Count));
         }
 
@@ -239,21 +238,16 @@ namespace AppUIBasics.ControlPages
             TabView4.CloseButtonOverlayMode = overlayMode;
         }
 
-        private async void TabViewWindowingButton_Click(object sender, Windows.UI.Xaml.RoutedEventArgs e)
+        private void TabViewWindowingButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
         {
-            CoreApplicationView newView = CoreApplication.CreateNewView();
-            int newViewId = 0;
-            await newView.Dispatcher.RunAsync(CoreDispatcherPriority.Normal, () =>
+            Window newWindow = new Window();
+            Frame frame = new Frame();
+            newWindow.Content = frame;
+            if (!frame.Navigate(typeof(TabViewWindowingSamplePage), newWindow))
             {
-                Frame frame = new Frame();
-                frame.Navigate(typeof(TabViewWindowingSamplePage), null);
-                Window.Current.Content = frame;
-                // You have to activate the window in order to show it later.
-                Window.Current.Activate();
-
-                newViewId = ApplicationView.GetForCurrentView().Id;
-            });
-            bool viewShown = await ApplicationViewSwitcher.TryShowAsStandaloneAsync(newViewId);
+                throw new InvalidOperationException("Could not navigate to the tab windowing sample.");
+            }
+            newWindow.Activate();
         }
     }
 }

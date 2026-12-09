@@ -6,7 +6,13 @@
     <StackPanel>
         <local:ControlExample x:Name="Example1" HeaderText="A basic ink canvas.">
             <Grid Background="{ThemeResource SystemControlBackgroundChromeWhiteBrush}" Width="300" Height="300" BorderBrush="Gray" BorderThickness="1">
-                <InkCanvas x:Name="Control1" />
+                <Canvas x:Name="Control1" Background="Transparent"
+                        PointerPressed="Control1_PointerPressed"
+                        PointerMoved="Control1_PointerMoved"
+                        PointerReleased="Control1_PointerReleased"
+                        PointerCanceled="Control1_PointerCanceled"
+                        PointerCaptureLost="Control1_PointerCaptureLost"
+                        SizeChanged="Control1_SizeChanged" />
             </Grid>
 
             <local:ControlExample.Options>
@@ -31,9 +37,14 @@
             </local:ControlExample.Options>
             <local:ControlExample.Xaml>
                 <x:String>
-                    &lt;InkCanvas /&gt;
+                    &lt;Canvas Background="Transparent"
+                        PointerPressed="Control1_PointerPressed"
+                        PointerMoved="Control1_PointerMoved"
+                        PointerReleased="Control1_PointerReleased" /&gt;
                 </x:String>
             </local:ControlExample.Xaml>
         </local:ControlExample>
+        <TextBlock Text="This sample draws pointer input as polylines. Native ink recognition, the stroke model, ink selection and saving strokes are unavailable. Pen tips are approximated with line caps and joins; pressure changes the width of the whole polyline."
+                   TextWrapping="Wrap" Margin="0,12,0,0" />
     </StackPanel>
 </Page>

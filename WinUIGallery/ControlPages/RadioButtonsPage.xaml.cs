@@ -9,8 +9,7 @@
 //*********************************************************
 using Microsoft.UI.Xaml.Controls;
 using Windows.UI;
-using Windows.UI.Xaml.Controls;
-using Windows.UI.Xaml.Media;
+using Microsoft.UI.Xaml.Media;
 
 namespace AppUIBasics.ControlPages
 {
@@ -29,13 +28,13 @@ namespace AppUIBasics.ControlPages
                 switch (colorName)
                 {
                     case "Yellow":
-                        ControlOutput.Background = new SolidColorBrush(Colors.Yellow);
+                        ControlOutput.Background = new SolidColorBrush(Microsoft.UI.Colors.Yellow);
                         break;
                     case "Green":
-                        ControlOutput.Background = new SolidColorBrush(Colors.Green);
+                        ControlOutput.Background = new SolidColorBrush(Microsoft.UI.Colors.Green);
                         break;
                     case "White":
-                        ControlOutput.Background = new SolidColorBrush(Colors.White);
+                        ControlOutput.Background = new SolidColorBrush(Microsoft.UI.Colors.White);
                         break;
                 }
             }
@@ -49,13 +48,13 @@ namespace AppUIBasics.ControlPages
                 switch (colorName)
                 {
                     case "Yellow":
-                        ControlOutput.BorderBrush = new SolidColorBrush(Colors.Gold);
+                        ControlOutput.BorderBrush = new SolidColorBrush(Microsoft.UI.Colors.Gold);
                         break;
                     case "Green":
-                        ControlOutput.BorderBrush = new SolidColorBrush(Colors.DarkGreen);
+                        ControlOutput.BorderBrush = new SolidColorBrush(Microsoft.UI.Colors.DarkGreen);
                         break;
                     case "White":
-                        ControlOutput.BorderBrush = new SolidColorBrush(Colors.White);
+                        ControlOutput.BorderBrush = new SolidColorBrush(Microsoft.UI.Colors.White);
                         break;
                 }
             }

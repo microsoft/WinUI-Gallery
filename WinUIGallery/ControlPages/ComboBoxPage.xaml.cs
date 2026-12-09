@@ -11,8 +11,8 @@ using System;
 using System.Collections.Generic;
 using Windows.Foundation.Metadata;
 using Windows.UI;
-using Windows.UI.Xaml.Controls;
-using Windows.UI.Xaml.Media;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Media;
 
 namespace AppUIBasics.ControlPages
 {
@@ -53,31 +53,31 @@ namespace AppUIBasics.ControlPages
         private void ColorComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             string colorName = e.AddedItems[0].ToString();
-            Color color;
+            Color color = default;
             switch (colorName)
             {
                 case "Yellow":
-                    color = Colors.Yellow;
+                    color = Microsoft.UI.Colors.Yellow;
                     break;
                 case "Green":
-                    color = Colors.Green;
+                    color = Microsoft.UI.Colors.Green;
                     break;
                 case "Blue":
-                    color = Colors.Blue;
+                    color = Microsoft.UI.Colors.Blue;
                     break;
                 case "Red":
-                    color = Colors.Red;
+                    color = Microsoft.UI.Colors.Red;
                     break;
             }
             Control1Output.Fill = new SolidColorBrush(color);
         }
 
-        private void Combo2_Loaded(object sender, Windows.UI.Xaml.RoutedEventArgs e)
+        private void Combo2_Loaded(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
         {
             Combo2.SelectedIndex = 2;
         }
 
-        private void Combo3_Loaded(object sender, Windows.UI.Xaml.RoutedEventArgs e)
+        private void Combo3_Loaded(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
         {
             Combo3.SelectedIndex = 2;
 
@@ -110,6 +110,7 @@ namespace AppUIBasics.ControlPages
                     CloseButtonText = "Close",
                     DefaultButton = ContentDialogButton.Close
                 };
+                dialog.XamlRoot = this.XamlRoot;
                 var task = dialog.ShowAsync();
             }
 

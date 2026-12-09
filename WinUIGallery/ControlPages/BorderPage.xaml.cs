@@ -8,10 +8,10 @@
 //
 //*********************************************************
 using Windows.UI;
-using Windows.UI.Xaml;
-using Windows.UI.Xaml.Controls;
-using Windows.UI.Xaml.Controls.Primitives;
-using Windows.UI.Xaml.Media;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Controls.Primitives;
+using Microsoft.UI.Xaml.Media;
 
 namespace AppUIBasics.ControlPages
 {
@@ -35,16 +35,16 @@ namespace AppUIBasics.ControlPages
                 switch (colorName)
                 {
                     case "Yellow":
-                        Control1.Background = new SolidColorBrush(Colors.Yellow);
+                        Control1.Background = new SolidColorBrush(Microsoft.UI.Colors.Yellow);
                         break;
                     case "Green":
-                        Control1.Background = new SolidColorBrush(Colors.Green);
+                        Control1.Background = new SolidColorBrush(Microsoft.UI.Colors.Green);
                         break;
                     case "Blue":
-                        Control1.Background = new SolidColorBrush(Colors.Blue);
+                        Control1.Background = new SolidColorBrush(Microsoft.UI.Colors.Blue);
                         break;
                     case "White":
-                        Control1.Background = new SolidColorBrush(Colors.White);
+                        Control1.Background = new SolidColorBrush(Microsoft.UI.Colors.White);
                         break;
                 }
             }
@@ -58,16 +58,16 @@ namespace AppUIBasics.ControlPages
                 switch (colorName)
                 {
                     case "Yellow":
-                        Control1.BorderBrush = new SolidColorBrush(Colors.Gold);
+                        Control1.BorderBrush = new SolidColorBrush(Microsoft.UI.Colors.Gold);
                         break;
                     case "Green":
-                        Control1.BorderBrush = new SolidColorBrush(Colors.DarkGreen);
+                        Control1.BorderBrush = new SolidColorBrush(Microsoft.UI.Colors.DarkGreen);
                         break;
                     case "Blue":
-                        Control1.BorderBrush = new SolidColorBrush(Colors.DarkBlue);
+                        Control1.BorderBrush = new SolidColorBrush(Microsoft.UI.Colors.DarkBlue);
                         break;
                     case "White":
-                        Control1.BorderBrush = new SolidColorBrush(Colors.White);
+                        Control1.BorderBrush = new SolidColorBrush(Microsoft.UI.Colors.White);
                         break;
                 }
             }
