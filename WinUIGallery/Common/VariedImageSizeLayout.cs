@@ -16,6 +16,12 @@ namespace AppUIBasics.Common
     public class VariedImageSizeLayout : VirtualizingLayout
     {
         public double Width { get; set; } = 150;        
+
+        // At least one column: a repeater narrower than one item, or measured without a finite width,
+        // would otherwise get no columns, and GetIndexOfLowestColumn would index an empty list.
+        private int ColumnCount(double availableWidth) =>
+            double.IsFinite(availableWidth) ? System.Math.Max(1, (int)(availableWidth / Width)) : 1;
+
         protected override void OnItemsChangedCore(VirtualizingLayoutContext context, object source, NotifyCollectionChangedEventArgs args)
         {
             // The data collection has changed, so the bounds of all the indices are not valid anymore. 
@@ -37,7 +43,7 @@ namespace AppUIBasics.Common
             }
 
             // Initialize column offsets
-            int numColumns = (int)(availableSize.Width / Width);
+            int numColumns = ColumnCount(availableSize.Width);
             if (m_columnOffsets.Count == 0)
             {
                 for (int i = 0; i < numColumns; i++)
@@ -99,7 +105,7 @@ namespace AppUIBasics.Common
 
         private void UpdateCachedBounds(Size availableSize)
         {
-            int numColumns = (int)(availableSize.Width / Width);
+            int numColumns = ColumnCount(availableSize.Width);
             m_columnOffsets.Clear();
             for (int i = 0; i < numColumns; i++)
             {
