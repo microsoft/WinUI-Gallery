@@ -12,53 +12,8 @@
     d:DesignWidth="1000"
     IsTabStop="False"
     mc:Ignorable="d">
-    <UserControl.Resources>
-        <animations:ImplicitAnimationSet x:Name="ShowTransitions">
-            <animations:OffsetAnimation
-                EasingMode="EaseOut"
-                From="0,24,0"
-                To="0"
-                Duration="0:0:0.4" />
-            <animations:OpacityAnimation
-                EasingMode="EaseOut"
-                From="0"
-                To="1"
-                Duration="0:0:0.2" />
-        </animations:ImplicitAnimationSet>
-        <animations:ImplicitAnimationSet x:Name="HideTransitions">
-            <animations:OffsetAnimation
-                EasingMode="EaseOut"
-                From="0"
-                To="0,24,0"
-                Duration="0:0:0.2" />
-            <animations:OpacityAnimation
-                EasingMode="EaseOut"
-                From="1"
-                To="0"
-                Duration="0:0:0.1" />
-        </animations:ImplicitAnimationSet>
-    </UserControl.Resources>
     <Grid IsTabStop="False">
         <Grid x:Name="rootGrid" IsTabStop="False">
-            <Grid.Resources>
-                <ResourceDictionary>
-                    <ResourceDictionary.ThemeDictionaries>
-                        <ResourceDictionary x:Key="Light">
-                            <StaticResource x:Key="ControlExampleDisplayBrush" ResourceKey="SolidBackgroundFillColorBaseBrush" />
-                            <Thickness x:Key="ControlExampleDisplayBorderThickness">0</Thickness>
-                        </ResourceDictionary>
-                        <ResourceDictionary x:Key="Dark">
-                            <StaticResource x:Key="ControlExampleDisplayBrush" ResourceKey="SolidBackgroundFillColorBaseBrush" />
-                            <Thickness x:Key="ControlExampleDisplayBorderThickness">0</Thickness>
-                        </ResourceDictionary>
-                        <ResourceDictionary x:Key="HighContrast">
-                            <SolidColorBrush x:Key="ControlExampleDisplayBrush" Color="{ThemeResource SystemColorWindowColor}" />
-                            <Thickness x:Key="ControlExampleDisplayBorderThickness">1</Thickness>
-                        </ResourceDictionary>
-                    </ResourceDictionary.ThemeDictionaries>
-                </ResourceDictionary>
-            </Grid.Resources>
-
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
@@ -76,14 +31,15 @@
                     Style="{ThemeResource BodyStrongTextBlockStyle}"
                     Text="{x:Bind HeaderText, Mode=OneWay}" />
                 <Border
+                    x:Name="ExperimentalBadge"
                     Padding="8,2"
                     VerticalAlignment="Center"
+                    x:Load="{x:Bind IsExperimental}"
                     AutomationProperties.Name="Experimental sample"
                     Background="{ThemeResource InfoBarWarningSeverityBackgroundBrush}"
                     BorderBrush="{ThemeResource InfoBarWarningSeverityIconBackground}"
                     BorderThickness="1"
-                    CornerRadius="8"
-                    Visibility="{x:Bind IsExperimental}">
+                    CornerRadius="8">
                     <ToolTipService.ToolTip>
                         <ToolTip Content="This example uses an experimental Windows App SDK API that may change before release." />
                     </ToolTipService.ToolTip>
@@ -188,6 +144,7 @@
 
                 <!--  Sample code display  -->
                 <Expander
+                    x:Name="SourceCodeExpander"
                     Grid.Row="1"
                     Padding="0"
                     HorizontalAlignment="Stretch"
@@ -199,20 +156,51 @@
                     <Expander.Header>
                         <TextBlock Text="Source code" />
                     </Expander.Header>
-                    <Grid IsTabStop="False" RowSpacing="16">
+                    <Grid
+                        x:Name="SourceCodeContent"
+                        x:Load="{x:Bind SourceCodeExpander.IsExpanded, Mode=OneWay}"
+                        IsTabStop="False"
+                        RowSpacing="16">
+                        <Grid.Resources>
+                            <animations:ImplicitAnimationSet x:Name="ShowTransitions">
+                                <animations:OffsetAnimation
+                                    EasingMode="EaseOut"
+                                    From="0,24,0"
+                                    To="0"
+                                    Duration="0:0:0.4" />
+                                <animations:OpacityAnimation
+                                    EasingMode="EaseOut"
+                                    From="0"
+                                    To="1"
+                                    Duration="0:0:0.2" />
+                            </animations:ImplicitAnimationSet>
+                            <animations:ImplicitAnimationSet x:Name="HideTransitions">
+                                <animations:OffsetAnimation
+                                    EasingMode="EaseOut"
+                                    From="0"
+                                    To="0,24,0"
+                                    Duration="0:0:0.2" />
+                                <animations:OpacityAnimation
+                                    EasingMode="EaseOut"
+                                    From="1"
+                                    To="0"
+                                    Duration="0:0:0.1" />
+                            </animations:ImplicitAnimationSet>
+                        </Grid.Resources>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
                             <RowDefinition />
                         </Grid.RowDefinitions>
                         <StackPanel Spacing="8">
                             <InfoBar
+                                x:Name="ExperimentalInfoBar"
                                 Title="Experimental API"
+                                x:Load="{x:Bind IsExperimental}"
                                 BorderThickness="0,0,0,1"
                                 IsClosable="False"
                                 IsOpen="{x:Bind IsExperimental}"
                                 Message="This example uses an experimental Windows App SDK API that may change before release."
-                                Severity="Warning"
-                                Visibility="{x:Bind IsExperimental}" />
+                                Severity="Warning" />
                             <SelectorBar
                                 x:Name="SelectorBarControl"
                                 Margin="4,0,0,0"
@@ -268,12 +256,13 @@
                 </Expander>
 
                 <Border
+                    x:Name="ExperimentalBorder"
                     Grid.RowSpan="3"
+                    x:Load="{x:Bind IsExperimental}"
                     BorderBrush="{ThemeResource InfoBarWarningSeverityIconBackground}"
                     BorderThickness="1"
                     CornerRadius="8"
-                    IsHitTestVisible="False"
-                    Visibility="{x:Bind IsExperimental}" />
+                    IsHitTestVisible="False" />
             </Grid>
             <VisualStateManager.VisualStateGroups>
                 <VisualStateGroup>

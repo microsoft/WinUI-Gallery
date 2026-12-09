@@ -1,6 +1,7 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.Windows.AppLifecycle;
@@ -11,8 +12,10 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using System.Threading.Tasks;
 using Windows.ApplicationModel.Activation;
 using WinUIGallery.Helpers;
+using WinUIGallery.Models;
 using WinUIGallery.Pages;
 using static WinUIGallery.Helpers.NativeMethods;
 
@@ -42,6 +45,9 @@ sealed partial class App : Application
     /// <param name="e">Details about the launch request and process.</param>
     protected override void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
     {
+        // Start loading ControlInfoData.json on a background thread while MainWindow initializes.
+        Task<IEnumerable<ControlInfoDataGroup>> groupsTask = ControlInfoDataSource.Instance.GetGroupsAsync();
+
         IdleSynchronizer.Init();
 
         MainWindow = new MainWindow();
@@ -56,7 +62,7 @@ sealed partial class App : Application
 
         SetWindowKeyHook();
 
-        EnsureWindow();
+        EnsureWindow(groupsTask);
 
         if (SettingsHelper.Current.IsFirstRun)
         {
@@ -103,10 +109,9 @@ sealed partial class App : Application
         throw new Exception($"A debug binding failed: " + e.Message);
     }
 
-    private async void EnsureWindow()
+    private async void EnsureWindow(Task<IEnumerable<ControlInfoDataGroup>> groupsTask)
     {
-        await ControlInfoDataSource.Instance.GetGroupsAsync();
-        await IconsDataSource.Instance.LoadIcons();
+        await groupsTask;
 
         MainWindow.AddNavigationMenuItems();
 
@@ -167,11 +172,14 @@ sealed partial class App : Application
             navItem.IsSelected = true;
         }
 
-        // Initialize the taskbar JumpList with fixed tasks and favorites.
-        await JumpListHelper.UpdateJumpListAsync();
-
-        // Activate the startup window.
+        // Activate the startup window before non-critical taskbar JumpList updates.
         MainWindow.Activate();
+
+        // Defer JumpList IPC until after initial frame presentation.
+        MainWindow.dispatcherQueue.TryEnqueue(DispatcherQueuePriority.Low, () =>
+        {
+            _ = JumpListHelper.UpdateJumpListAsync();
+        });
     }
 
     /// <summary>

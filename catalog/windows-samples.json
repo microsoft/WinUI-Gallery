@@ -3266,7 +3266,9 @@
         "Style"
       ],
       "usings": [
-        "Microsoft.UI.Xaml.Controls"
+        "Microsoft.UI.Xaml",
+        "Microsoft.UI.Xaml.Controls",
+        "System"
       ],
       "keywords": [
         "Object",

@@ -9,12 +9,11 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Media;
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using Windows.ApplicationModel.DataTransfer;
-using Windows.Storage;
 using WinUIGallery.Helpers;
 
 namespace WinUIGallery.Controls;
@@ -28,6 +27,8 @@ public enum SampleCodePresenterType
 
 public sealed partial class SampleCodePresenter : UserControl
 {
+    private static readonly ConcurrentDictionary<string, string> _sampleFileCache = new(StringComparer.OrdinalIgnoreCase);
+
     public static readonly DependencyProperty CodeProperty = DependencyProperty.Register("Code", typeof(string), typeof(SampleCodePresenter), new PropertyMetadata("", OnDependencyPropertyChanged));
     public string Code
     {
@@ -64,7 +65,7 @@ public sealed partial class SampleCodePresenter : UserControl
         }
     }
 
-    public static readonly DependencyProperty SubstitutionsProperty = DependencyProperty.Register("Substitutions", typeof(IList<ControlExampleSubstitution>), typeof(ControlExample), new PropertyMetadata(null));
+    public static readonly DependencyProperty SubstitutionsProperty = DependencyProperty.Register("Substitutions", typeof(IList<ControlExampleSubstitution>), typeof(SampleCodePresenter), new PropertyMetadata(null));
     public IList<ControlExampleSubstitution> Substitutions
     {
         get { return (IList<ControlExampleSubstitution>)GetValue(SubstitutionsProperty); }
@@ -74,12 +75,15 @@ public sealed partial class SampleCodePresenter : UserControl
     public bool IsEmpty => string.IsNullOrEmpty(Code) && string.IsNullOrEmpty(CodeSourceFile);
 
     private string actualCode = "";
-    private static Regex SubstitutionPattern = new Regex(@"\$\(([^\)]+)\)");
+    private static readonly Regex SubstitutionPattern = new Regex(@"\$\(([^\)]+)\)", RegexOptions.Compiled);
     private RichTextBlock? sampleCodeRTB;
+    private ScrollBar? _horizontalScrollBar;
+    private DispatcherTimer? _scrollTimer;
+    private bool _isCodePresenterLoaded;
 
     public SampleCodePresenter()
     {
-        this.InitializeComponent();
+        InitializeComponent();
     }
 
     private static void OnDependencyPropertyChanged(DependencyObject target, DependencyPropertyChangedEventArgs args)
@@ -87,20 +91,16 @@ public sealed partial class SampleCodePresenter : UserControl
         if (target is SampleCodePresenter presenter)
         {
             presenter.ReevaluateVisibility();
-            presenter.GenerateSyntaxHighlightedContent();
+            if (presenter._isCodePresenterLoaded)
+            {
+                presenter.GenerateSyntaxHighlightedContent();
+            }
         }
     }
 
     private void ReevaluateVisibility()
     {
-        if (IsEmpty)
-        {
-            Visibility = Visibility.Collapsed;
-        }
-        else
-        {
-            Visibility = Visibility.Visible;
-        }
+        Visibility = IsEmpty ? Visibility.Collapsed : Visibility.Visible;
     }
 
     private void SampleCodePresenter_Loaded(object sender, RoutedEventArgs e)
@@ -112,8 +112,40 @@ public sealed partial class SampleCodePresenter : UserControl
         {
             foreach (var substitution in Substitutions)
             {
+                substitution.ValueChanged -= OnValueChanged;
                 substitution.ValueChanged += OnValueChanged;
             }
+        }
+    }
+
+    private void SampleCodePresenter_Unloaded(object sender, RoutedEventArgs e)
+    {
+        _isCodePresenterLoaded = false;
+
+        if (Substitutions != null)
+        {
+            foreach (var substitution in Substitutions)
+            {
+                substitution.ValueChanged -= OnValueChanged;
+            }
+        }
+
+        if (sampleCodeRTB != null)
+        {
+            sampleCodeRTB.SelectionChanged -= SampleCodeRTB_SelectionChanged;
+        }
+
+        if (_horizontalScrollBar != null)
+        {
+            _horizontalScrollBar.Scroll -= HorizontalScrollBar_Scroll;
+            _horizontalScrollBar.Tag = null;
+            _horizontalScrollBar = null;
+        }
+
+        if (_scrollTimer != null)
+        {
+            _scrollTimer.Stop();
+            _scrollTimer = null;
         }
     }
 
@@ -132,6 +164,7 @@ public sealed partial class SampleCodePresenter : UserControl
 
     private void CodePresenter_Loaded(object sender, RoutedEventArgs e)
     {
+        _isCodePresenterLoaded = true;
         GenerateSyntaxHighlightedContent();
     }
 
@@ -139,25 +172,18 @@ public sealed partial class SampleCodePresenter : UserControl
     {
         // If the theme has changed after the user has already opened the app (ie. via settings), then the new locally set theme will overwrite the colors that are set during Loaded.
         // Therefore we need to re-format the REB to use the correct colors.
-        GenerateSyntaxHighlightedContent();
+        if (_isCodePresenterLoaded)
+        {
+            GenerateSyntaxHighlightedContent();
+        }
     }
 
     private void OnValueChanged(ControlExampleSubstitution sender, object? _)
     {
-        GenerateSyntaxHighlightedContent();
-    }
-
-    private Uri GetDerivedSource(string sourceRelativePath)
-    {
-        Uri derivedSource = new Uri(new Uri("ms-appx:///Samples/SampleCode/"), sourceRelativePath);
-
-        return derivedSource;
-    }
-
-    private string GetDerivedSourceUnpackaged(string sourceRelativePath)
-    {
-        string derviedSourceString = "Samples\\SampleCode\\" + sourceRelativePath;
-        return derviedSourceString;
+        if (_isCodePresenterLoaded)
+        {
+            GenerateSyntaxHighlightedContent();
+        }
     }
 
     private void GenerateSyntaxHighlightedContent()
@@ -182,22 +208,11 @@ public sealed partial class SampleCodePresenter : UserControl
     {
         if (sourceRelativePath != null && sourceRelativePath.EndsWith("txt", StringComparison.Ordinal))
         {
-            StorageFile? file = null;
-            if (!NativeMethods.IsAppPackaged)
+            if (!_sampleFileCache.TryGetValue(sourceRelativePath, out string? sampleString))
             {
-                var relativePath = GetDerivedSourceUnpackaged(sourceRelativePath);
-
-                var sourcePath = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, relativePath));
-
-                file = await StorageFile.GetFileFromPathAsync(sourcePath);
+                sampleString = await FileLoader.LoadText("Samples/SampleCode/" + sourceRelativePath);
+                _sampleFileCache[sourceRelativePath] = sampleString;
             }
-            else
-            {
-                Uri derivedSource = GetDerivedSource(sourceRelativePath);
-                file = await StorageFile.GetFileFromApplicationUriAsync(derivedSource);
-            }
-
-            string sampleString = await FileIO.ReadTextAsync(file);
 
             FormatAndRenderSampleFromString(sampleString, presenter, highlightLanguage);
         }
@@ -240,14 +255,18 @@ public sealed partial class SampleCodePresenter : UserControl
         var automationName = "Copy " + name + " Code";
         AutomationProperties.SetName(CopyCodeButton, automationName);
 
-        var formatter = GenerateRichTextFormatter();
         if (SampleType == SampleCodePresenterType.Inline)
         {
             CodeScrollViewer.Content = new TextBlock() { FontFamily = new FontFamily("Consolas, Cascadia Code"), Text = actualCode, IsTextSelectionEnabled = true, TextTrimming = TextTrimming.CharacterEllipsis };
-            CodeScrollViewer.UpdateLayout();
         }
         else
         {
+            if (sampleCodeRTB != null)
+            {
+                sampleCodeRTB.SelectionChanged -= SampleCodeRTB_SelectionChanged;
+            }
+
+            var formatter = GenerateRichTextFormatter();
             sampleCodeRTB = new RichTextBlock { FontFamily = new FontFamily("Consolas, Cascadia Code") };
             formatter.FormatRichTextBlock(sampleString, highlightLanguage, sampleCodeRTB);
             CodePresenter.Content = sampleCodeRTB;
@@ -338,24 +357,28 @@ public sealed partial class SampleCodePresenter : UserControl
 
     private void CodeScrollViewer_Loaded(object sender, RoutedEventArgs e)
     {
+        if (_horizontalScrollBar != null)
+        {
+            return;
+        }
+
         ScrollBar? horizontalScrollBar = FindHorizontalScrollBar(CodeScrollViewer);
         if (horizontalScrollBar != null)
         {
-            // Create a timer and store it in the ScrollBar's Tag property.
-            DispatcherTimer scrollTimer = new DispatcherTimer
+            _horizontalScrollBar = horizontalScrollBar;
+            _scrollTimer = new DispatcherTimer
             {
                 Interval = TimeSpan.FromMilliseconds(500)
             };
-            scrollTimer.Tick += (s, args) =>
+            _scrollTimer.Tick += (s, args) =>
             {
-                scrollTimer.Stop();
+                _scrollTimer?.Stop();
                 if (IsCopyButtonVisible && sampleCodeRTB != null && string.IsNullOrEmpty(sampleCodeRTB.SelectedText))
                 {
                     CopyButtonBorder.Visibility = Visibility.Visible;
                 }
             };
-            horizontalScrollBar.Tag = scrollTimer;
-
+            horizontalScrollBar.Tag = _scrollTimer;
             horizontalScrollBar.Scroll += HorizontalScrollBar_Scroll;
         }
     }
