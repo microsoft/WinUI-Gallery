@@ -56,16 +56,21 @@ public sealed partial class MainWindow : Window
             AppWindow.Changed += (_, _) => AdjustNavigationViewMargin();
         }
 
-        InitializeSizePersistence();
+        if (NativeMethods.IsAppPackaged)
+        {
+            // Experimental API that automatically persists the window's placement.
+            PlacementId = "MainWindow";
+        }
+        else
+        {
+            InitializeUnpackagedSizePersistence();
+        }
     }
 
-    // Use a rudimenentary persistence mechanism to save the window size between app launches.
-    // In the future we hope to have persistence APIs directly in WinUI/WinAppSDK.
-    private void InitializeSizePersistence()
+    // Automatic placement persistence requires package identity, so keep size persistence for unpackaged builds.
+    private void InitializeUnpackagedSizePersistence()
     {
-        ApplicationData appData = NativeMethods.IsAppPackaged
-            ? ApplicationData.GetDefault()
-            : ApplicationData.GetForUnpackaged(ProcessInfoHelper.Publisher, ProcessInfoHelper.ProductName);
+        ApplicationData appData = ApplicationData.GetForUnpackaged(ProcessInfoHelper.Publisher, ProcessInfoHelper.ProductName);
 
         const string containerName = "MainWindow_Settings";
         const string valueName = "SavedSize";
