@@ -5,25 +5,27 @@ languages:
   - xaml
 products:
   - windows
-  - windows-uwp
+  - windows-app-sdk
 statusNotificationTargets:
 - controlsgallery@microsoft.com 
 description: Demonstrates the usage of all XAML/WinUI controls in an interactive format.
 ---
 
-# XAML Controls Gallery
+# WinUI 3 Gallery
 
 ![Xaml Gallery Screenshot](README_Images/XamlGalleryLanding.PNG)
 
 [![Build Status](https://dev.azure.com/stmoy/Xaml%20Controls%20Gallery/_apis/build/status/XAML%20Controls%20%20Gallery%20-%20CI%20Tests?branchName=master)](https://dev.azure.com/stmoy/Xaml%20Controls%20Gallery/_build/latest?definitionId=2&branchName=master)
 
-Shows all of the XAML controls in an interactive format. This app is the interactive companion to the [Fluent Design Guidelines](https://docs.microsoft.com/windows/uwp/design/basics/) and shows the usage of both UWP Xaml APIs and [Windows UI Library](https://docs.microsoft.com/windows/apps/winui/) APIs.
+Shows all of the XAML controls in an interactive format. This app is the interactive companion to the [Fluent Design Guidelines](https://learn.microsoft.com/windows/apps/design/) and shows the usage of [WinUI 3](https://learn.microsoft.com/windows/apps/winui/winui3/) APIs.
+
+This branch is the WinUI 2 Gallery (the `winui2` branch) migrated to WinUI 3 and the Windows App SDK. See [Differences from the WinUI 2 Gallery](#differences-from-the-winui-2-gallery).
 
 
-## The XAML Controls Gallery shows how to:
+## The Gallery shows how to:
 
 - **Specify XAML controls in markup:** Each control page shows the markup used to create each example.
-- **Use the Microsoft.UI.Xaml (WinUI) Library:** The app includes the latest WinUI NuGet package and shows how to use the [Windows UI Library](https://docs.microsoft.com/windows/apps/winui/) controls like NavigationView, SwipeControl, and more.
+- **Use WinUI 3:** The app uses the Windows App SDK NuGet package and shows how to use [WinUI](https://learn.microsoft.com/windows/apps/winui/) controls like NavigationView, SwipeControl, and more.
 
 - **Basic layout:** This sample will show all of the possible layout options for your app and allow you to interact with the panels to show how to achieve any layout you are looking for.
 - **Adaptive UI:** In addition to showing how each control responds to different form factors, the app itself is responsive and shows various methods for achieving adaptive UI.
@@ -31,7 +33,7 @@ Shows all of the XAML controls in an interactive format. This app is the interac
 
 ## Further information
 
->**Note**: The Xaml Controls Gallery requires Visual Studio [2017](http://go.microsoft.com/fwlink/?LinkID=532422) or [2019](https://visualstudio.microsoft.com/vs/) to build and Windows 10 to execute.
+>**Note**: Building this branch requires Visual Studio 2026 with the WinUI application development workload, which includes the .NET 10 SDK. The app runs on Windows 10 version 1809 (build 17763) or later, on x86, x64 and ARM64 devices.
 
 To obtain information about Windows 10 & 11 development, go to the [Windows Dev Center](https://developer.microsoft.com/windows)
 
@@ -44,13 +46,28 @@ If you find a bug **within the Xaml Controls Gallery** or want to request a new 
 If you find a bug **within your app (not in the Xaml Controls Gallery)** and need help, please [file an issue on the WinUI repo](https://github.com/microsoft/microsoft-ui-xaml/issues/new/choose).
 
 
+## Differences from the WinUI 2 Gallery
+
+Every page of the WinUI 2 Gallery is included. These work differently because WinUI 3, or the stable Windows App SDK, does not have the original feature:
+
+| Area | WinUI 2 Gallery | This app |
+|---|---|---|
+| InkCanvas and InkToolbar pages | Ink with pen pressure, handwriting recognition, selection and saving | Simple line drawing with a pen, highlighter, eraser and color toolbar. The ink controls are only in experimental Windows App SDK releases. |
+| Acrylic page, background acrylic samples | See-through to the desktop behind the window (`HostBackdrop`) | In-app acrylic. A whole window can use `DesktopAcrylicBackdrop` instead. |
+| Reveal page and Reveal styles | Reveal light effect | The same styles without the light effect |
+| WebView page | WebView (EdgeHTML) | WebView2 (Microsoft Edge, Chromium) |
+| MediaPlayerElement page, legacy sample | MediaElement | MediaPlayerElement |
+| Back button | System back button in the title bar | In-app back button, Alt+Left and the mouse back button |
+| Saving the current page | When the app is suspended | When the window closes |
+| Processor types | x86, x64, ARM and ARM64 | x86, x64 and ARM64. The Windows App SDK does not support 32-bit ARM. |
+
 ## Related topics
 
-[Get started with Windows 10 apps](https://docs.microsoft.com/windows/uwp/get-started/)  
+[Get started with WinUI](https://aka.ms/winui-getstarted)  
 
-[Install a prebuilt version of this app from Microsoft Store](https://www.microsoft.com/store/productId/9MSVH128X2ZT). Each control page in the application has links to relevant Microsoft Docs for that control.
+[Install the WinUI 2 Gallery from Microsoft Store](https://www.microsoft.com/store/productId/9MSVH128X2ZT). Each control page in the application has links to relevant Microsoft Docs for that control.
 
-[Windows UI Library (WinUI)](https://docs.microsoft.com/uwp/toolkits/winui/)
+[WinUI](https://learn.microsoft.com/windows/apps/winui/)
 
 ## Related samples
 

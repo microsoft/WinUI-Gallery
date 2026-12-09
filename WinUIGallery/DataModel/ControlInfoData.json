@@ -38,11 +38,11 @@
           "Docs": [
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/commanding#command-experiences-using-the-xamluicommand-class"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/commanding#command-experiences-using-the-xamluicommand-class"
             },
             {
               "Title": "XamlUICommand - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.input.xamluicommand"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.input.xamluicommand"
             }
           ],
           "RelatedControls": [
@@ -64,11 +64,11 @@
           "Docs": [
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/commanding#command-experiences-using-the-standarduicommand-class"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/commanding#command-experiences-using-the-standarduicommand-class"
             },
             {
               "Title": "StandardUICommand - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.input.standarduicommand"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.input.standarduicommand"
             }
           ],
           "RelatedControls": [
@@ -91,27 +91,27 @@
           "Docs": [
             {
               "Title": "AppBarButton - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.appbarbutton"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.appbarbutton"
             },
             {
               "Title": "SymbolIcon - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.symbolicon"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.symbolicon"
             },
             {
               "Title": "FontIcon - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.fonticon"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.fonticon"
             },
             {
               "Title": "BitmapIcon - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.bitmapicon"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.bitmapicon"
             },
             {
               "Title": "PathIcon - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.pathicon"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.pathicon"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/controls-and-patterns/app-bars"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/command-bar"
             }
           ],
           "RelatedControls": [ "AppBarToggleButton", "AppBarSeparator", "CommandBar" ]
@@ -129,11 +129,11 @@
           "Docs": [
             {
               "Title": "AppBarSeparator - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.appbarseparator"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.appbarseparator"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/controls-and-patterns/app-bars"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/command-bar"
             }
           ],
           "RelatedControls": [
@@ -155,27 +155,27 @@
           "Docs": [
             {
               "Title": "AppBarToggleButton - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.appbartogglebutton"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.appbartogglebutton"
             },
             {
               "Title": "SymbolIcon - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.symbolicon"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.symbolicon"
             },
             {
               "Title": "FontIcon - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.fonticon"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.fonticon"
             },
             {
               "Title": "BitmapIcon - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.bitmapicon"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.bitmapicon"
             },
             {
               "Title": "PathIcon - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.pathicon"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.pathicon"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/controls-and-patterns/app-bars"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/command-bar"
             }
           ],
           "RelatedControls": [
@@ -197,11 +197,11 @@
           "Docs": [
             {
               "Title": "CommandBar - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.commandbar"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.commandbar"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/controls-and-patterns/app-bars"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/command-bar"
             }
           ],
           "RelatedControls": [
@@ -222,11 +222,11 @@
           "Docs": [
             {
               "Title": "MenuBar - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/Windows.UI.Xaml.Controls.MenuBar"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.menubar"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/menus"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/menus"
             }
           ],
           "RelatedControls": [
@@ -249,11 +249,11 @@
           "Docs": [
             {
               "Title": "CommandBarFlyout - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.commandbarflyout"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.commandbarflyout"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/command-bar-flyout"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/command-bar-flyout"
             }
           ],
           "RelatedControls": [
@@ -278,23 +278,23 @@
           "Docs": [
             {
               "Title": "MenuFlyout - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.menuflyout"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.menuflyout"
             },
             {
               "Title": "MenuFlyoutItem - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.menuflyoutitem"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.menuflyoutitem"
             },
             {
               "Title": "MenuFlyoutSeparator - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.menuflyoutseparator"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.menuflyoutseparator"
             },
             {
               "Title": "ToggleMenuFlyoutItem - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.togglemenuflyoutitem"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.togglemenuflyoutitem"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/menus"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/menus"
             }
           ],
           "RelatedControls": [
@@ -316,19 +316,19 @@
           "Docs": [
             {
               "Title": "SwipeControl - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.swipecontrol"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.swipecontrol"
             },
             {
               "Title": "SwipeItems - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.swipeitems"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.swipeitems"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/swipe"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/swipe"
             },
             {
               "Title": "Gesture Actions",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/collection-commanding/"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/collection-commanding"
             }
 
           ],
@@ -359,11 +359,11 @@
           "Docs": [
             {
               "Title": "FlipView - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.flipview"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.flipview"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/flipview"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/flipview"
             }
           ],
           "RelatedControls": [
@@ -385,11 +385,11 @@
           "Docs": [
             {
               "Title": "GridView - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.gridview"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.gridview"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/lists"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/lists"
             }
           ],
           "RelatedControls": [
@@ -410,11 +410,11 @@
           "Docs": [
             {
               "Title": "ListBox - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.listbox"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.listbox"
             },
             {
               "Title": "ListBoxItem - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.listboxitem"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.listboxitem"
             }
           ],
           "RelatedControls": [
@@ -437,11 +437,11 @@
           "Docs": [
             {
               "Title": "ListView - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.listview"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.listview"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/listview-and-gridview"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/listview-and-gridview"
             },
             {
               "Title": "Drag and Drop - Full Sample",
@@ -449,15 +449,15 @@
             },
             {
               "Title": "CollectionViewSource - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/Windows.UI.Xaml.Data.CollectionViewSource#see-also"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.data.collectionviewsource#see-also"
             },
             {
               "Title": "Filtering collections and lists through user input",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/listview-filtering"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/listview-filtering"
             },
             {
               "Title": "Inverted Lists",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/inverted-lists"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/inverted-lists"
             },
             {
               "Title": "Inverted Lists - Full Sample",
@@ -484,17 +484,17 @@
           "Docs": [
             {
               "Title": "RefreshContainer - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/Windows.UI.Xaml.Controls.RefreshContainer"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.refreshcontainer"
             },
             {
 
               "Title": "RefreshVisualizer - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/Windows.UI.Xaml.Controls.RefreshVisualizer"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.refreshvisualizer"
             },
             {
 
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/pull-to-refresh"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/pull-to-refresh"
             }
           ]
         },
@@ -510,11 +510,11 @@
           "Docs": [
             {
               "Title": "TreeView - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/Windows.UI.Xaml.Controls.TreeView"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.treeview"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/tree-view"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/tree-view"
             }
           ]
         },
@@ -538,7 +538,7 @@
             },
             {
               "Title": "Windows Community Toolkit",
-              "Uri": "https://docs.microsoft.com/windows/communitytoolkit/"
+              "Uri": "https://learn.microsoft.com/windows/communitytoolkit/"
             }
           ],
           "RelatedControls": [
@@ -568,11 +568,11 @@
           "Docs": [
             {
               "Title": "CalendarDatePicker - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.calendardatepicker"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.calendardatepicker"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/calendar-date-picker"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/calendar-date-picker"
             }
           ],
           "RelatedControls": [
@@ -592,11 +592,11 @@
           "Docs": [
             {
               "Title": "CalendarView - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.calendarview"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.calendarview"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/calendar-view"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/calendar-view"
             }
           ],
           "RelatedControls": [
@@ -617,11 +617,11 @@
           "Docs": [
             {
               "Title": "DatePicker - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.datepicker"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.datepicker"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/date-picker"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/date-picker"
             }
           ],
           "RelatedControls": [
@@ -642,11 +642,11 @@
           "Docs": [
             {
               "Title": "TimePicker - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.timepicker"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.timepicker"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/time-picker"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/time-picker"
             }
           ],
           "RelatedControls": [
@@ -676,11 +676,11 @@
           "Docs": [
             {
               "Title": "Button - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.button"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.button"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/buttons"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/buttons"
             }
           ],
           "RelatedControls": [
@@ -703,11 +703,11 @@
           "Docs": [
             {
               "Title": "DropDownButton - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.dropdownbutton"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.dropdownbutton"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/buttons"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/buttons"
             }
           ],
           "RelatedControls": [
@@ -733,11 +733,11 @@
           "Docs": [
             {
               "Title": "HyperlinkButton - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.hyperlinkbutton"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.hyperlinkbutton"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/hyperlinks"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/hyperlinks"
             }
           ],
           "RelatedControls": [
@@ -760,11 +760,11 @@
           "Docs": [
             {
               "Title": "RepeatButton - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.primitives.repeatbutton"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.primitives.repeatbutton"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/buttons"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/buttons"
             }
           ],
           "RelatedControls": [
@@ -786,11 +786,11 @@
           "Docs": [
             {
               "Title": "ToggleButton - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.primitives.togglebutton"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.primitives.togglebutton"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/buttons#create-a-toggle-split-button"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/buttons#create-a-toggle-split-button"
             }
           ],
           "RelatedControls": [
@@ -815,11 +815,11 @@
           "Docs": [
             {
               "Title": "SplitButton - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.splitbutton"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.splitbutton"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/buttons#create-a-split-button"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/buttons#create-a-split-button"
             }
           ],
           "RelatedControls": [
@@ -845,11 +845,11 @@
           "Docs": [
             {
               "Title": "ToggleSplitButton - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.togglesplitbutton"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.togglesplitbutton"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/buttons"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/buttons"
             }
           ],
           "RelatedControls": [
@@ -874,11 +874,11 @@
           "Docs": [
             {
               "Title": "CheckBox - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.checkbox"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.checkbox"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/checkbox"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/checkbox"
             }
           ],
           "RelatedControls": [
@@ -899,11 +899,11 @@
           "Docs": [
             {
               "Title": "ColorPicker - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/Windows.UI.Xaml.Controls.ColorPicker"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.colorpicker"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/color-picker"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/color-picker"
             }
           ],
           "RelatedControls": [
@@ -923,15 +923,15 @@
           "Docs": [
             {
               "Title": "ComboBox - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.combobox"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.combobox"
             },
             {
               "Title": "ComboBoxItem - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.comboboxitem"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.comboboxitem"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/combo-box"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/combo-box"
             }
           ],
           "RelatedControls": [
@@ -956,11 +956,11 @@
           "Docs": [
             {
               "Title": "RadioButton - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.radiobutton"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.radiobutton"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/radio-button"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/radio-button"
             }
           ],
           "RelatedControls": [
@@ -982,11 +982,11 @@
           "Docs": [
             {
               "Title": "RatingControl - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/Windows.UI.Xaml.Controls.RatingControl"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.ratingcontrol"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/rating"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/rating"
             }
           ],
           "RelatedControls": [
@@ -1007,11 +1007,11 @@
           "Docs": [
             {
               "Title": "Slider - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.slider"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.slider"
             },
             {
               "Title": "Guidelines",
-              "Uri": "http://docs.microsoft.com/windows/uwp/design/controls-and-patterns/slider"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/slider"
             }
           ],
           "RelatedControls": [
@@ -1033,11 +1033,11 @@
           "Docs": [
             {
               "Title": "ToggleSwitch - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.toggleswitch"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.toggleswitch"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/toggles"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/toggles"
             }
           ],
           "RelatedControls": [
@@ -1069,11 +1069,11 @@
           "Docs": [
             {
               "Title": "AutomationProperties - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.automation.automationproperties"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.automation.automationproperties"
             },
             {
               "Title": "Accessibility Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/accessibility/accessibility"
+              "Uri": "https://learn.microsoft.com/windows/apps/design/accessibility/accessibility-overview"
             }
           ],
           "RelatedControls": [
@@ -1094,11 +1094,11 @@
           "Docs": [
             {
               "Title": "InfoBadge - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/microsoft.ui.xaml.controls.infobadge"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.infobadge"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/infobadge"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/info-badge"
             }
           ],
           "RelatedControls": [
@@ -1119,11 +1119,11 @@
           "Docs": [
             {
               "Title": "InfoBar - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/microsoft.ui.xaml.controls.infobar"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.infobar"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/infobar"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/infobar"
             }
           ],
           "RelatedControls": [
@@ -1144,11 +1144,11 @@
           "Docs": [
             {
               "Title": "ProgressBar - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/Microsoft.UI.Xaml.Controls.ProgressBar"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.progressbar"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/progress-controls"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/progress-controls"
             }
           ],
           "RelatedControls": [
@@ -1167,11 +1167,11 @@
           "Docs": [
             {
               "Title": "ProgressRing - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/microsoft.ui.xaml.controls.progressring"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.progressring"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/progress-controls"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/progress-controls"
             }
           ],
           "RelatedControls": [
@@ -1191,11 +1191,11 @@
           "Docs": [
             {
               "Title": "ToolTip - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.tooltip"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.tooltip"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/tooltips"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/tooltips"
             }
           ],
           "RelatedControls": [
@@ -1227,11 +1227,11 @@
           "Docs": [
             {
               "Title": "ContentDialog - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.contentdialog"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.contentdialog"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/dialogs-and-flyouts/dialogs"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/dialogs-and-flyouts/dialogs"
             }
           ],
           "RelatedControls": [
@@ -1254,11 +1254,11 @@
           "Docs": [
             {
               "Title": "Flyout - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.flyout"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.flyout"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/dialogs"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/dialogs-and-flyouts/"
             }
           ],
           "RelatedControls": [
@@ -1281,11 +1281,11 @@
           "Docs": [
             {
               "Title": "TeachingTip - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/microsoft.ui.xaml.controls.teachingtip"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.teachingtip"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/dialogs-and-flyouts/teaching-tip"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/dialogs-and-flyouts/teaching-tip"
             }
           ],
           "RelatedControls": [
@@ -1317,11 +1317,11 @@
           "Docs": [
             {
               "Title": "PipsPager - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.pipspager"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.pipspager"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/apps/design/controls/pipspager"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/pipspager"
             }
 
           ],
@@ -1344,11 +1344,11 @@
           "Docs": [
             {
               "Title": "ScrollViewer - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.scrollviewer"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.scrollviewer"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/scroll-controls"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/scroll-controls"
             }
           ],
           "RelatedControls": [
@@ -1372,11 +1372,11 @@
           "Docs": [
             {
               "Title": "SemanticZoom - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.semanticzoom"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.semanticzoom"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/semantic-zoom"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/semantic-zoom"
             }
           ],
           "RelatedControls": [
@@ -1406,7 +1406,7 @@
           "Docs": [
             {
               "Title": "Border - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.border"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.border"
             }
           ],
           "RelatedControls": [
@@ -1429,11 +1429,11 @@
           "Docs": [
             {
               "Title": "Canvas - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.canvas"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.canvas"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/layout/layout-panels"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/layout-panels"
             }
           ],
           "RelatedControls": [
@@ -1456,11 +1456,11 @@
           "Docs": [
             {
               "Title": "Expander - API",
-              "Uri": "https://docs.microsoft.com/windows/winui/api/microsoft.ui.xaml.controls.expander"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.expander"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/apps/design/controls/expander"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/expander"
             }
           ],
           "RelatedControls": [
@@ -1481,19 +1481,19 @@
           "Docs": [
             {
               "Title": "ItemsRepeater - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/microsoft.ui.xaml.controls.itemsrepeater?view=winui-2.2"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.itemsrepeater"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/items-repeater"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/items-repeater"
             },
             {
               "Title": "StackLayout - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/microsoft.ui.xaml.controls.stacklayout?view=winui-2.3"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.stacklayout"
             },
             {
               "Title": "UniformGridLayout - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/microsoft.ui.xaml.controls.uniformgridlayout?view=winui-2.3"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.uniformgridlayout"
             }
           ],
           "RelatedControls": [
@@ -1514,15 +1514,15 @@
           "Docs": [
             {
               "Title": "Grid - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.grid"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.grid"
             },
             {
               "Title": "Tutorial",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/layout/grid-tutorial"
+              "Uri": "https://learn.microsoft.com/windows/apps/design/layout/grid-tutorial"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/layout/layout-panels#grid"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/layout-panels#grid"
             }
           ],
           "RelatedControls": [
@@ -1546,11 +1546,11 @@
           "Docs": [
             {
               "Title": "RadioButtons - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/microsoft.ui.xaml.controls.radiobuttons?view=winui-2.4"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.radiobuttons"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/radio-button"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/radio-button"
             }
           ],
           "RelatedControls": [
@@ -1572,11 +1572,11 @@
           "Docs": [
             {
               "Title": "RelativePanel - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.relativepanel"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.relativepanel"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/layout/layout-panels"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/layout-panels"
             }
           ],
           "RelatedControls": [
@@ -1599,11 +1599,11 @@
           "Docs": [
             {
               "Title": "SplitView - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.splitview"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.splitview"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/split-view"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/split-view"
             }
           ],
           "RelatedControls": [
@@ -1626,11 +1626,11 @@
           "Docs": [
             {
               "Title": "StackPanel - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.stackpanel"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.stackpanel"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/layout/layout-panels"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/layout-panels"
             }
           ],
           "RelatedControls": [
@@ -1653,11 +1653,11 @@
           "Docs": [
             {
               "Title": "VariableSizedWrapGrid - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.variablesizedwrapgrid"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.variablesizedwrapgrid"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/layout/layout-panels"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/layout-panels"
             }
           ],
           "RelatedControls": [
@@ -1680,7 +1680,7 @@
           "Docs": [
             {
               "Title": "Viewbox - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.viewbox"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.viewbox"
             }
           ],
           "RelatedControls": [
@@ -1714,11 +1714,11 @@
           "Docs": [
             {
               "Title": "BreadcrumbBar - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/microsoft.ui.xaml.controls.breadcrumbbar"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.breadcrumbbar"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/breadcrumbbar"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/breadcrumbbar"
             }
           ],
           "RelatedControls": [
@@ -1740,11 +1740,11 @@
           "Docs": [
             {
               "Title": "NavigationView - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/Windows.UI.Xaml.Controls.NavigationView"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.navigationview"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/navigationview"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/navigationview"
             }
           ],
           "RelatedControls": [
@@ -1764,11 +1764,11 @@
           "Docs": [
             {
               "Title": "Pivot - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.pivot"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.pivot"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/pivot"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/pivot"
             }
           ],
           "RelatedControls": [
@@ -1791,15 +1791,15 @@
           "Docs": [
             {
               "Title": "TabView - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/microsoft.ui.xaml.controls.tabview?view=winui-2.2"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.tabview"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/tab-view"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/tab-view"
             },
             {
-              "Title": "Show multiple views for an app",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/layout/show-multiple-views"
+              "Title": "Manage app windows",
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/manage-app-windows"
             }
           ],
           "RelatedControls": [
@@ -1830,7 +1830,7 @@
           "Docs": [
             {
               "Title": "AnimatedVisualPlayer - API",
-              "Uri": "https://www.docs.microsoft.com/uwp/api/microsoft.ui.xaml.controls.animatedvisualplayer"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.animatedvisualplayer"
             },
             {
               "Title": "Full Samples",
@@ -1838,15 +1838,15 @@
             },
             {
               "Title": "Tutorials",
-              "Uri": "https://docs.microsoft.com/windows/communitytoolkit/animations/lottie#tutorials"
+              "Uri": "https://learn.microsoft.com/windows/communitytoolkit/animations/lottie#tutorials"
             },
             {
               "Title": "Lottie Overview",
-              "Uri": "https://docs.microsoft.com/windows/communitytoolkit/animations/lottie"
+              "Uri": "https://learn.microsoft.com/windows/communitytoolkit/animations/lottie"
             },
             {
               "Title": "Lottie Windows - GitHub",
-              "Uri": "https://www.docs.microsoft.com/uwp/api/microsoft.ui.xaml.controls.animatedvisualplayer"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.animatedvisualplayer"
             }
           ]
         },
@@ -1862,11 +1862,11 @@
           "Docs": [
             {
               "Title": "Image - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.image"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.image"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/images-imagebrushes"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/images-imagebrushes"
             }
           ],
           "RelatedControls": [
@@ -1886,15 +1886,15 @@
           "Docs": [
             {
               "Title": "InkCanvas - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.inkcanvas"
+              "Uri": "https://learn.microsoft.com/uwp/api/windows.ui.xaml.controls.inkcanvas"
             },
             {
               "Title": "InkToolbar - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.inktoolbar"
+              "Uri": "https://learn.microsoft.com/uwp/api/windows.ui.xaml.controls.inktoolbar"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/inking-controls"
+              "Uri": "https://learn.microsoft.com/windows/uwp/ui-input/inking-controls"
             }
           ],
           "RelatedControls": [
@@ -1914,11 +1914,11 @@
           "Docs": [
             {
               "Title": "InkToolbar - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.inktoolbar"
+              "Uri": "https://learn.microsoft.com/uwp/api/windows.ui.xaml.controls.inktoolbar"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/inking-controls"
+              "Uri": "https://learn.microsoft.com/windows/uwp/ui-input/inking-controls"
             }
           ],
           "RelatedControls": [
@@ -1937,11 +1937,11 @@
           "Docs": [
             {
               "Title": "MediaPlayerElement - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.MediaPlayerElement"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.mediaplayerelement"
             },
             {
               "Title": "Media Playback",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/media-playback"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/media-playback"
             }
           ],
           "RelatedControls": [
@@ -1961,11 +1961,11 @@
           "Docs": [
             {
               "Title": "PersonPicture - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/Windows.UI.Xaml.Controls.PersonPicture"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.personpicture"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/person-picture"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/person-picture"
             }
           ],
           "RelatedControls": [
@@ -1984,11 +1984,11 @@
           "Docs": [
             {
               "Title": "Sound - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.elementsoundplayer"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.elementsoundplayer"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/style/sound"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/sound"
             }
           ]
         },
@@ -2004,11 +2004,11 @@
           "Docs": [
             {
               "Title": "WebView - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/Windows.UI.Xaml.Controls.WebView"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.webview2"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/web-view"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/webview2"
             },
             {
               "Title": "Full Sample",
@@ -2032,11 +2032,11 @@
           "Docs": [
             {
               "Title": "WebView2 - API",
-              "Uri": "https://docs.microsoft.com/en-us/windows/winui/api/microsoft.ui.xaml.controls.webview2"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.webview2"
             },
             {
               "Title": "Getting Started",
-              "Uri": "https://docs.microsoft.com/en-us/microsoft-edge/webview2/get-started/winui2"
+              "Uri": "https://learn.microsoft.com/microsoft-edge/webview2/get-started/winui"
             },
             {
               "Title": "Full Sample",
@@ -2071,11 +2071,11 @@
           "Docs": [
             {
               "Title": "Acrylic - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.media.acrylicbrush"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.media.acrylicbrush"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/style/acrylic"
+              "Uri": "https://learn.microsoft.com/windows/apps/design/style/acrylic"
             }
           ],
           "RelatedControls": [
@@ -2093,19 +2093,19 @@
           "Docs": [
             {
               "Title": "AnimatedIcon - API",
-              "Uri": "https://www.docs.microsoft.com/uwp/api/microsoft.ui.xaml.controls.animatedicon"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.animatedicon"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/apps/design/controls/animated-icon"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/animated-icon"
             },
             {
               "Title": "Lottie Overview",
-              "Uri": "https://docs.microsoft.com/windows/communitytoolkit/animations/lottie"
+              "Uri": "https://learn.microsoft.com/windows/communitytoolkit/animations/lottie"
             },
             {
               "Title": "Lottie Windows - GitHub",
-              "Uri": "https://www.docs.microsoft.com/uwp/api/microsoft.ui.xaml.controls.animatedvisualplayer"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.animatedvisualplayer"
             }
           ]
         },
@@ -2121,27 +2121,27 @@
           "Docs": [
             {
               "Title": "BitmapIcon - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.bitmapicon"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.bitmapicon"
             },
             {
               "Title": "FontIcon - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.fonticon"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.fonticon"
             },
             {
               "Title": "ImageIcon - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.imageicon"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.imageicon"
             },
             {
               "Title": "PathIcon - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.pathicon"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.pathicon"
             },
             {
               "Title": "SymbolIcon - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.symbolicon"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.symbolicon"
             },
             {
               "Title": "Icon Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/style/icons"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/icons"
             }
           ],
           "RelatedControls": [
@@ -2162,7 +2162,7 @@
           "Docs": [
             {
               "Title": "RadialGradientBrush - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/microsoft.ui.xaml.media.RadialGradientBrush"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.media.radialgradientbrush"
             }
           ],
           "RelatedControls": [
@@ -2182,11 +2182,11 @@
           "Docs": [
             {
               "Title": "Reveal Focus - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.application.focusvisualkind#Windows_UI_Xaml_Application_FocusVisualKind"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.application.focusvisualkind#Microsoft_UI_Xaml_Application_FocusVisualKind"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/style/reveal-focus"
+              "Uri": "https://learn.microsoft.com/windows/uwp/ui-input/reveal-focus"
             }
           ],
           "RelatedControls": [
@@ -2208,11 +2208,11 @@
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/style/color#scoping-with-a-resourcedictionary"
+              "Uri": "https://learn.microsoft.com/windows/apps/design/signature-experiences/color#scoping-with-a-resourcedictionary"
             },
             {
               "Title": "ColorPaletteResources - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.colorpaletteresources"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.colorpaletteresources"
             }
           ]
         },
@@ -2222,13 +2222,13 @@
           "Subtitle": "How to use a Resource Dictionary to enable compact sizing.",
           "ImagePath": "ms-appx:///Assets/ControlImages/CompactSizing.png",
           "ImageIconPath": "ms-appx:///Assets/ControlIcons/CompactSizingIcon.png",
-          "Description": "Compact dictionary included in WinUI 2.1. Allows you to create compact smaller apps by adding this at the page or the grid level.",
+          "Description": "Compact dictionary included in WinUI. Allows you to create compact smaller apps by adding this at the page or the grid level.",
           "Content": "",
           "IsNew": false,
           "Docs": [
             {
               "Title": "Spacing",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/style/spacing"
+              "Uri": "https://learn.microsoft.com/windows/apps/design/basics/content-basics"
             }
           ]
         }
@@ -2254,11 +2254,11 @@
           "Docs": [
             {
               "Title": "AutoSuggestBox - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.autosuggestbox"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.autosuggestbox"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/auto-suggest-box"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/auto-suggest-box"
             }
           ],
           "RelatedControls": [
@@ -2279,11 +2279,11 @@
           "Docs": [
             {
               "Title": "NumberBox - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/microsoft.ui.xaml.controls.numberbox"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.numberbox"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/number-box"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/number-box"
             }
           ],
           "RelatedControls": [
@@ -2305,11 +2305,11 @@
           "Docs": [
             {
               "Title": "PasswordBox - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.passwordbox"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.passwordbox"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/text-controls"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/text-controls"
             }
           ],
           "RelatedControls": [
@@ -2332,11 +2332,11 @@
           "Docs": [
             {
               "Title": "RichEditBox - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.richeditbox"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.richeditbox"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/text-controls"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/text-controls"
             }
           ],
           "RelatedControls": [
@@ -2359,11 +2359,11 @@
           "Docs": [
             {
               "Title": "RichTextBlock - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.richtextblock"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.richtextblock"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/text-controls"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/text-controls"
             }
           ],
           "RelatedControls": [
@@ -2387,11 +2387,11 @@
           "Docs": [
             {
               "Title": "TextBlock - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.textblock"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.textblock"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/text-controls"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/text-controls"
             }
           ],
           "RelatedControls": [
@@ -2415,11 +2415,11 @@
           "Docs": [
             {
               "Title": "TextBox - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.controls.textbox"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.textbox"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/controls-and-patterns/text-controls"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/text-controls"
             }
           ],
           "RelatedControls": [
@@ -2453,19 +2453,19 @@
           "Docs": [
             {
               "Title": "ConnectedAnimation - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.media.animation.connectedanimation"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.media.animation.connectedanimation"
             },
             {
               "Title": "ConnectedAnimationService - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.media.animation.connectedanimationservice"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.media.animation.connectedanimationservice"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/motion/connected-animation"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/motion/connected-animation"
             },
             {
               "Title": "Quickstart: Motion",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/motion/"
+              "Uri": "https://learn.microsoft.com/windows/apps/design/signature-experiences/motion"
             }
           ],
           "RelatedControls": [
@@ -2485,15 +2485,15 @@
           "Docs": [
             {
               "Title": "EasingFunctionBase - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.media.animation.easingfunctionbase"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.media.animation.easingfunctionbase"
             },
             {
               "Title": "Timing and Easing",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/motion/timing-and-easing"
+              "Uri": "https://learn.microsoft.com/windows/apps/design/motion/timing-and-easing"
             },
             {
               "Title": "Quickstart: Motion",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/motion/"
+              "Uri": "https://learn.microsoft.com/windows/apps/design/signature-experiences/motion"
             }
           ],
           "RelatedControls": [
@@ -2514,15 +2514,15 @@
           "Docs": [
             {
               "Title": "NavigationThemeTransition - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/Windows.UI.Xaml.Media.Animation.NavigationThemeTransition"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.media.animation.navigationthemetransition"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/motion/page-transitions"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/motion/page-transitions"
             },
             {
               "Title": "Quickstart: Motion",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/motion/"
+              "Uri": "https://learn.microsoft.com/windows/apps/design/signature-experiences/motion"
             }
           ],
           "RelatedControls": [
@@ -2542,15 +2542,15 @@
           "Docs": [
             {
               "Title": "Transitions - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.uielement.transitions#Windows_UI_Xaml_UIElement_Transitions"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.uielement.transitions#Microsoft_UI_Xaml_UIElement_Transitions"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/motion/xaml-animation#animations-available-in-the-library"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/motion/xaml-animation#animations-available-in-the-library"
             },
             {
               "Title": "Quickstart: Motion",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/motion/"
+              "Uri": "https://learn.microsoft.com/windows/apps/design/signature-experiences/motion"
             }
           ],
           "RelatedControls": [
@@ -2570,19 +2570,19 @@
           "Docs": [
             {
               "Title": "Quickstart: Motion",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/motion/"
+              "Uri": "https://learn.microsoft.com/windows/apps/design/signature-experiences/motion"
             },
             {
               "Title": "Composition Animation - API",
-              "Uri": "https://docs.microsoft.com/windows/uwp/composition/composition-animation"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/composition/composition-animation"
             },
             {
               "Title": "Guidelines - Xaml Property Animations",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/motion/xaml-property-animations"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/motion/xaml-property-animations"
             },
             {
               "Title": "Using the Visual Layer with XAML",
-              "Uri": "https://docs.microsoft.com/windows/uwp/composition/using-the-visual-layer-with-xaml"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/composition/using-the-visual-layer-with-xaml"
             }
           ],
           "RelatedControls": [
@@ -2601,15 +2601,15 @@
           "Docs": [
             {
               "Title": "Transitions - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/windows.ui.xaml.uielement.transitions#Windows_UI_Xaml_UIElement_Transitions"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.uielement.transitions#Microsoft_UI_Xaml_UIElement_Transitions"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/motion/motion-in-practice#implicit-animations"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/motion/motion-in-practice#implicit-animations"
             },
             {
               "Title": "Quickstart: Motion",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/motion/"
+              "Uri": "https://learn.microsoft.com/windows/apps/design/signature-experiences/motion"
             }
           ],
           "RelatedControls": [
@@ -2630,11 +2630,11 @@
           "Docs": [
             {
               "Title": "ParallaxView - API",
-              "Uri": "https://docs.microsoft.com/uwp/api/Windows.UI.Xaml.Controls.Parallaxview"
+              "Uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.parallaxview"
             },
             {
               "Title": "Guidelines",
-              "Uri": "https://docs.microsoft.com/windows/uwp/design/motion/parallax"
+              "Uri": "https://learn.microsoft.com/windows/apps/develop/motion/parallax"
             }
           ],
           "RelatedControls": [

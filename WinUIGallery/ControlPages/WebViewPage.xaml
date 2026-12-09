@@ -36,7 +36,7 @@
         </local:ControlExample.Example>
         <local:ControlExample.Xaml>
             <x:String>
-                &lt;WebView2 Source="https://docs.microsoft.com/en-us/windows/uwp/design/controls-and-patterns/web-view" /&gt;
+                &lt;WebView2 Source="https://learn.microsoft.com/windows/apps/develop/ui/controls/webview2" /&gt;
             </x:String>
         </local:ControlExample.Xaml>
     </local:ControlExample>
