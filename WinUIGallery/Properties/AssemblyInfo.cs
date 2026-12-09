@@ -27,3 +27,6 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyVersion("1.0.0.0")]
 [assembly: AssemblyFileVersion("1.0.0.0")]
 [assembly: ComVisible(false)]
+
+// GenerateAssemblyInfo is off because of this file, so state the minimum Windows version that the SDK would otherwise generate.
+[assembly: System.Runtime.Versioning.SupportedOSPlatform("windows10.0.17763.0")]
