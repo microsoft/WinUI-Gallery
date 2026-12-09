@@ -1,30 +1,30 @@
 ﻿
 private async void OpenButton_Click(object sender, RoutedEventArgs e)
 {
-    // Open a text file.
-    Windows.Storage.Pickers.FileOpenPicker open =
-        new Windows.Storage.Pickers.FileOpenPicker();
+    // Open a text file. A desktop app passes the picker the window it belongs to.
+    var open = new Microsoft.Windows.Storage.Pickers.FileOpenPicker(this.XamlRoot.ContentIslandEnvironment.AppWindowId);
     open.SuggestedStartLocation =
-        Windows.Storage.Pickers.PickerLocationId.DocumentsLibrary;
+        Microsoft.Windows.Storage.Pickers.PickerLocationId.DocumentsLibrary;
     open.FileTypeFilter.Add(".rtf");
 
-    Windows.Storage.StorageFile file = await open.PickSingleFileAsync();
+    var picked = await open.PickSingleFileAsync();
 
-    if (file != null)
+    if (picked != null)
     {
+        Windows.Storage.StorageFile file = await Windows.Storage.StorageFile.GetFileFromPathAsync(picked.Path);
         using (Windows.Storage.Streams.IRandomAccessStream randAccStream =
             await file.OpenAsync(Windows.Storage.FileAccessMode.Read))
         {
             // Load the file into the Document property of the RichEditBox.
-            editor.Document.LoadFromStream(Windows.UI.Text.TextSetOptions.FormatRtf, randAccStream);
+            editor.Document.LoadFromStream(Microsoft.UI.Text.TextSetOptions.FormatRtf, randAccStream);
         }
     }
 }
 
 private async void SaveButton_Click(object sender, RoutedEventArgs e)
 {
-    FileSavePicker savePicker = new FileSavePicker();
-    savePicker.SuggestedStartLocation = PickerLocationId.DocumentsLibrary;
+    var savePicker = new Microsoft.Windows.Storage.Pickers.FileSavePicker(this.XamlRoot.ContentIslandEnvironment.AppWindowId);
+    savePicker.SuggestedStartLocation = Microsoft.Windows.Storage.Pickers.PickerLocationId.DocumentsLibrary;
 
     // Dropdown of file types the user can save the file as
     savePicker.FileTypeChoices.Add("Rich Text", new List<string>() { ".rtf" });
@@ -32,9 +32,12 @@ private async void SaveButton_Click(object sender, RoutedEventArgs e)
     // Default file name if the user does not type one in or select a file to replace
     savePicker.SuggestedFileName = "New Document";
 
-    StorageFile file = await savePicker.PickSaveFileAsync();
-    if (file != null)
+    var picked = await savePicker.PickSaveFileAsync();
+    if (picked != null)
     {
+        StorageFolder folder = await StorageFolder.GetFolderFromPathAsync(System.IO.Path.GetDirectoryName(picked.Path));
+        StorageFile file = await folder.CreateFileAsync(System.IO.Path.GetFileName(picked.Path), CreationCollisionOption.OpenIfExists);
+
         // Prevent updates to the remote version of the file until we 
         // finish making changes and call CompleteUpdatesAsync.
         CachedFileManager.DeferUpdates(file);
@@ -42,7 +45,7 @@ private async void SaveButton_Click(object sender, RoutedEventArgs e)
         using (Windows.Storage.Streams.IRandomAccessStream randAccStream =
             await file.OpenAsync(Windows.Storage.FileAccessMode.ReadWrite))
         {
-            editor.Document.SaveToStream(Windows.UI.Text.TextGetOptions.FormatRtf, randAccStream);
+            editor.Document.SaveToStream(Microsoft.UI.Text.TextGetOptions.FormatRtf, randAccStream);
         }
 
         // Let Windows know that we're finished changing the file so the 
@@ -52,6 +55,9 @@ private async void SaveButton_Click(object sender, RoutedEventArgs e)
         {
             Windows.UI.Popups.MessageDialog errorBox =
                 new Windows.UI.Popups.MessageDialog("File " + file.Name + " couldn't be saved.");
+            // A desktop app tells the dialog which window it belongs to.
+            WinRT.Interop.InitializeWithWindow.Initialize(errorBox,
+                Microsoft.UI.Win32Interop.GetWindowFromWindowId(this.XamlRoot.ContentIslandEnvironment.AppWindowId));
             await errorBox.ShowAsync();
         }
     }
@@ -71,13 +77,13 @@ private void ColorButton_Click(object sender, RoutedEventArgs e)
 {
     // Extract the color of the button that was clicked.
     Button clickedColor = (Button)sender;
-    var rectangle = (Windows.UI.Xaml.Shapes.Rectangle)clickedColor.Content;
-    var color = ((Windows.UI.Xaml.Media.SolidColorBrush)rectangle.Fill).Color;
+    var rectangle = (Microsoft.UI.Xaml.Shapes.Rectangle)clickedColor.Content;
+    var color = ((Microsoft.UI.Xaml.Media.SolidColorBrush)rectangle.Fill).Color;
 
     editor.Document.Selection.CharacterFormat.ForegroundColor = color;
 
     fontColorButton.Flyout.Hide();
-    editor.Focus(Windows.UI.Xaml.FocusState.Keyboard);
+    editor.Focus(Microsoft.UI.Xaml.FocusState.Keyboard);
 }
 
 private void FindBoxHighlightMatches()

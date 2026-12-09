@@ -4,13 +4,12 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:contract7Present="using:Microsoft.UI.Xaml.Controls?IsApiContractPresent(Windows.Foundation.UniversalApiContract,7)"
+    xmlns:contract7Present="http://schemas.microsoft.com/winfx/2006/xaml/presentation?IsApiContractPresent(Windows.Foundation.UniversalApiContract,7)"
     xmlns:controls="using:AppUIBasics.Controls"
     x:Name="RootPanel"
     Margin="0,16,0,0"
     d:DesignHeight="250"
     d:DesignWidth="1000"
-    xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
     mc:Ignorable="d">
 
     <UserControl.Resources>
@@ -155,13 +154,13 @@
             </Grid>
 
             <!--  Sample code display  -->
-            <muxc:Expander Grid.Row="1" Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+            <Expander Grid.Row="1" Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
                 contract7Present:CornerRadius="0,0,8,8"
                 HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
                 
-                <muxc:Expander.Header>
+                <Expander.Header>
                     <TextBlock Text="Source code"/>
-                </muxc:Expander.Header>
+                </Expander.Header>
                 
                 <StackPanel x:DefaultBindMode="OneWay">
                     <controls:SampleCodePresenter
@@ -178,7 +177,7 @@
                         Substitutions="{x:Bind Substitutions}"
                         IsCSharpSample="true"/>
                 </StackPanel>
-            </muxc:Expander>
+            </Expander>
 
             <StackPanel x:Name="ScreenshotControls" Grid.Row="2" Orientation="Horizontal" Spacing="6" Margin="0,6,0,0" Visibility="Collapsed">
                 <Button

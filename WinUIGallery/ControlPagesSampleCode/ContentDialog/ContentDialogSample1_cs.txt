@@ -8,5 +8,7 @@
     dialog.DefaultButton = ContentDialogButton.Primary;
     dialog.Content = new ContentDialogContent();
 
+    // XamlRoot must be set in the case of a ContentDialog running in a Desktop app
+    dialog.XamlRoot = this.XamlRoot;
     var result = await dialog.ShowAsync();
 }

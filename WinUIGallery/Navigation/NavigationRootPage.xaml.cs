@@ -25,7 +25,6 @@ using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Navigation;
-using muxc = Microsoft.UI.Xaml.Controls;
 
 namespace AppUIBasics
 {
@@ -73,7 +72,7 @@ namespace AppUIBasics
 
             // Workaround for VisualState issue that should be fixed
             // by https://github.com/microsoft/microsoft-ui-xaml/pull/2271
-            NavigationViewControl.PaneDisplayMode = muxc.NavigationViewPaneDisplayMode.Left;
+            NavigationViewControl.PaneDisplayMode = NavigationViewPaneDisplayMode.Left;
 
             _navHelper = new RootFrameNavigationHelper(rootFrame, NavigationViewControl, this);
 
@@ -121,13 +120,13 @@ namespace AppUIBasics
                 NavigationOrientationHelper.UpdateTitleBar(NavigationOrientationHelper.IsLeftMode);
             };
 
-            NavigationViewControl.RegisterPropertyChangedCallback(muxc.NavigationView.PaneDisplayModeProperty, new DependencyPropertyChangedCallback(OnPaneDisplayModeChanged));
+            NavigationViewControl.RegisterPropertyChangedCallback(NavigationView.PaneDisplayModeProperty, new DependencyPropertyChangedCallback(OnPaneDisplayModeChanged));
         }
 
         private void OnPaneDisplayModeChanged(DependencyObject sender, DependencyProperty dp)
         {
-            var navigationView = sender as muxc.NavigationView;
-            NavigationRootPage.Current.AppTitleBar.Visibility = navigationView.PaneDisplayMode == muxc.NavigationViewPaneDisplayMode.Top ? Visibility.Collapsed : Visibility.Visible;
+            var navigationView = sender as NavigationView;
+            NavigationRootPage.Current.AppTitleBar.Visibility = navigationView.PaneDisplayMode == NavigationViewPaneDisplayMode.Top ? Visibility.Collapsed : Visibility.Visible;
         }
 
         void UpdateAppTitle()
@@ -152,11 +151,11 @@ namespace AppUIBasics
         {
             foreach (object rawGroup in this.NavigationView.MenuItems)
             {
-                if (rawGroup is muxc.NavigationViewItem group)
+                if (rawGroup is NavigationViewItem group)
                 {
                     foreach (object rawItem in group.MenuItems)
                     {
-                        if (rawItem is muxc.NavigationViewItem item)
+                        if (rawItem is NavigationViewItem item)
                         {
                             if ((string)item.Tag == id)
                             {
@@ -415,13 +414,13 @@ namespace AppUIBasics
             foreach (object rawItem in NavigationView.MenuItems)
             {
                 // Check if we encountered the separator
-                if (!(rawItem is muxc.NavigationViewItem))
+                if (!(rawItem is NavigationViewItem))
                 {
                     // Skipping this item
                     continue;
                 }
 
-                var item = rawItem as muxc.NavigationViewItem;
+                var item = rawItem as NavigationViewItem;
 
                 // Check if we are this category
                 if ((string)item.Content == name)
@@ -435,14 +434,14 @@ namespace AppUIBasics
                     // Maybe one of our items is? ಠಿ_ಠ
                     if (item.MenuItems.Count != 0)
                     {
-                        foreach (muxc.NavigationViewItem child in item.MenuItems)
+                        foreach (NavigationViewItem child in item.MenuItems)
                         {
                             if ((string)child.Content == name)
                             {
                                 // We are the item corresponding to the selected one, update selection!
 
                                 // Deal with differences in displaymodes
-                                if (NavigationView.PaneDisplayMode == muxc.NavigationViewPaneDisplayMode.Top)
+                                if (NavigationView.PaneDisplayMode == NavigationViewPaneDisplayMode.Top)
                                 {
                                     // In Topmode, the child is not visible, so set parent as selected
                                     // Everything else does not work unfortunately
