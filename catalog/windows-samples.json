@@ -335,9 +335,6 @@
         },
         "page": "WinUIGallery/Samples/Acrylic/AcrylicPage.xaml",
         "codeBehind": "WinUIGallery/Samples/Acrylic/AcrylicPage.xaml.cs",
-        "badges": [
-          "Updated"
-        ],
         "relatedSamples": [
           "microsoft/WinUI-Gallery#RadialGradientBrush",
           "microsoft/WinUI-Gallery#SystemBackdrops",
@@ -1465,9 +1462,6 @@
         "baseClasses": [
           "Object"
         ],
-        "badges": [
-          "New"
-        ],
         "relatedSamples": [
           "microsoft/WinUI-Gallery#AppNotification",
           "microsoft/WinUI-Gallery#InfoBadge"
@@ -1554,9 +1548,6 @@
         },
         "page": "WinUIGallery/Samples/Binding/BindingPage.xaml",
         "codeBehind": "WinUIGallery/Samples/Binding/BindingPage.xaml.cs",
-        "badges": [
-          "New"
-        ],
         "relatedSamples": [
           "microsoft/WinUI-Gallery#Templates",
           "microsoft/WinUI-Gallery#XamlResources",
@@ -2919,10 +2910,7 @@
           "title": "Styles"
         },
         "page": "WinUIGallery/Samples/CompactSizing/CompactSizingPage.xaml",
-        "codeBehind": "WinUIGallery/Samples/CompactSizing/CompactSizingPage.xaml.cs",
-        "badges": [
-          "Updated"
-        ]
+        "codeBehind": "WinUIGallery/Samples/CompactSizing/CompactSizingPage.xaml.cs"
       },
       "samples": [
         {
@@ -3263,10 +3251,7 @@
           "title": "System"
         },
         "page": "WinUIGallery/Samples/ContentIsland/ContentIslandPage.xaml",
-        "codeBehind": "WinUIGallery/Samples/ContentIsland/ContentIslandPage.xaml.cs",
-        "badges": [
-          "New"
-        ]
+        "codeBehind": "WinUIGallery/Samples/ContentIsland/ContentIslandPage.xaml.cs"
       },
       "samples": []
     },
@@ -3321,9 +3306,6 @@
           "DependencyObject",
           "FrameworkElement",
           "Control"
-        ],
-        "badges": [
-          "New"
         ],
         "relatedSamples": [
           "microsoft/WinUI-Gallery#Templates",
@@ -3401,10 +3383,7 @@
           "title": "Fundamentals"
         },
         "page": "WinUIGallery/Samples/CustomXamlConditionals/CustomXamlConditionalsPage.xaml",
-        "codeBehind": "WinUIGallery/Samples/CustomXamlConditionals/CustomXamlConditionalsPage.xaml.cs",
-        "badges": [
-          "New"
-        ]
+        "codeBehind": "WinUIGallery/Samples/CustomXamlConditionals/CustomXamlConditionalsPage.xaml.cs"
       },
       "samples": [
         {
@@ -5201,9 +5180,6 @@
         "codeBehind": "WinUIGallery/Samples/JumpList/JumpListPage.xaml.cs",
         "baseClasses": [
           "Object"
-        ],
-        "badges": [
-          "New"
         ]
       },
       "samples": [
@@ -6828,9 +6804,6 @@
           "UIElement",
           "FrameworkElement"
         ],
-        "badges": [
-          "New"
-        ],
         "relatedSamples": [
           "microsoft/WinUI-Gallery#ContentDialog"
         ]
@@ -7535,9 +7508,6 @@
           "UIElement",
           "FrameworkElement",
           "Control"
-        ],
-        "badges": [
-          "Updated"
         ],
         "relatedSamples": [
           "microsoft/WinUI-Gallery#NumberBox",
@@ -9305,9 +9275,6 @@
           "FrameworkElement",
           "Control"
         ],
-        "badges": [
-          "Updated"
-        ],
         "relatedSamples": [
           "microsoft/WinUI-Gallery#ListView",
           "microsoft/WinUI-Gallery#NavigationView",
@@ -10129,9 +10096,6 @@
           "UIElement",
           "FrameworkElement",
           "Control"
-        ],
-        "badges": [
-          "Updated"
         ],
         "relatedSamples": [
           "microsoft/WinUI-Gallery#AppWindow",

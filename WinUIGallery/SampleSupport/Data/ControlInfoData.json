@@ -87,7 +87,6 @@
             "DataContext"
           ],
           "Title": "Binding",
-          "IsNew": true,
           "Subtitle": "Connecting UI elements to data for automatic synchronization and updates.",
           "ImagePath": "ms-appx:///Assets/ControlImages/CodeTagIcon.png",
           "Description": "Binding in WinUI 3 is a way to connect a property of a control to a source, such as another property, a data object, or a view model. It keeps the data synchronized between the source and the target control, enabling dynamic updates.",
@@ -171,7 +170,6 @@
             "reusable control"
           ],
           "Title": "Custom & User Controls",
-          "IsNew": true,
           "Subtitle": "Create reusable UI components with custom functionality and appearance.",
           "BaseClasses": [
             "Object",
@@ -209,7 +207,6 @@
             "markup extension"
           ],
           "Title": "XAML Conditions",
-          "IsNew": true,
           "Subtitle": "Define custom XAML conditions evaluated at parse time using IXamlCondition.",
           "ApiNamespace": "Microsoft.UI.Xaml.Markup",
           "ImagePath": "ms-appx:///Assets/ControlImages/CodeTagIcon.png",
@@ -2234,7 +2231,6 @@
           "Subtitle": "A UI element displaying temporary content over existing interface.",
           "ImagePath": "ms-appx:///Assets/ControlImages/Popup.png",
           "Description": "The Popup Control allows your app to display temporary content above other UI elements. It can be used for lightweight interactions such as tooltips, notifications, or custom floating panels to enhance user workflows or highlight specific parts of the interface.",
-          "IsNew": true,
           "Docs": [
             {
               "Title": "Popup - API",
@@ -3098,7 +3094,6 @@
           "Subtitle": "A control that displays a collection of tabs that can be used to display several documents.",
           "ImagePath": "ms-appx:///Assets/ControlImages/TabView.png",
           "Description": "TabView provides the user with a collection of tabs that can be used to display several documents.",
-          "IsUpdated": true,
           "SourcePath": "/TabView",
           "Docs": [
             {
@@ -3501,7 +3496,6 @@
           "Subtitle": "A translucent material recommended for panel backgrounds.",
           "ImagePath": "ms-appx:///Assets/ControlImages/Acrylic.png",
           "Description": "A translucent material recommended for panel backgrounds.",
-          "IsUpdated": true,
           "SourcePath": "/Materials/Acrylic",
           "Docs": [
             {
@@ -3572,7 +3566,6 @@
           "Subtitle": "How to use a Resource Dictionary to enable compact sizing.",
           "ImagePath": "ms-appx:///Assets/ControlImages/CompactSizing.png",
           "Description": "Enables the creation of compact, smaller apps by adding a style resource at the app, page or control level.",
-          "IsUpdated": true,
           "Docs": [
             {
               "Title": "Compact sizing",
@@ -3979,7 +3972,6 @@
           "Subtitle": "A rich text editing control that supports formatted text, hyperlinks, and other rich content.",
           "ImagePath": "ms-appx:///Assets/ControlImages/RichEditBox.png",
           "Description": "You can use a RichEditBox control to enter and edit rich text documents that contain formatted text, hyperlinks, and images. By default, the RichEditBox supports spell checking. You can make a RichEditBox read-only by setting its IsReadOnly property to true.",
-          "IsUpdated": true,
           "SourcePath": "/CommonStyles/RichEditBox_themeresources.xaml",
           "Docs": [
             {
@@ -4484,7 +4476,6 @@
           "Subtitle": "An example showing how to use the default TitleBar control.",
           "ImagePath": "ms-appx:///Assets/ControlImages/TitleBar.png",
           "Description": "The TitleBar control provides a simple way to create a modern titlebar UX with interactive content.",
-          "IsUpdated": true,
           "Docs": [
             {
               "Title": "TitleBar - API",
@@ -4604,7 +4595,6 @@
           "Subtitle": "Create ContentIslands to host other frameworks in your app.",
           "ImagePath": "ms-appx:///Assets/ControlImages/ContentIsland.png",
           "Description": "Create ContentIslands to host other frameworks in your app.",
-          "IsNew": true,
           "Docs": [
             {
               "Title": "ContentIsland - API",
@@ -4721,7 +4711,6 @@
           "Subtitle": "Show numeric or icon badges on your app’s taskbar icon.",
           "ImagePath": "ms-appx:///Assets/ControlImages/BadgeNotification.png",
           "Description": "Badge notifications are a lightweight way to show status or alerts as small overlays on your app's taskbar icon.",
-          "IsNew": true,
           "Docs": [
             {
               "Title": "BadgeNotificationManager - API",
@@ -4757,7 +4746,6 @@
           "Subtitle": "Add custom tasks and groups to the app's taskbar jump list.",
           "ImagePath": "ms-appx:///Assets/ControlImages/JumpList.png",
           "Description": "Jump lists let you add custom tasks and groups to the app's right-click menu on the taskbar. Use them to provide quick access to frequently used actions or recently opened items.",
-          "IsNew": true,
           "Docs": [
             {
               "Title": "JumpList - API",
