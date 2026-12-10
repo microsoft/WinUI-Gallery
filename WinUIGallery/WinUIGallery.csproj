@@ -3,6 +3,10 @@
 
   <PropertyGroup>
     <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <!-- The Windows SDK projection that compiles the app must be the one packaged with it. Without this,
+         the .NET 11 SDK compiles against 10.0.19041.87 (WinRT.Runtime 2.3.1) but packages the runtime files
+         of 10.0.19041.57 (WinRT.Runtime 2.2.0), and the packaged app fails to start. -->
+    <WindowsSdkPackageVersion>10.0.19041.57</WindowsSdkPackageVersion>
     <_WinUIMigrateSdkDefineConstants>$(DefineConstants)</_WinUIMigrateSdkDefineConstants>
     <OutputType>WinExe</OutputType>
     <Platforms>x86;x64;ARM64</Platforms>
