@@ -46,7 +46,7 @@ public sealed class TableViewSamplesTests
     }
 
     [TestMethod]
-    public void TableViewPublishesEightCapabilityExamples()
+    public void TableViewPublishesNineCapabilityExamples()
     {
         IndexControl tableView = GenerateTableView();
 
@@ -57,6 +57,7 @@ public sealed class TableViewSamplesTests
                 "Filtering and grouping rows",
                 "Showing hierarchical rows",
                 "Customizing cells with data templates",
+                "Customizing column headers",
                 "Editing cells and validating changes",
                 "Adding context menus to cells, rows, and headers",
                 "Updating rows from live data",
@@ -71,6 +72,7 @@ public sealed class TableViewSamplesTests
                 "FilteringGroupingTable.txt",
                 "HierarchyTable.txt",
                 "CustomColumnsTable.txt",
+                "CustomHeadersTable.txt",
                 "EditingCellsTable.txt",
                 "ContextMenuTable.txt",
                 "LiveDataTable.txt",

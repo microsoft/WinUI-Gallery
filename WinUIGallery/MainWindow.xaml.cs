@@ -56,16 +56,27 @@ public sealed partial class MainWindow : Window
             AppWindow.Changed += (_, _) => AdjustNavigationViewMargin();
         }
 
+        InitializePlacementPersistence();
+    }
+
+    private void InitializePlacementPersistence()
+    {
+        if (NativeMethods.IsAppPackaged)
+        {
+            // WinUI restores the saved position, size, and state on the first Activate,
+            // and saves them when the window closes. Only the main window uses this ID.
+            PlacementId = "GalleryMainWindow";
+            return;
+        }
+
+        // Automatic window placement requires package identity, so unpackaged builds
+        // fall back to saving only the window size.
         InitializeSizePersistence();
     }
 
-    // Use a rudimenentary persistence mechanism to save the window size between app launches.
-    // In the future we hope to have persistence APIs directly in WinUI/WinAppSDK.
     private void InitializeSizePersistence()
     {
-        ApplicationData appData = NativeMethods.IsAppPackaged
-            ? ApplicationData.GetDefault()
-            : ApplicationData.GetForUnpackaged(ProcessInfoHelper.Publisher, ProcessInfoHelper.ProductName);
+        ApplicationData appData = ApplicationData.GetForUnpackaged(ProcessInfoHelper.Publisher, ProcessInfoHelper.ProductName);
 
         const string containerName = "MainWindow_Settings";
         const string valueName = "SavedSize";
