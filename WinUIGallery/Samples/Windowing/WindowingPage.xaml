@@ -160,8 +160,9 @@
                     TextWrapping="Wrap" />
                 <InfoBar
                     x:Name="PlacementPackageInfoBar"
+                    x:Load="False"
                     IsClosable="False"
-                    IsOpen="False"
+                    IsOpen="True"
                     Message="Automatic window placement requires package identity."
                     Severity="Informational" />
                 <Button

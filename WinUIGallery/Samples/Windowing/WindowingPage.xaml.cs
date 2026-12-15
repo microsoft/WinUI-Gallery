@@ -17,7 +17,11 @@ public sealed partial class WindowingPage : Page
     public WindowingPage()
     {
         InitializeComponent();
-        PlacementPackageInfoBar.IsOpen = !NativeMethods.IsAppPackaged;
+
+        if (!NativeMethods.IsAppPackaged)
+        {
+            FindName(nameof(PlacementPackageInfoBar));
+        }
     }
 
     private void OpenPlacementWindow_Click(object sender, RoutedEventArgs e)
