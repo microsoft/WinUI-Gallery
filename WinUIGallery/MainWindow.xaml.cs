@@ -56,19 +56,24 @@ public sealed partial class MainWindow : Window
             AppWindow.Changed += (_, _) => AdjustNavigationViewMargin();
         }
 
+        InitializePlacementPersistence();
+    }
+
+    private void InitializePlacementPersistence()
+    {
         if (NativeMethods.IsAppPackaged)
         {
             // Experimental API that automatically persists the window's placement.
             PlacementId = "MainWindow";
+            return;
         }
-        else
-        {
-            InitializeUnpackagedSizePersistence();
-        }
+
+        // Automatic window placement requires package identity, so unpackaged builds
+        // fall back to saving only the window size.
+        InitializeSizePersistence();
     }
 
-    // Automatic placement persistence requires package identity, so keep size persistence for unpackaged builds.
-    private void InitializeUnpackagedSizePersistence()
+    private void InitializeSizePersistence()
     {
         ApplicationData appData = ApplicationData.GetForUnpackaged(ProcessInfoHelper.Publisher, ProcessInfoHelper.ProductName);
 

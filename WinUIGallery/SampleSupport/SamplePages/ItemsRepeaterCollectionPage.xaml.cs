@@ -49,7 +49,7 @@ public sealed partial class ItemsRepeaterCollectionPage : Page
         }
     }
 
-    private void NavigateToItem(FrameworkElement element)
+    private void NavigateToItem(FrameworkElement? element)
     {
         if (element == null)
         {

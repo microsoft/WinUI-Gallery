@@ -33,7 +33,7 @@
             SampleDefinition="TableView\BasicTable.txt">
             <StackPanel Spacing="12">
                 <TextBlock
-                    Text="Bind a collection to ItemsSource and define its columns. Select a header to sort or a row to select it. Drag a header's edge to resize. Freeze the first column and scroll horizontally to keep ID visible."
+                    Text="Bind a collection to ItemsSource and define its columns. Select a header to sort or a row to select it. Drag a header's edge to resize, or double-click the edge to fit the column to its content. Freeze the first column and scroll horizontally to keep ID visible."
                     TextWrapping="Wrap" />
                 <tabular:TableView
                     x:Name="BasicTable"
@@ -363,6 +363,50 @@
                                 </DataTemplate>
                             </tabular:TableViewTemplateColumn.CellTemplate>
                         </tabular:TableViewTemplateColumn>
+                    </tabular:TableView.Columns>
+                </tabular:TableView>
+            </StackPanel>
+        </controls:ControlExample>
+
+        <controls:ControlExample
+            HorizontalContentAlignment="Stretch"
+            SampleDefinition="TableView\CustomHeadersTable.txt">
+            <StackPanel>
+                <StackPanel.Resources>
+                    <Style x:Key="SampleColumnHeaderStyle" TargetType="tabular:TableViewColumnHeader">
+                        <Setter Property="Background" Value="{ThemeResource SubtleFillColorSecondaryBrush}" />
+                        <Setter Property="FontWeight" Value="Normal" />
+                    </Style>
+                    <Style
+                        x:Key="SampleValueHeaderStyle"
+                        BasedOn="{StaticResource SampleColumnHeaderStyle}"
+                        TargetType="tabular:TableViewColumnHeader">
+                        <Setter Property="Foreground" Value="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                        <Setter Property="FontWeight" Value="SemiBold" />
+                        <Setter Property="HorizontalContentAlignment" Value="Right" />
+                    </Style>
+                </StackPanel.Resources>
+                <tabular:TableView
+                    x:Name="CustomHeadersTable"
+                    Height="240"
+                    MaxWidth="480"
+                    HorizontalAlignment="Left"
+                    AutomationProperties.AutomationId="TableViewCustomHeadersTable"
+                    AutomationProperties.Name="Table with custom column headers"
+                    CanUserSortColumns="True"
+                    ColumnHeaderStyle="{StaticResource SampleColumnHeaderStyle}"
+                    IsReadOnly="True"
+                    ItemsSource="{x:Bind BasicItems}"
+                    SelectionMode="None">
+                    <tabular:TableView.Columns>
+                        <tabular:TableViewTextColumn Binding="{Binding Id}" Header="ID" Width="80" />
+                        <tabular:TableViewTextColumn Binding="{Binding Name}" Header="Name" Width="160" />
+                        <tabular:TableViewTextColumn Binding="{Binding Category}" Header="Category" Width="120" />
+                        <tabular:TableViewTextColumn
+                            Binding="{Binding Value}"
+                            Header="Value"
+                            HeaderStyle="{StaticResource SampleValueHeaderStyle}"
+                            Width="100" />
                     </tabular:TableView.Columns>
                 </tabular:TableView>
             </StackPanel>

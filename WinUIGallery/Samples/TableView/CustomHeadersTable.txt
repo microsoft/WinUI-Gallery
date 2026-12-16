@@ -1,0 +1,50 @@
+--- header
+Customizing column headers
+--- xaml
+<Page.Resources>
+    <!-- Layered over the default header style, so it doesn't need BasedOn. -->
+    <Style x:Key="SampleColumnHeaderStyle" TargetType="tabular:TableViewColumnHeader">
+        <Setter Property="Background" Value="{ThemeResource SubtleFillColorSecondaryBrush}" />
+        <Setter Property="FontWeight" Value="Normal" />
+    </Style>
+    <!-- A column's HeaderStyle replaces ColumnHeaderStyle, so base it on the shared style. -->
+    <Style
+        x:Key="SampleValueHeaderStyle"
+        BasedOn="{StaticResource SampleColumnHeaderStyle}"
+        TargetType="tabular:TableViewColumnHeader">
+        <Setter Property="Foreground" Value="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="HorizontalContentAlignment" Value="Right" />
+    </Style>
+</Page.Resources>
+
+<tabular:TableView
+    Height="240"
+    MaxWidth="480"
+    HorizontalAlignment="Left"
+    AutomationProperties.Name="Table with custom column headers"
+    CanUserSortColumns="True"
+    ColumnHeaderStyle="{StaticResource SampleColumnHeaderStyle}"
+    IsReadOnly="True"
+    ItemsSource="{x:Bind BasicItems}"
+    SelectionMode="None">
+    <tabular:TableView.Columns>
+        <tabular:TableViewTextColumn Binding="{Binding Id}" Header="ID" Width="80" />
+        <tabular:TableViewTextColumn Binding="{Binding Name}" Header="Name" Width="160" />
+        <tabular:TableViewTextColumn Binding="{Binding Category}" Header="Category" Width="120" />
+        <tabular:TableViewTextColumn
+            Binding="{Binding Value}"
+            Header="Value"
+            HeaderStyle="{StaticResource SampleValueHeaderStyle}"
+            Width="100" />
+    </tabular:TableView.Columns>
+</tabular:TableView>
+--- c#
+public ObservableCollection<TableViewSampleItem> BasicItems { get; } =
+[
+    new(1, "Item 1", "Alpha", 25),
+    new(2, "Item 2", "Beta", 80),
+    new(3, "Item 3", "Gamma", 50),
+    new(4, "Item 4", "Alpha", 100),
+    new(5, "Item 5", "Beta", 10),
+];
