@@ -63,9 +63,8 @@ public sealed partial class MainWindow : Window
     {
         if (NativeMethods.IsAppPackaged)
         {
-            // WinUI restores the saved position, size, and state on the first Activate,
-            // and saves them when the window closes. Only the main window uses this ID.
-            PlacementId = "GalleryMainWindow";
+            // Experimental API that automatically persists the window's placement.
+            PlacementId = "MainWindow";
             return;
         }
 
