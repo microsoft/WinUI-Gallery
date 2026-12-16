@@ -173,20 +173,20 @@ the flight group are not affected. Use `Production` only to skip flight testing
 The pipeline does not change the product's Store visibility; the submission
 keeps the visibility of the previous submission.
 
-The pipeline uses manual Store publishing, so passing certification does not
-make the update public. Someone must still select **Publish now** in Partner
-Center.
+The pipeline uses immediate Store publishing (`targetPublishMode: Immediate`),
+so the submission publishes automatically to its target track (`Flight` or
+`Production`) as soon as certification passes.
 
 In Partner Center, confirm:
 
 - The submission version is `X.Y.Z.0`.
 - The bundle contains both x64 and ARM64 packages.
-- Publishing is held for manual release.
+- Publishing is set to release automatically once certification passes.
 - Certification starts without package validation errors.
 
-If the submission is wrong, select **Cancel certification**. Wait until the
-product returns to **Update in draft** before replacing or deleting it. Never
-select **Publish now** for a test submission.
+If the submission is wrong, select **Cancel certification** before certification
+completes. Wait until the product returns to **Update in draft** before
+replacing or deleting it.
 
 ## 5. Prepare the GitHub release
 
@@ -208,12 +208,12 @@ Microsoft Store is the package distribution channel.
 
 ### Flight track: test, then promote
 
-After the flight submission passes certification:
+After the flight submission passes certification, it publishes automatically to
+the flight group:
 
-1. Select **Publish now** for the flight submission in Partner Center.
-2. Ask the flight group to install or update WinUI Gallery from the Microsoft
+1. Ask the flight group to install or update WinUI Gallery from the Microsoft
    Store and to verify version `X.Y.Z.0` (**Settings** > **About**).
-3. Collect feedback. For blocking issues, follow
+2. Collect feedback. For blocking issues, follow
    [Fixing issues during the release](#fixing-issues-during-the-release) and
    submit the new patch version to the same flight.
 
@@ -234,11 +234,12 @@ tested.
 
 After the non-flighted Store certification passes:
 
-1. Review the certified package and release notes one final time.
-2. Select **Publish now** in Partner Center.
-3. Wait until the Microsoft Store listing offers version `X.Y.Z.0`.
-4. Publish the draft GitHub release.
-5. Verify the GitHub tag targets the recorded release commit.
+1. If the submission was created manually in Partner Center with manual
+   publishing, select **Publish now**. Pipeline `Production` submissions
+   publish automatically once certification passes.
+2. Wait until the Microsoft Store listing offers version `X.Y.Z.0`.
+3. Publish the draft GitHub release.
+4. Verify the GitHub tag targets the recorded release commit.
 
 This order avoids announcing a GitHub release while Store users can still only
 install the previous version.

@@ -281,4 +281,4 @@ extends:
               skipPolling: true
               deletePackages: true
               numberOfPackagesToKeep: 1
-              targetPublishMode: Manual
+              targetPublishMode: Immediate
