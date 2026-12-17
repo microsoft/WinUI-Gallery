@@ -13,26 +13,72 @@ namespace WinUIGallery.Pages;
 
 public sealed partial class HomePage : ItemsPageBase
 {
-    IReadOnlyList<ControlInfoDataItem>? RecentlyVisitedSamplesList;
-    IReadOnlyList<ControlInfoDataItem>? RecentlyAddedOrUpdatedSamplesList;
-    IReadOnlyList<ControlInfoDataItem>? FavoriteSamplesList;
+    private Dictionary<string, ControlInfoDataItem>? _itemMap;
+    private IReadOnlyList<ControlInfoDataItem>? _recentlyVisitedSamplesList;
+    private IReadOnlyList<ControlInfoDataItem>? _recentlyAddedOrUpdatedSamplesList;
+    private IReadOnlyList<ControlInfoDataItem>? _favoriteSamplesList;
+
+    public IReadOnlyList<ControlInfoDataItem>? RecentlyVisitedSamplesList
+    {
+        get => _recentlyVisitedSamplesList;
+        private set
+        {
+            if (!AreSameItems(_recentlyVisitedSamplesList, value))
+            {
+                _recentlyVisitedSamplesList = value;
+                NotifyPropertyChanged();
+            }
+        }
+    }
+
+    public IReadOnlyList<ControlInfoDataItem>? RecentlyAddedOrUpdatedSamplesList
+    {
+        get => _recentlyAddedOrUpdatedSamplesList;
+        private set
+        {
+            if (_recentlyAddedOrUpdatedSamplesList != value)
+            {
+                _recentlyAddedOrUpdatedSamplesList = value;
+                NotifyPropertyChanged();
+            }
+        }
+    }
+
+    public IReadOnlyList<ControlInfoDataItem>? FavoriteSamplesList
+    {
+        get => _favoriteSamplesList;
+        private set
+        {
+            if (!AreSameItems(_favoriteSamplesList, value))
+            {
+                _favoriteSamplesList = value;
+                NotifyPropertyChanged();
+            }
+        }
+    }
 
     public HomePage()
     {
-        this.InitializeComponent();
+        InitializeComponent();
     }
 
     protected override void OnNavigatedTo(NavigationEventArgs e)
     {
         ((NavigationViewItem)App.MainWindow.NavigationView.MenuItems.First()).IsSelected = true;
 
-        Items = ControlInfoDataSource.Instance.Groups
-            .SelectMany(g => g.Items)
-            .OrderBy(i => i.Title)
-            .ToList();
+        if (_itemMap is null)
+        {
+            List<ControlInfoDataItem> allItems = ControlInfoDataSource.Instance.Groups
+                .SelectMany(g => g.Items)
+                .OrderBy(i => i.Title)
+                .ToList();
+
+            Items = allItems;
+            _itemMap = allItems.ToDictionary(i => i.UniqueId);
+            RecentlyAddedOrUpdatedSamplesList = allItems.Where(i => i.IsNew || i.IsUpdated).ToList();
+        }
 
         RecentlyVisitedSamplesList = GetValidItems(SettingsHelper.Current.RecentlyVisited, isFavorite: false);
-        RecentlyAddedOrUpdatedSamplesList = Items.Where(i => i.IsNew || i.IsUpdated).ToList();
         FavoriteSamplesList = GetValidItems(SettingsHelper.Current.Favorites, isFavorite: true);
 
         VisualStateManager.GoToState(this, RecentlyVisitedSamplesList.Count > 0 ? "Recent" : "NoRecent", true);
@@ -44,9 +90,9 @@ public sealed partial class HomePage : ItemsPageBase
         if (Items == null || items == null || items.Count == 0)
             return new List<ControlInfoDataItem>();
 
-        Dictionary<string, ControlInfoDataItem> itemMap = Items.ToDictionary(i => i.UniqueId);
+        Dictionary<string, ControlInfoDataItem> itemMap = _itemMap ?? Items.ToDictionary(i => i.UniqueId);
 
-        List<ControlInfoDataItem> result = new();
+        List<ControlInfoDataItem> result = new(items.Count);
 
         foreach (string id in items)
         {
@@ -68,5 +114,28 @@ public sealed partial class HomePage : ItemsPageBase
         }
 
         return result;
+    }
+
+    private static bool AreSameItems(IReadOnlyList<ControlInfoDataItem>? current, IReadOnlyList<ControlInfoDataItem>? next)
+    {
+        if (ReferenceEquals(current, next))
+        {
+            return true;
+        }
+
+        if (current is null || next is null || current.Count != next.Count)
+        {
+            return false;
+        }
+
+        for (int i = 0; i < current.Count; i++)
+        {
+            if (!ReferenceEquals(current[i], next[i]))
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 }

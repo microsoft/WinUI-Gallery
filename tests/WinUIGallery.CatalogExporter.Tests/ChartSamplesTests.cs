@@ -61,8 +61,18 @@ public sealed class ChartSamplesTests
             .Elements().Select(element => element.Name.LocalName).ToList();
 
         int controls = dictionaries.IndexOf("XamlControlsResources");
+        Assert.IsTrue(controls >= 0);
+
         int charts = dictionaries.IndexOf("XamlChartsResources");
-        Assert.IsTrue(controls >= 0 && charts > controls);
+        if (charts >= 0)
+        {
+            Assert.IsTrue(charts > controls);
+            return;
+        }
+
+        // Chart resources may also be merged lazily into Application.Current.Resources after XamlControlsResources.
+        string chartPageCode = File.ReadAllText(Path.Combine(repoRoot, "WinUIGallery", "Samples", "Chart", "ChartPage.xaml.cs"));
+        StringAssert.Contains(chartPageCode, "Application.Current.Resources.MergedDictionaries.Add(new XamlChartsResources())");
     }
 
     [TestMethod]

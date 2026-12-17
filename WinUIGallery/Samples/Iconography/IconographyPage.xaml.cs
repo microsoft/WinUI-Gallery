@@ -50,20 +50,19 @@ public sealed partial class IconographyPage : Page
         IconsItemsView.Loaded += IconsItemsView_Loaded;
     }
 
-    private void IconsItemsView_Loaded(object sender, RoutedEventArgs e)
+    private async void IconsItemsView_Loaded(object sender, RoutedEventArgs e)
     {
-        // Delegate loading of icons, so we have smooth navigating to this page
-        // and not unnecessarily block UI Thread
-        Task.Run(delegate ()
+        // Load icons lazily off the UI thread on first visit to IconographyPage.
+        List<IconData> loadedIcons = await IconsDataSource.Instance.LoadIcons();
+        if (loadedIcons.Count == 0)
         {
-            _ = DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.High, () =>
-            {
-                IconsItemsView.ItemsSource = new List<IconData>(IconsDataSource.Icons);
-                SelectedItem = IconsDataSource.Icons[0];
-                IconsItemsView.Select(0);
-                SidePanel.Visibility = Visibility.Visible;
-            });
-        });
+            return;
+        }
+
+        IconsItemsView.ItemsSource = new List<IconData>(loadedIcons);
+        SelectedItem = loadedIcons[0];
+        IconsItemsView.Select(0);
+        SidePanel.Visibility = Visibility.Visible;
     }
     private void SetSampleCodePresenterCode(IconData value)
     {

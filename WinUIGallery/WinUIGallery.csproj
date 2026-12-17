@@ -28,6 +28,7 @@
         <Packaged Condition="'$(Configuration)' == 'Debug-Unpackaged' Or '$(Configuration)' == 'Release-Unpackaged'">false</Packaged>
         <Optimized>true</Optimized>
         <Optimized Condition="'$(Configuration)' == 'Debug-Unpackaged' Or '$(Configuration)' == 'Debug'">false</Optimized>
+        <Optimize>$(Optimized)</Optimize>
         <!-- In .NET 8, serialization is prohibited by default - we can safely use it since we're not dealing with UDTs. -->
         <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
         <WindowsAppSdkIncludeVersionInfo>true</WindowsAppSdkIncludeVersionInfo>
@@ -41,6 +42,11 @@
         <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
         <Company>Microsoft</Company>
     </PropertyGroup>
+
+    <!-- Microsoft.InteractiveExperiences.Projection.dll fails fast (0xc0000602) when R2R-compiled with Crossgen2 on ARM64 -->
+    <ItemGroup Condition="'$(PublishReadyToRun)' == 'true'">
+        <PublishReadyToRunExclude Include="Microsoft.InteractiveExperiences.Projection.dll" />
+    </ItemGroup>
 
     <PropertyGroup Condition="'$(Packaged)' != 'true'">
         <EnableMsixTooling>false</EnableMsixTooling>

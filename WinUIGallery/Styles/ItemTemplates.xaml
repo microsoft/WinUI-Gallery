@@ -49,50 +49,26 @@
                     Grid.Row="1"
                     Grid.Column="1"
                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                    RelativePanel.Below="titleText"
+                    IsTextTrimmedChanged="SubtitleText_IsTextTrimmedChanged"
                     Style="{StaticResource CaptionTextBlockStyle}"
                     Text="{x:Bind Subtitle}"
-                    TextTrimming="WordEllipsis">
-                    <ToolTipService.ToolTip>
-                        <ToolTip Visibility="{Binding ElementName=subtitleText, Path=IsTextTrimmed}">
-                            <TextBlock Text="{x:Bind Subtitle}" TextWrapping="Wrap" />
-                        </ToolTip>
-                    </ToolTipService.ToolTip>
-                </TextBlock>
+                    TextTrimming="WordEllipsis" />
             </Grid>
             <Border
+                x:Name="ExperimentalBadge"
                 Margin="-8"
                 Padding="8,4"
                 VerticalAlignment="Bottom"
+                x:Load="{x:Bind IsExperimental}"
                 AutomationProperties.AccessibilityView="Raw"
                 Background="{ThemeResource SystemFillColorCautionBackgroundBrush}"
-                CornerRadius="0,0,7,7"
-                Visibility="{x:Bind IsExperimental}">
+                CornerRadius="0,0,7,7">
                 <TextBlock
                     HorizontalAlignment="Center"
                     Foreground="{ThemeResource SystemFillColorCautionBrush}"
                     Style="{StaticResource CaptionTextBlockStyle}"
                     Text="Experimental" />
             </Border>
-            <VisualStateManager.VisualStateGroups>
-                <VisualStateGroup x:Name="LayoutVisualStates">
-                    <VisualState x:Name="WideLayout">
-                        <VisualState.StateTriggers>
-                            <AdaptiveTrigger MinWindowWidth="{StaticResource Breakpoint640Plus}" />
-                        </VisualState.StateTriggers>
-                        <VisualState.Setters />
-                    </VisualState>
-                    <VisualState x:Name="NarrowLayout">
-                        <VisualState.StateTriggers>
-                            <AdaptiveTrigger MinWindowWidth="0" />
-                        </VisualState.StateTriggers>
-                        <VisualState.Setters>
-                            <Setter Target="controlRoot.Width" Value="Auto" />
-                            <Setter Target="controlRoot.Height" Value="120" />
-                        </VisualState.Setters>
-                    </VisualState>
-                </VisualStateGroup>
-            </VisualStateManager.VisualStateGroups>
         </Grid>
     </DataTemplate>
 </ResourceDictionary>

@@ -8,6 +8,7 @@
     VerticalContentAlignment="Top"
     ActualThemeChanged="SampleCodePresenter_ActualThemeChanged"
     Loaded="SampleCodePresenter_Loaded"
+    Unloaded="SampleCodePresenter_Unloaded"
     mc:Ignorable="d">
 
     <Grid

@@ -17,7 +17,8 @@
     xmlns:controls="using:WinUIGallery.Controls"
     xmlns:local="using:WinUIGallery.Pages"
     xmlns:toolkit="using:CommunityToolkit.WinUI.Controls"
-    HighContrastAdjustment="None">
+    HighContrastAdjustment="None"
+    NavigationCacheMode="Enabled">
     <Grid>
         <Grid.Resources>
             <CornerRadius x:Key="GridViewItemCornerRadius">8</CornerRadius>

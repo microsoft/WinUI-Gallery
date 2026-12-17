@@ -11,7 +11,11 @@
         <ResourceDictionary>
             <ResourceDictionary.ThemeDictionaries>
                 <ResourceDictionary x:Key="Light">
-                    <ImageSource x:Key="StoreIcon">/Assets/HomeHeaderTiles/Header-Store.light.png</ImageSource>
+                    <BitmapImage
+                        x:Key="StoreIcon"
+                        DecodePixelHeight="36"
+                        DecodePixelType="Logical"
+                        UriSource="ms-appx:///Assets/HomeHeaderTiles/Header-Store.light.png" />
                     <LinearGradientBrush x:Name="BackgroundGradient" StartPoint="0.5,0" EndPoint="0.5,1">
                         <GradientStop Offset="0.0" Color="#CED8E4" />
                         <GradientStop Offset="1.0" Color="#D5DBE3" />
@@ -24,9 +28,17 @@
                         <GradientStop Offset="0.85" Color="#00FFFFFF" />
                         <GradientStop Offset="1" Color="#00FFFFFF" />
                     </LinearGradientBrush>
+                    <SolidColorBrush x:Key="HyperlinkButtonBorderBrush" Color="{ThemeResource ControlStrokeColorDefault}" />
+                    <SolidColorBrush x:Key="HyperlinkButtonBorderBrushPointerOver" Color="{ThemeResource ControlStrokeColorSecondary}" />
+                    <SolidColorBrush x:Key="HyperlinkButtonBorderBrushPressed" Color="{ThemeResource ControlStrokeColorDefault}" />
+                    <SolidColorBrush x:Key="HyperlinkButtonBorderBrushDisabled" Color="{ThemeResource ControlStrokeColorDefault}" />
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="Dark">
-                    <ImageSource x:Key="StoreIcon">/Assets/HomeHeaderTiles/Header-Store.dark.png</ImageSource>
+                    <BitmapImage
+                        x:Key="StoreIcon"
+                        DecodePixelHeight="36"
+                        DecodePixelType="Logical"
+                        UriSource="ms-appx:///Assets/HomeHeaderTiles/Header-Store.dark.png" />
                     <SolidColorBrush x:Key="BackgroundGradient" Color="#020B20" />
                     <x:Double x:Key="ImageOpacity">0.8</x:Double>
                     <SolidColorBrush x:Key="ForegroundBrush" Color="White" />
@@ -36,9 +48,17 @@
                         <GradientStop Offset="0.85" Color="#00000000" />
                         <GradientStop Offset="1" Color="#00000000" />
                     </LinearGradientBrush>
+                    <SolidColorBrush x:Key="HyperlinkButtonBorderBrush" Color="{ThemeResource ControlStrokeColorDefault}" />
+                    <SolidColorBrush x:Key="HyperlinkButtonBorderBrushPointerOver" Color="{ThemeResource ControlStrokeColorSecondary}" />
+                    <SolidColorBrush x:Key="HyperlinkButtonBorderBrushPressed" Color="{ThemeResource ControlStrokeColorDefault}" />
+                    <SolidColorBrush x:Key="HyperlinkButtonBorderBrushDisabled" Color="{ThemeResource ControlStrokeColorDefault}" />
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="HighContrast">
-                    <ImageSource x:Key="StoreIcon">/Assets/HomeHeaderTiles/Header-Store.dark.png</ImageSource>
+                    <BitmapImage
+                        x:Key="StoreIcon"
+                        DecodePixelHeight="36"
+                        DecodePixelType="Logical"
+                        UriSource="ms-appx:///Assets/HomeHeaderTiles/Header-Store.dark.png" />
                     <SolidColorBrush x:Key="BackgroundGradient" Color="Black" />
                     <SolidColorBrush x:Key="ForegroundBrush" Color="White" />
                     <x:Double x:Key="ImageOpacity">0.8</x:Double>
@@ -47,6 +67,10 @@
                         <GradientStop Offset="0.55" Color="#FF000000" />
                         <GradientStop Offset="0.95" Color="#00000000" />
                     </LinearGradientBrush>
+                    <SolidColorBrush x:Key="HyperlinkButtonBorderBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+                    <SolidColorBrush x:Key="HyperlinkButtonBorderBrushPointerOver" Color="{ThemeResource SystemColorButtonTextColor}" />
+                    <SolidColorBrush x:Key="HyperlinkButtonBorderBrushPressed" Color="{ThemeResource SystemColorButtonTextColor}" />
+                    <SolidColorBrush x:Key="HyperlinkButtonBorderBrushDisabled" Color="{ThemeResource SystemColorButtonTextColor}" />
                 </ResourceDictionary>
             </ResourceDictionary.ThemeDictionaries>
         </ResourceDictionary>
@@ -78,8 +102,14 @@
                     <Image
                         x:Name="HeroImage"
                         Opacity="{ThemeResource ImageOpacity}"
-                        Source="/Assets/GalleryHeaderImage.png"
-                        Stretch="UniformToFill" />
+                        Stretch="UniformToFill">
+                        <Image.Source>
+                            <BitmapImage
+                                DecodePixelHeight="500"
+                                DecodePixelType="Logical"
+                                UriSource="ms-appx:///Assets/GalleryHeaderImage.png" />
+                        </Image.Source>
+                    </Image>
                 </Grid>
 
             </local:OpacityMaskView>
@@ -125,7 +155,14 @@
                             Description="Get started with WinUI and explore detailed documentation."
                             Link="https://aka.ms/winui-getstarted">
                             <local:Tile.Source>
-                                <Image Source="/Assets/HomeHeaderTiles/Header-WinUI.png" />
+                                <Image>
+                                    <Image.Source>
+                                        <BitmapImage
+                                            DecodePixelHeight="36"
+                                            DecodePixelType="Logical"
+                                            UriSource="ms-appx:///Assets/HomeHeaderTiles/Header-WinUI.png" />
+                                    </Image.Source>
+                                </Image>
                             </local:Tile.Source>
                         </local:Tile>
                         <local:Tile
@@ -133,7 +170,14 @@
                             Description="Guidelines and toolkits for creating stunning WinUI experiences."
                             Link="https://learn.microsoft.com/windows/apps/design/">
                             <local:Tile.Source>
-                                <Image Source="/Assets/HomeHeaderTiles/Header-WindowsDesign.png" />
+                                <Image>
+                                    <Image.Source>
+                                        <BitmapImage
+                                            DecodePixelHeight="36"
+                                            DecodePixelType="Logical"
+                                            UriSource="ms-appx:///Assets/HomeHeaderTiles/Header-WindowsDesign.png" />
+                                    </Image.Source>
+                                </Image>
                             </local:Tile.Source>
                         </local:Tile>
                         <local:Tile
@@ -151,7 +195,14 @@
                             Description="A collection of helper functions, controls, and app services."
                             Link="https://apps.microsoft.com/store/detail/windows-community-toolkit-sample-app/9NBLGGH4TLCQ">
                             <local:Tile.Source>
-                                <Image Source="/Assets/HomeHeaderTiles/Header-Toolkit.png" />
+                                <Image>
+                                    <Image.Source>
+                                        <BitmapImage
+                                            DecodePixelHeight="36"
+                                            DecodePixelType="Logical"
+                                            UriSource="ms-appx:///Assets/HomeHeaderTiles/Header-Toolkit.png" />
+                                    </Image.Source>
+                                </Image>
                             </local:Tile.Source>
                         </local:Tile>
                         <local:Tile

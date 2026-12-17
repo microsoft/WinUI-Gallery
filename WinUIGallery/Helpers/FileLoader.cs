@@ -12,22 +12,34 @@ namespace WinUIGallery.Helpers;
 
 internal partial class FileLoader
 {
+    public static string GetFullPath(string relativeFilePath)
+    {
+        return Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, relativeFilePath));
+    }
+
+    public static async Task<Stream> OpenReadStreamAsync(string relativeFilePath)
+    {
+        string sourcePath = GetFullPath(relativeFilePath);
+        if (File.Exists(sourcePath))
+        {
+            return new FileStream(sourcePath, FileMode.Open, FileAccess.Read, FileShare.Read, 4096, FileOptions.Asynchronous | FileOptions.SequentialScan);
+        }
+
+        Uri sourceUri = new Uri("ms-appx:///" + relativeFilePath);
+        StorageFile file = await StorageFile.GetFileFromApplicationUriAsync(sourceUri);
+        return await file.OpenStreamForReadAsync();
+    }
+
     public static async Task<string> LoadText(string relativeFilePath)
     {
-        StorageFile? file = null;
-        if (!NativeMethods.IsAppPackaged)
+        string sourcePath = GetFullPath(relativeFilePath);
+        if (File.Exists(sourcePath))
         {
-            var sourcePath = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, relativeFilePath));
-
-            file = await StorageFile.GetFileFromPathAsync(sourcePath);
-
+            return await File.ReadAllTextAsync(sourcePath);
         }
-        else
-        {
-            Uri sourceUri = new Uri("ms-appx:///" + relativeFilePath);
-            file = await StorageFile.GetFileFromApplicationUriAsync(sourceUri);
 
-        }
+        Uri sourceUri = new Uri("ms-appx:///" + relativeFilePath);
+        StorageFile file = await StorageFile.GetFileFromApplicationUriAsync(sourceUri);
         return await FileIO.ReadTextAsync(file);
     }
 

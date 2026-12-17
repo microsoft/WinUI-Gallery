@@ -6,6 +6,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Hosting;
 using Microsoft.UI.Xaml.Media;
+using Microsoft.UI.Xaml.Shapes;
 using System.Numerics;
 
 namespace WinUIGallery.Controls;
@@ -31,7 +32,8 @@ public partial class OpacityMaskView : ContentControl
     private const string RootGridTemplateName = "PART_RootGrid";
 
     private readonly Compositor _compositor = CompositionTarget.GetCompositorForCurrentThread();
-    private CompositionBrush? _mask;
+    private Border? _maskContainer;
+    private CompositionBrush? _visualMask;
     private CompositionMaskBrush? _maskBrush;
 
     /// <summary>
@@ -41,6 +43,7 @@ public partial class OpacityMaskView : ContentControl
     public OpacityMaskView()
     {
         DefaultStyleKey = typeof(OpacityMaskView);
+        ActualThemeChanged += OnActualThemeChanged;
     }
 
     /// <summary>
@@ -59,17 +62,67 @@ public partial class OpacityMaskView : ContentControl
 
         Grid rootGrid = (Grid)GetTemplateChild(RootGridTemplateName);
         ContentPresenter contentPresenter = (ContentPresenter)GetTemplateChild(ContentPresenterTemplateName);
-        Border maskContainer = (Border)GetTemplateChild(MaskContainerTemplateName);
+        _maskContainer = (Border)GetTemplateChild(MaskContainerTemplateName);
 
         _maskBrush = _compositor.CreateMaskBrush();
         _maskBrush.Source = GetVisualBrush(contentPresenter);
-        _mask = GetVisualBrush(maskContainer);
-        _maskBrush.Mask = OpacityMask is null ? null : _mask;
+        ApplyMask();
 
         SpriteVisual redirectVisual = _compositor.CreateSpriteVisual();
         redirectVisual.RelativeSizeAdjustment = Vector2.One;
         redirectVisual.Brush = _maskBrush;
         ElementCompositionPreview.SetElementChildVisual(rootGrid, redirectVisual);
+    }
+
+    private void OnActualThemeChanged(FrameworkElement sender, object args)
+    {
+        if (_maskBrush is not null && OpacityMask is Rectangle { Fill: LinearGradientBrush })
+        {
+            ApplyMask();
+        }
+    }
+
+    private void ApplyMask()
+    {
+        if (_maskBrush is null)
+        {
+            return;
+        }
+
+        if (OpacityMask is null)
+        {
+            _maskBrush.Mask = null;
+            return;
+        }
+
+        // Fast path: avoid allocating a second offscreen CompositionVisualSurface for simple linear-gradient Rectangle masks.
+        if (OpacityMask is Rectangle { Fill: LinearGradientBrush linearBrush })
+        {
+            CompositionLinearGradientBrush compGradient = _compositor.CreateLinearGradientBrush();
+            compGradient.MappingMode = CompositionMappingMode.Relative;
+            compGradient.StartPoint = new Vector2((float)linearBrush.StartPoint.X, (float)linearBrush.StartPoint.Y);
+            compGradient.EndPoint = new Vector2((float)linearBrush.EndPoint.X, (float)linearBrush.EndPoint.Y);
+
+            foreach (GradientStop stop in linearBrush.GradientStops)
+            {
+                compGradient.ColorStops.Add(_compositor.CreateColorGradientStop((float)stop.Offset, stop.Color));
+            }
+
+            if (_maskContainer is not null)
+            {
+                _maskContainer.Visibility = Visibility.Collapsed;
+            }
+
+            _maskBrush.Mask = compGradient;
+            return;
+        }
+
+        if (_maskContainer is not null)
+        {
+            _maskContainer.Visibility = Visibility.Visible;
+            _visualMask ??= GetVisualBrush(_maskContainer);
+            _maskBrush.Mask = _visualMask;
+        }
     }
 
     private static CompositionBrush GetVisualBrush(UIElement element)
@@ -94,12 +147,6 @@ public partial class OpacityMaskView : ContentControl
     private static void OnOpacityMaskChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         OpacityMaskView self = (OpacityMaskView)d;
-        if (self._maskBrush is not { } maskBrush)
-        {
-            return;
-        }
-
-        UIElement? opacityMask = (UIElement?)e.NewValue;
-        maskBrush.Mask = opacityMask is null ? null : self._mask;
+        self.ApplyMask();
     }
 }

@@ -60,7 +60,10 @@
                 </AutoSuggestBox>
             </TitleBar.Content>
         </TitleBar>
-        <Grid x:Name="AutomationHelpersPanel" Grid.Row="1">
+        <Grid
+            x:Name="AutomationHelpersPanel"
+            Grid.Row="1"
+            x:Load="{x:Bind IsAutomationHelpersLoaded}">
             <Grid.Resources>
                 <Style x:Key="AutomationHelperStyle" TargetType="Control">
                     <Setter Property="IsTabStop" Value="False" />
@@ -159,13 +162,14 @@
                             Text="{x:Bind Title}"
                             TextTrimming="CharacterEllipsis" />
                         <Border
+                            x:Name="ExperimentalNavBadge"
                             Grid.Column="1"
                             Padding="6,2"
                             VerticalAlignment="Center"
+                            x:Load="{x:Bind IsExperimental}"
                             AutomationProperties.AccessibilityView="Raw"
                             Background="{ThemeResource SystemFillColorCautionBackgroundBrush}"
-                            CornerRadius="4"
-                            Visibility="{x:Bind IsExperimental}">
+                            CornerRadius="4">
                             <TextBlock
                                 Foreground="{ThemeResource SystemFillColorCautionBrush}"
                                 Style="{StaticResource CaptionTextBlockStyle}"

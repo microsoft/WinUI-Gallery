@@ -6,6 +6,8 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media.Animation;
 using Microsoft.UI.Xaml.Navigation;
 using System;
+using System.Collections.Concurrent;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Reflection;
 using WinUIGallery.Controls;
@@ -19,6 +21,7 @@ namespace WinUIGallery.Pages;
 /// </summary>
 public sealed partial class ItemPage : Page
 {
+    private static readonly ConcurrentDictionary<Type, MethodInfo?> _onNavigatedFromCache = new();
     private static string WinUIBaseUrl = "https://github.com/microsoft/microsoft-ui-xaml/tree/main/controls/dev";
     private static string GalleryBaseUrl = "https://github.com/microsoft/WinUI-Gallery/tree/main/WinUIGallery/Samples/";
 
@@ -122,7 +125,11 @@ public sealed partial class ItemPage : Page
 
     protected override void OnNavigatingFrom(NavigatingCancelEventArgs e)
     {
-        SetControlExamplesTheme(ThemeHelper.ActualTheme);
+        if (_currentElementTheme.HasValue)
+        {
+            SetControlExamplesTheme(ThemeHelper.ActualTheme);
+            _currentElementTheme = null;
+        }
         base.OnNavigatingFrom(e);
     }
 
@@ -132,18 +139,22 @@ public sealed partial class ItemPage : Page
         pageHeader.ToggleThemeAction = null;
         pageHeader.CopyLinkAction = null;
 
-        // We use reflection to call the OnNavigatedFrom function the user leaves this page
+        // We use cached reflection to call an overridden OnNavigatedFrom when the user leaves this page.
         // See this PR for more information: https://github.com/microsoft/WinUI-Gallery/pull/145
-        Frame contentFrameAsFrame = contentFrame as Frame;
-        Page? innerPage = contentFrameAsFrame.Content as Page;
-        if (innerPage != null)
+        if (contentFrame.Content is Page innerPage)
         {
-            MethodInfo? dynMethod = innerPage.GetType().GetMethod("OnNavigatedFrom",
-                BindingFlags.NonPublic | BindingFlags.Instance);
+            MethodInfo? dynMethod = _onNavigatedFromCache.GetOrAdd(innerPage.GetType(), FindOverriddenOnNavigatedFrom);
             dynMethod?.Invoke(innerPage, new object[] { e });
         }
 
         base.OnNavigatedFrom(e);
+    }
+
+    [UnconditionalSuppressMessage("Trimming", "IL2070", Justification = "Page subclasses preserve protected OnNavigatedFrom overrides.")]
+    private static MethodInfo? FindOverriddenOnNavigatedFrom(Type type)
+    {
+        MethodInfo? method = type.GetMethod("OnNavigatedFrom", BindingFlags.NonPublic | BindingFlags.Instance);
+        return method?.DeclaringType == typeof(Page) ? null : method;
     }
 
     public static ItemPage? GetForElement(object obj)

@@ -3,6 +3,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text.Json;
 using System.Threading.Tasks;
@@ -19,6 +20,7 @@ namespace WinUIGallery.Helpers;
 public sealed partial class ControlInfoDataSource
 {
     private static readonly object _lock = new();
+    private Task? _loadTask;
 
     #region Singleton
 
@@ -42,9 +44,13 @@ public sealed partial class ControlInfoDataSource
     #endregion
 
     private readonly IList<ControlInfoDataGroup> _groups = new List<ControlInfoDataGroup>();
+    private readonly Dictionary<string, ControlInfoDataGroup> _groupsById = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, ControlInfoDataItem> _itemsById = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, ControlInfoDataGroup> _groupByItemId = new(StringComparer.Ordinal);
+
     public IList<ControlInfoDataGroup> Groups
     {
-        get { return this._groups; }
+        get { return _groups; }
     }
 
     public async Task<IEnumerable<ControlInfoDataGroup>> GetGroupsAsync()
@@ -57,41 +63,42 @@ public sealed partial class ControlInfoDataSource
     public static async Task<ControlInfoDataGroup?> GetGroupAsync(string uniqueId)
     {
         await _instance.GetControlInfoDataAsync();
-        // Simple linear search is acceptable for small data sets
-        var matches = _instance.Groups.Where((group) => group.UniqueId.Equals(uniqueId));
-        if (matches.Count() == 1) return matches.First();
-        return null;
+        return _instance._groupsById.TryGetValue(uniqueId, out ControlInfoDataGroup? group) ? group : null;
     }
 
     public static async Task<ControlInfoDataItem?> GetItemAsync(string uniqueId)
     {
         await _instance.GetControlInfoDataAsync();
-        // Simple linear search is acceptable for small data sets
-        var matches = _instance.Groups.SelectMany(group => group.Items).Where((item) => item.UniqueId.Equals(uniqueId));
-        if (matches.Count() > 0) return matches.First();
-        return null;
+        return _instance._itemsById.TryGetValue(uniqueId, out ControlInfoDataItem? item) ? item : null;
     }
 
     public static async Task<ControlInfoDataGroup?> GetGroupFromItemAsync(string uniqueId)
     {
         await _instance.GetControlInfoDataAsync();
-        var matches = _instance.Groups.Where((group) => group.Items.FirstOrDefault(item => item.UniqueId.Equals(uniqueId)) != null);
-        if (matches.Count() == 1) return matches.First();
-        return null;
+        return _instance._groupByItemId.TryGetValue(uniqueId, out ControlInfoDataGroup? group) ? group : null;
     }
 
-    private async Task GetControlInfoDataAsync()
+    private Task GetControlInfoDataAsync()
     {
         lock (_lock)
         {
-            if (this.Groups.Count() != 0)
+            if (_groups.Count != 0)
             {
-                return;
+                return Task.CompletedTask;
             }
-        }
 
-        var jsonText = await FileLoader.LoadText("SampleSupport/Data/ControlInfoData.json");
-        var controlInfoDataGroup = JsonSerializer.Deserialize(jsonText, typeof(Root), RootContext.Default) as Root;
+            _loadTask ??= Task.Run(LoadControlInfoDataCoreAsync);
+            return _loadTask;
+        }
+    }
+
+    private async Task LoadControlInfoDataCoreAsync()
+    {
+        Root? controlInfoDataGroup;
+        await using (Stream stream = await FileLoader.OpenReadStreamAsync("SampleSupport/Data/ControlInfoData.json").ConfigureAwait(false))
+        {
+            controlInfoDataGroup = await JsonSerializer.DeserializeAsync(stream, RootContext.Default.Root).ConfigureAwait(false);
+        }
 
         if (controlInfoDataGroup is null)
         {
@@ -100,31 +107,49 @@ public sealed partial class ControlInfoDataSource
 
         lock (_lock)
         {
-            controlInfoDataGroup.Groups.SelectMany(g => g.Items).ToList().ForEach(item =>
+            if (_groups.Count != 0)
             {
-                string badgeString = item switch
+                return;
+            }
+
+            HashSet<string> addedTitles = new(StringComparer.Ordinal);
+            foreach (ControlInfoDataGroup group in controlInfoDataGroup.Groups)
+            {
+                List<ControlInfoDataItem> includedItems = new(group.Items.Count);
+                foreach (ControlInfoDataItem item in group.Items)
                 {
-                    { IsExperimental: true } => "Experimental",
-                    { IsNew: true } => "New",
-                    { IsUpdated: true } => "Updated",
-                    { IsPreview: true } => "Preview",
-                    _ => string.Empty,
-                };
+                    string badgeString = item switch
+                    {
+                        { IsExperimental: true } => "Experimental",
+                        { IsNew: true } => "New",
+                        { IsUpdated: true } => "Updated",
+                        { IsPreview: true } => "Preview",
+                        _ => string.Empty,
+                    };
 
-                NavigationPageMappings.PageDictionary.TryGetValue("WinUIGallery.ControlPages." + item.UniqueId + "Page", out Type? pageType);
+                    NavigationPageMappings.PageDictionary.TryGetValue("WinUIGallery.ControlPages." + item.UniqueId + "Page", out Type? pageType);
 
-                item.BadgeString = badgeString;
-                item.IncludedInBuild = pageType is not null;
-                item.ImagePath ??= "ms-appx:///Assets/ControlImages/Placeholder.png";
-            });
+                    item.BadgeString = badgeString;
+                    item.IncludedInBuild = pageType is not null;
+                    item.ImagePath ??= "ms-appx:///Assets/ControlImages/Placeholder.png";
 
-            foreach (var group in controlInfoDataGroup.Groups)
-            {
-                group.Items = new(group.Items.Where(item => item.IncludedInBuild));
+                    if (item.IncludedInBuild)
+                    {
+                        includedItems.Add(item);
+                    }
+                }
 
-                if (!Groups.Any(g => g.Title == group.Title))
+                group.Items = new(includedItems);
+
+                if (addedTitles.Add(group.Title))
                 {
                     Groups.Add(group);
+                    _groupsById.TryAdd(group.UniqueId, group);
+                    foreach (ControlInfoDataItem item in group.Items)
+                    {
+                        _itemsById.TryAdd(item.UniqueId, item);
+                        _groupByItemId.TryAdd(item.UniqueId, group);
+                    }
                 }
             }
         }

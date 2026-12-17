@@ -34,8 +34,23 @@ public sealed partial class TableViewPage : Page
     public ObservableCollection<TableViewSampleItem> ContextMenuItems { get; } = TableViewSampleItem.CreateItems();
     public ObservableCollection<TableViewSampleItem> PresentationItems { get; } = TableViewSampleItem.CreateItems(1000);
 
+    private static bool _tabularResourcesLoaded;
+
+    private static void EnsureTabularResources()
+    {
+        if (_tabularResourcesLoaded)
+        {
+            return;
+        }
+
+        Application.Current.Resources.MergedDictionaries.Add(new TabularControlsResources());
+        _tabularResourcesLoaded = true;
+    }
+
     public TableViewPage()
     {
+        EnsureTabularResources();
+
         // With IsLiveShaping, a PropertyChanged on an item re-applies the sort, filter, grouping, and
         // hierarchy, so the row moves and the selection follows it. It's off by default.
         _liveSource = TableViewSource.From(_liveItems);
