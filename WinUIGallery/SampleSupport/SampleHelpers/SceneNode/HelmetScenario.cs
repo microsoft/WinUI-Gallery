@@ -8,152 +8,287 @@ using Microsoft.UI.Composition;
 using Microsoft.UI.Composition.Scenes;
 using Microsoft.UI.Content;
 using System;
+using System.Collections.Generic;
 using System.Numerics;
 using System.Threading.Tasks;
+using Windows.Foundation;
 
 partial class HelmetScenario
 {
-    public static async Task<ContentIsland> CreateIsland(Compositor compositor)
+    public sealed class HelmetModelAssets : IDisposable
     {
-        // The visual's lifetime is managed by the ContentIsland and compositor, not this method.
-#pragma warning disable CA2000 // Dispose objects before losing scope
-        var visual = await LoadScene_DamagedHelmet(compositor);
+        private readonly CompositionGraphicsDevice _graphicsDevice;
+        private readonly List<IDisposable> _disposables;
+        private bool _disposed;
 
-        var island = ContentIsland.Create(visual);
-#pragma warning restore CA2000
-        return island;
+        public HelmetModelAssets(
+            CompositionGraphicsDevice graphicsDevice,
+            SceneMesh mesh,
+            SceneMetallicRoughnessMaterial material,
+            List<IDisposable> disposables)
+        {
+            _graphicsDevice = graphicsDevice;
+            Mesh = mesh;
+            Material = material;
+            _disposables = disposables;
+        }
+
+        public SceneMesh Mesh { get; }
+
+        public SceneMetallicRoughnessMaterial Material { get; }
+
+        public void Dispose()
+        {
+            if (_disposed)
+            {
+                return;
+            }
+
+            _disposed = true;
+
+            for (int i = _disposables.Count - 1; i >= 0; --i)
+            {
+                _disposables[i].Dispose();
+            }
+
+            _disposables.Clear();
+            _graphicsDevice.Trim();
+            _graphicsDevice.Dispose();
+        }
     }
 
-    private static async Task<Visual> LoadScene_DamagedHelmet(Compositor compositor)
+    public sealed class HelmetIsland : IDisposable
     {
-        // Initialize Win2D, used for loading bitmaps.
-        // The CanvasDevice and CompositionGraphicsDevice lifetimes are tied to the composition
-        // surfaces they create, which outlive this method.
+        private readonly SceneNode _worldNode;
+        private readonly List<IDisposable> _disposables;
+        private bool _disposed;
 
-#pragma warning disable CA2000 // Dispose objects before losing scope
-        var canvasDevice = new CanvasDevice();
-        var graphicsDevice = CanvasComposition.CreateCompositionGraphicsDevice(
-            compositor, canvasDevice);
-#pragma warning restore CA2000
+        public HelmetIsland(ContentIsland island, SceneNode worldNode, List<IDisposable> disposables)
+        {
+            Island = island;
+            _worldNode = worldNode;
+            _disposables = disposables;
+        }
 
-        // Create the Visuals and SceneNode structure, along with default rotation animations.
+        public ContentIsland Island { get; }
 
-        var sceneVisual = SceneVisual.Create(compositor);
-        sceneVisual.RelativeOffsetAdjustment = new Vector3(0.5f, 0.5f, 0.0f);
+        public void Dispose()
+        {
+            if (_disposed)
+            {
+                return;
+            }
 
-        var worldNode = SceneNode.Create(compositor);
-        sceneVisual.Root = worldNode;
+            _disposed = true;
 
-        var rotateAngleAnimation = compositor.CreateScalarKeyFrameAnimation();
-        rotateAngleAnimation.InsertKeyFrame(0.0f, 0.0f);
-        rotateAngleAnimation.InsertKeyFrame(0.5f, 360.0f);
-        rotateAngleAnimation.InsertKeyFrame(1.0f, 0.0f);
-        rotateAngleAnimation.Duration = TimeSpan.FromSeconds(15);
-        rotateAngleAnimation.IterationBehavior = AnimationIterationBehavior.Forever;
-        worldNode.Transform.RotationAxis = new Vector3(0, 1, 0);
-        worldNode.Transform.StartAnimation("RotationAngleInDegrees", rotateAngleAnimation);
+            _worldNode.Transform.StopAnimation("RotationAngleInDegrees");
+            Island.Dispose();
 
-        var sceneNode0 = SceneNode.Create(compositor);
-        sceneNode0.Transform.Scale = new Vector3(170);
-        sceneNode0.Transform.Orientation = new Quaternion(0.70710683f, 0.0f, 0.0f, 0.70710683f);
-        worldNode.Children.Add(sceneNode0);
+            // Dispose SceneVisual/SceneNode hierarchy top-down (parent before child) so each parent's
+            // collection teardown unlinks children while those children are still open.
+            for (int i = 0; i < _disposables.Count; ++i)
+            {
+                _disposables[i].Dispose();
+            }
 
-        var sceneNodeForTheGLTFMesh0 = SceneNode.Create(compositor);
-        sceneNode0.Children.Add(sceneNodeForTheGLTFMesh0);
+            _disposables.Clear();
+        }
+    }
 
-        // Load all file data in parallel:
-        // - Although Scene Graph objects prefer a UI thread, Win2D can load and create the bitmaps
-        //   on parallel background threads.
+    public static async Task<HelmetModelAssets> LoadAssetsAsync(Compositor compositor)
+    {
+        // Reuse the shared Win2D CanvasDevice instead of creating a new D3D11/D2D1 device per model.
+        CanvasDevice canvasDevice = CanvasDevice.GetSharedDevice();
 
-        var vertexData = SceneNodeCommon.LoadMemoryBufferFromUriAsync(
+        // Load all file data in parallel before allocating composition surfaces.
+        Task<MemoryBuffer> vertexDataTask = SceneNodeCommon.LoadMemoryBufferFromUriAsync(
             "Assets/SceneNode/DamagedHelmet6.bin");
-
-        var normalData = SceneNodeCommon.LoadMemoryBufferFromUriAsync(
+        Task<MemoryBuffer> normalDataTask = SceneNodeCommon.LoadMemoryBufferFromUriAsync(
             "Assets/SceneNode/DamagedHelmet7.bin");
-
-        var texCoordData = SceneNodeCommon.LoadMemoryBufferFromUriAsync(
+        Task<MemoryBuffer> texCoordDataTask = SceneNodeCommon.LoadMemoryBufferFromUriAsync(
             "Assets/SceneNode/DamagedHelmet8.bin");
-
-        var indexData = SceneNodeCommon.LoadMemoryBufferFromUriAsync(
+        Task<MemoryBuffer> indexDataTask = SceneNodeCommon.LoadMemoryBufferFromUriAsync(
             "Assets/SceneNode/DamagedHelmet9.bin");
 
-        var canvasBitmap0 = SceneNodeCommon.LoadIntoCanvasBitmap(
+        Task<CanvasBitmap> canvasBitmap0Task = SceneNodeCommon.LoadIntoCanvasBitmap(
             canvasDevice, "Assets/SceneNode/DamagedHelmet1.bmp");
-
-        var canvasBitmap1 = SceneNodeCommon.LoadIntoCanvasBitmap(
+        Task<CanvasBitmap> canvasBitmap1Task = SceneNodeCommon.LoadIntoCanvasBitmap(
             canvasDevice, "Assets/SceneNode/DamagedHelmet2.bmp");
-
-        var canvasBitmap2 = SceneNodeCommon.LoadIntoCanvasBitmap(
+        Task<CanvasBitmap> canvasBitmap2Task = SceneNodeCommon.LoadIntoCanvasBitmap(
             canvasDevice, "Assets/SceneNode/DamagedHelmet3.bmp");
-
-        var canvasBitmap3 = SceneNodeCommon.LoadIntoCanvasBitmap(
+        Task<CanvasBitmap> canvasBitmap3Task = SceneNodeCommon.LoadIntoCanvasBitmap(
             canvasDevice, "Assets/SceneNode/DamagedHelmet4.bmp");
-
-        var canvasBitmap4 = SceneNodeCommon.LoadIntoCanvasBitmap(
+        Task<CanvasBitmap> canvasBitmap4Task = SceneNodeCommon.LoadIntoCanvasBitmap(
             canvasDevice, "Assets/SceneNode/DamagedHelmet5.bmp");
 
-        await vertexData;
-        await normalData;
-        await texCoordData;
-        await indexData;
-        await canvasBitmap0;
-        await canvasBitmap1;
-        await canvasBitmap2;
-        await canvasBitmap3;
-        await canvasBitmap4;
+        try
+        {
+            await Task.WhenAll(
+                vertexDataTask,
+                normalDataTask,
+                texCoordDataTask,
+                indexDataTask,
+                canvasBitmap0Task,
+                canvasBitmap1Task,
+                canvasBitmap2Task,
+                canvasBitmap3Task,
+                canvasBitmap4Task);
+        }
+        catch
+        {
+            if (vertexDataTask.IsCompletedSuccessfully) vertexDataTask.Result.Dispose();
+            if (normalDataTask.IsCompletedSuccessfully) normalDataTask.Result.Dispose();
+            if (texCoordDataTask.IsCompletedSuccessfully) texCoordDataTask.Result.Dispose();
+            if (indexDataTask.IsCompletedSuccessfully) indexDataTask.Result.Dispose();
+            if (canvasBitmap0Task.IsCompletedSuccessfully) canvasBitmap0Task.Result.Dispose();
+            if (canvasBitmap1Task.IsCompletedSuccessfully) canvasBitmap1Task.Result.Dispose();
+            if (canvasBitmap2Task.IsCompletedSuccessfully) canvasBitmap2Task.Result.Dispose();
+            if (canvasBitmap3Task.IsCompletedSuccessfully) canvasBitmap3Task.Result.Dispose();
+            if (canvasBitmap4Task.IsCompletedSuccessfully) canvasBitmap4Task.Result.Dispose();
+            throw;
+        }
 
+        using MemoryBuffer vertexData = vertexDataTask.Result;
+        using MemoryBuffer normalData = normalDataTask.Result;
+        using MemoryBuffer texCoordData = texCoordDataTask.Result;
+        using MemoryBuffer indexData = indexDataTask.Result;
+        using CanvasBitmap canvasBitmap0 = canvasBitmap0Task.Result;
+        using CanvasBitmap canvasBitmap1 = canvasBitmap1Task.Result;
+        using CanvasBitmap canvasBitmap2 = canvasBitmap2Task.Result;
+        using CanvasBitmap canvasBitmap3 = canvasBitmap3Task.Result;
+        using CanvasBitmap canvasBitmap4 = canvasBitmap4Task.Result;
 
-        // Generate mipmaps from the bitmaps, which are needed for 3D rendering.
+        List<IDisposable> disposables = [];
+        CompositionGraphicsDevice? graphicsDevice = null;
 
-        var materialInput0 = SceneNodeCommon.LoadMipmapFromBitmap(graphicsDevice, canvasBitmap0.Result);
-        var materialInput1 = SceneNodeCommon.LoadMipmapFromBitmap(graphicsDevice, canvasBitmap1.Result);
-        var materialInput2 = SceneNodeCommon.LoadMipmapFromBitmap(graphicsDevice, canvasBitmap2.Result);
-        var materialInput3 = SceneNodeCommon.LoadMipmapFromBitmap(graphicsDevice, canvasBitmap3.Result);
-        var materialInput4 = SceneNodeCommon.LoadMipmapFromBitmap(graphicsDevice, canvasBitmap4.Result);
+        try
+        {
+            graphicsDevice = CanvasComposition.CreateCompositionGraphicsDevice(
+                compositor, canvasDevice);
 
+            // Generate mipmaps from the bitmaps, tracking both the mipmap surfaces and every
+            // level's CompositionDrawingSurface so all GPU surfaces are explicitly released on unload.
+            CompositionMipmapSurface mipmap0 = SceneNodeCommon.LoadMipmapFromBitmap(graphicsDevice, canvasBitmap0, disposables);
+            CompositionMipmapSurface mipmap1 = SceneNodeCommon.LoadMipmapFromBitmap(graphicsDevice, canvasBitmap1, disposables);
+            CompositionMipmapSurface mipmap2 = SceneNodeCommon.LoadMipmapFromBitmap(graphicsDevice, canvasBitmap2, disposables);
+            CompositionMipmapSurface mipmap3 = SceneNodeCommon.LoadMipmapFromBitmap(graphicsDevice, canvasBitmap3, disposables);
+            CompositionMipmapSurface mipmap4 = SceneNodeCommon.LoadMipmapFromBitmap(graphicsDevice, canvasBitmap4, disposables);
 
-        // Copy loaded binary data into mesh: verticies, normals, ...
+            SceneMesh mesh = SceneMesh.Create(compositor);
+            disposables.Add(mesh);
+            mesh.PrimitiveTopology = DirectXPrimitiveTopology.TriangleList;
+            mesh.FillMeshAttribute(SceneAttributeSemantic.Vertex, DirectXPixelFormat.R32G32B32Float, vertexData);
+            mesh.FillMeshAttribute(SceneAttributeSemantic.Normal, DirectXPixelFormat.R32G32B32Float, normalData);
+            mesh.FillMeshAttribute(SceneAttributeSemantic.TexCoord0, DirectXPixelFormat.R32G32Float, texCoordData);
+            mesh.FillMeshAttribute(SceneAttributeSemantic.Index, DirectXPixelFormat.R16UInt, indexData);
 
-        var mesh0 = SceneMesh.Create(compositor);
-        mesh0.PrimitiveTopology = DirectXPrimitiveTopology.TriangleList;
-        mesh0.FillMeshAttribute(SceneAttributeSemantic.Vertex, DirectXPixelFormat.R32G32B32Float, vertexData.Result);
-        mesh0.FillMeshAttribute(SceneAttributeSemantic.Normal, DirectXPixelFormat.R32G32B32Float, normalData.Result);
-        mesh0.FillMeshAttribute(SceneAttributeSemantic.TexCoord0, DirectXPixelFormat.R32G32Float, texCoordData.Result);
-        mesh0.FillMeshAttribute(SceneAttributeSemantic.Index, DirectXPixelFormat.R16UInt, indexData.Result);
+            SceneSurfaceMaterialInput baseColorInput = SceneNodeCommon.CreateMaterialInput(compositor, mipmap0);
+            disposables.Add(baseColorInput);
 
+            SceneSurfaceMaterialInput metallicRoughnessInput = SceneNodeCommon.CreateMaterialInput(compositor, mipmap1);
+            disposables.Add(metallicRoughnessInput);
 
-        // Initialize the material with different texture inputs (color, roughness, normals, ...)
+            SceneSurfaceMaterialInput normalInput = SceneNodeCommon.CreateMaterialInput(compositor, mipmap2);
+            disposables.Add(normalInput);
 
-        var sceneMaterial0 = SceneMetallicRoughnessMaterial.Create(compositor);
+            SceneSurfaceMaterialInput occlusionInput = SceneNodeCommon.CreateMaterialInput(compositor, mipmap3);
+            disposables.Add(occlusionInput);
 
-        var renderComponent0 = SceneMeshRendererComponent.Create(compositor);
-        renderComponent0.Mesh = mesh0;
-        renderComponent0.Material = sceneMaterial0;
-        sceneNodeForTheGLTFMesh0.Components.Add(renderComponent0);
+            SceneSurfaceMaterialInput emissiveInput = SceneNodeCommon.CreateMaterialInput(compositor, mipmap4);
+            disposables.Add(emissiveInput);
 
-        sceneMaterial0.BaseColorFactor = new Vector4(1.0f, 1.0f, 1.0f, 1.0f);
-        sceneMaterial0.BaseColorInput = SceneNodeCommon.CreateMaterial(
-            compositor, materialInput0, renderComponent0, "BaseColorInput"); ;
+            SceneMetallicRoughnessMaterial material = SceneMetallicRoughnessMaterial.Create(compositor);
+            disposables.Add(material);
+            material.BaseColorFactor = new Vector4(1.0f, 1.0f, 1.0f, 1.0f);
+            material.BaseColorInput = baseColorInput;
+            material.RoughnessFactor = 1.0f;
+            material.MetallicFactor = 1.0f;
+            material.MetallicRoughnessInput = metallicRoughnessInput;
+            material.NormalScale = 1.0f;
+            material.NormalInput = normalInput;
+            material.OcclusionStrength = 1.0f;
+            material.OcclusionInput = occlusionInput;
+            material.AlphaMode = SceneAlphaMode.Opaque;
+            material.IsDoubleSided = false;
+            material.EmissiveFactor = new Vector3(1.0f, 1.0f, 1.0f);
+            material.EmissiveInput = emissiveInput;
 
-        sceneMaterial0.RoughnessFactor = 1.0f;
-        sceneMaterial0.MetallicFactor = 1.0f;
-        sceneMaterial0.MetallicRoughnessInput = SceneNodeCommon.CreateMaterial(
-            compositor, materialInput1, renderComponent0, "MetallicRoughnessInput");
+            HelmetModelAssets assets = new(graphicsDevice, mesh, material, disposables);
+            graphicsDevice = null;
+            return assets;
+        }
+        finally
+        {
+            if (graphicsDevice is not null)
+            {
+                for (int i = disposables.Count - 1; i >= 0; --i)
+                {
+                    disposables[i].Dispose();
+                }
 
-        sceneMaterial0.NormalScale = 1.0f;
-        sceneMaterial0.NormalInput = SceneNodeCommon.CreateMaterial(
-            compositor, materialInput2, renderComponent0, "NormalInput");
+                graphicsDevice.Trim();
+            }
 
-        sceneMaterial0.OcclusionStrength = 1.0f;
-        sceneMaterial0.OcclusionInput = SceneNodeCommon.CreateMaterial(
-            compositor, materialInput3, renderComponent0, "OcclusionInput");
+            graphicsDevice?.Dispose();
+        }
+    }
 
-        sceneMaterial0.AlphaMode = SceneAlphaMode.Opaque;
-        sceneMaterial0.IsDoubleSided = false;
-        sceneMaterial0.EmissiveFactor = new Vector3(1.0f, 1.0f, 1.0f);
-        sceneMaterial0.EmissiveInput = SceneNodeCommon.CreateMaterial(
-            compositor, materialInput4, renderComponent0, "EmissiveInput");
+    public static HelmetIsland CreateIsland(Compositor compositor, HelmetModelAssets assets)
+    {
+        List<IDisposable> disposables = [];
 
-        return sceneVisual;
+        try
+        {
+            SceneVisual sceneVisual = SceneVisual.Create(compositor);
+            disposables.Add(sceneVisual);
+            sceneVisual.RelativeOffsetAdjustment = new Vector3(0.5f, 0.5f, 0.0f);
+
+            SceneNode worldNode = SceneNode.Create(compositor);
+            disposables.Add(worldNode);
+            sceneVisual.Root = worldNode;
+
+            ScalarKeyFrameAnimation rotateAngleAnimation = compositor.CreateScalarKeyFrameAnimation();
+            disposables.Add(rotateAngleAnimation);
+            rotateAngleAnimation.InsertKeyFrame(0.0f, 0.0f);
+            rotateAngleAnimation.InsertKeyFrame(0.5f, 360.0f);
+            rotateAngleAnimation.InsertKeyFrame(1.0f, 0.0f);
+            rotateAngleAnimation.Duration = TimeSpan.FromSeconds(15);
+            rotateAngleAnimation.IterationBehavior = AnimationIterationBehavior.Forever;
+            worldNode.Transform.RotationAxis = new Vector3(0, 1, 0);
+            worldNode.Transform.StartAnimation("RotationAngleInDegrees", rotateAngleAnimation);
+
+            SceneNode sceneNode0 = SceneNode.Create(compositor);
+            disposables.Add(sceneNode0);
+            sceneNode0.Transform.Scale = new Vector3(170);
+            sceneNode0.Transform.Orientation = new Quaternion(0.70710683f, 0.0f, 0.0f, 0.70710683f);
+            worldNode.Children.Add(sceneNode0);
+
+            SceneNode sceneNodeForTheGLTFMesh0 = SceneNode.Create(compositor);
+            disposables.Add(sceneNodeForTheGLTFMesh0);
+            sceneNode0.Children.Add(sceneNodeForTheGLTFMesh0);
+
+            SceneMeshRendererComponent renderComponent0 = SceneMeshRendererComponent.Create(compositor);
+            disposables.Add(renderComponent0);
+            renderComponent0.Mesh = assets.Mesh;
+            renderComponent0.Material = assets.Material;
+            renderComponent0.UVMappings["BaseColorInput"] = SceneAttributeSemantic.TexCoord0;
+            renderComponent0.UVMappings["MetallicRoughnessInput"] = SceneAttributeSemantic.TexCoord0;
+            renderComponent0.UVMappings["NormalInput"] = SceneAttributeSemantic.TexCoord0;
+            renderComponent0.UVMappings["OcclusionInput"] = SceneAttributeSemantic.TexCoord0;
+            renderComponent0.UVMappings["EmissiveInput"] = SceneAttributeSemantic.TexCoord0;
+            sceneNodeForTheGLTFMesh0.Components.Add(renderComponent0);
+
+            ContentIsland island = ContentIsland.Create(sceneVisual);
+            return new HelmetIsland(island, worldNode, disposables);
+        }
+        catch
+        {
+            for (int i = 0; i < disposables.Count; ++i)
+            {
+                disposables[i].Dispose();
+            }
+
+            throw;
+        }
     }
 }
