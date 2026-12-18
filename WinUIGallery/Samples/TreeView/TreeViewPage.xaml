@@ -72,9 +72,17 @@
                         Margin="0,12,0,0"
                         HorizontalAlignment="Center"
                         VerticalAlignment="Top"
+                        SelectionChanged="SampleTreeView2_SelectionChanged"
                         SelectionMode="Multiple" />
                 </Grid>
             </controls:ControlExample.Example>
+            <controls:ControlExample.Output>
+                <TextBlock
+                    x:Name="SelectedNodesText"
+                    AutomationProperties.LiveSetting="Polite"
+                    Text="No items selected."
+                    TextWrapping="Wrap" />
+            </controls:ControlExample.Output>
         </controls:ControlExample>
 
         <controls:ControlExample

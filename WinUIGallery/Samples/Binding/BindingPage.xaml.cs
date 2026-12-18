@@ -24,7 +24,7 @@ public sealed partial class BindingPage : Page
         {
             Title = "Welcome to WinUI 3",
             Description = "This is an example of binding to a view model.",
-            NullString = string.Empty,
+            NullString = null,
         };
         DataContext = ViewModel;
 
@@ -78,7 +78,7 @@ public partial class ExampleViewModel : INotifyPropertyChanged
 {
     private string _title = string.Empty;
     private string _description = string.Empty;
-    private string _nullString = string.Empty;
+    private string? _nullString;
 
     public string Title
     {
@@ -106,7 +106,7 @@ public partial class ExampleViewModel : INotifyPropertyChanged
         }
     }
 
-    public string NullString
+    public string? NullString
     {
         get => _nullString;
         set
@@ -114,7 +114,7 @@ public partial class ExampleViewModel : INotifyPropertyChanged
             if (_nullString != value)
             {
                 _nullString = value;
-                OnPropertyChanged(nameof(_nullString));
+                OnPropertyChanged(nameof(NullString));
             }
         }
     }
