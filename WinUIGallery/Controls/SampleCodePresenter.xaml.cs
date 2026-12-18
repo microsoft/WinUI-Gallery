@@ -3,6 +3,7 @@
 
 using ColorCode;
 using ColorCode.Common;
+using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
@@ -64,7 +65,7 @@ public sealed partial class SampleCodePresenter : UserControl
         }
     }
 
-    public static readonly DependencyProperty SubstitutionsProperty = DependencyProperty.Register("Substitutions", typeof(IList<ControlExampleSubstitution>), typeof(ControlExample), new PropertyMetadata(null));
+    public static readonly DependencyProperty SubstitutionsProperty = DependencyProperty.Register("Substitutions", typeof(IList<ControlExampleSubstitution>), typeof(SampleCodePresenter), new PropertyMetadata(null, OnSubstitutionsChanged));
     public IList<ControlExampleSubstitution> Substitutions
     {
         get { return (IList<ControlExampleSubstitution>)GetValue(SubstitutionsProperty); }
@@ -73,9 +74,21 @@ public sealed partial class SampleCodePresenter : UserControl
 
     public bool IsEmpty => string.IsNullOrEmpty(Code) && string.IsNullOrEmpty(CodeSourceFile);
 
+    // Substitution values can change at input rate (for example while dragging a slider), so re-rendering is throttled.
+    private static readonly TimeSpan SubstitutionRenderDelay = TimeSpan.FromMilliseconds(100);
+
     private string actualCode = "";
     private static Regex SubstitutionPattern = new Regex(@"\$\(([^\)]+)\)");
     private RichTextBlock? sampleCodeRTB;
+
+    private readonly List<ControlExampleSubstitution> subscribedSubstitutions = new List<ControlExampleSubstitution>();
+    private DispatcherQueueTimer? substitutionRenderTimer;
+    private bool isRenderPending = true;
+    private bool isWaitingForVisibility;
+
+    private string? cachedSourceFile;
+    private string? cachedSourceText;
+    private string? loadingSourceFile;
 
     public SampleCodePresenter()
     {
@@ -87,7 +100,20 @@ public sealed partial class SampleCodePresenter : UserControl
         if (target is SampleCodePresenter presenter)
         {
             presenter.ReevaluateVisibility();
-            presenter.GenerateSyntaxHighlightedContent();
+            presenter.RequestRender();
+        }
+    }
+
+    private static void OnSubstitutionsChanged(DependencyObject target, DependencyPropertyChangedEventArgs args)
+    {
+        if (target is SampleCodePresenter presenter)
+        {
+            if (presenter.IsLoaded)
+            {
+                presenter.SubscribeToSubstitutions();
+            }
+
+            presenter.RequestRender();
         }
     }
 
@@ -108,13 +134,46 @@ public sealed partial class SampleCodePresenter : UserControl
         ReevaluateVisibility();
         CopyButtonBorder.Visibility = IsCopyButtonVisible ? Visibility.Visible : Visibility.Collapsed;
         VisualStateManager.GoToState(this, GetSampleLanguageVisualState(), false);
+        SubscribeToSubstitutions();
+        RenderIfPending();
+    }
+
+    private void SampleCodePresenter_Unloaded(object sender, RoutedEventArgs e)
+    {
+        // Loaded can be raised before Unloaded when the control is moved within the tree.
+        if (IsLoaded)
+        {
+            return;
+        }
+
+        UnsubscribeFromSubstitutions();
+        substitutionRenderTimer?.Stop();
+        StopWaitingForVisibility();
+
+        // Substitution changes are no longer observed, so render again the next time the control loads.
+        isRenderPending = true;
+    }
+
+    private void SubscribeToSubstitutions()
+    {
+        UnsubscribeFromSubstitutions();
         if (Substitutions != null)
         {
             foreach (var substitution in Substitutions)
             {
                 substitution.ValueChanged += OnValueChanged;
+                subscribedSubstitutions.Add(substitution);
             }
         }
+    }
+
+    private void UnsubscribeFromSubstitutions()
+    {
+        foreach (var substitution in subscribedSubstitutions)
+        {
+            substitution.ValueChanged -= OnValueChanged;
+        }
+        subscribedSubstitutions.Clear();
     }
 
     private string GetSampleLanguageVisualState()
@@ -130,21 +189,109 @@ public sealed partial class SampleCodePresenter : UserControl
         }
     }
 
-    private void CodePresenter_Loaded(object sender, RoutedEventArgs e)
-    {
-        GenerateSyntaxHighlightedContent();
-    }
-
     private void SampleCodePresenter_ActualThemeChanged(FrameworkElement sender, object args)
     {
         // If the theme has changed after the user has already opened the app (ie. via settings), then the new locally set theme will overwrite the colors that are set during Loaded.
         // Therefore we need to re-format the REB to use the correct colors.
-        GenerateSyntaxHighlightedContent();
+        RequestRender();
     }
 
     private void OnValueChanged(ControlExampleSubstitution sender, object? _)
     {
+        isRenderPending = true;
+
+        // A hidden presenter renders the latest values once it becomes visible.
+        if (isWaitingForVisibility)
+        {
+            return;
+        }
+
+        if (substitutionRenderTimer == null)
+        {
+            substitutionRenderTimer = DispatcherQueue.CreateTimer();
+            substitutionRenderTimer.Interval = SubstitutionRenderDelay;
+            substitutionRenderTimer.IsRepeating = false;
+            substitutionRenderTimer.Tick += (timer, args) => RenderIfPending();
+        }
+
+        if (!substitutionRenderTimer.IsRunning)
+        {
+            substitutionRenderTimer.Start();
+        }
+    }
+
+    private void RequestRender()
+    {
+        isRenderPending = true;
+        RenderIfPending();
+    }
+
+    private void RenderIfPending()
+    {
+        if (!isRenderPending || !IsLoaded)
+        {
+            return;
+        }
+
+        if (IsEmpty)
+        {
+            // Nothing to show, and the control collapses itself while empty.
+            isRenderPending = false;
+            StopWaitingForVisibility();
+            return;
+        }
+
+        if (!IsEffectivelyVisible())
+        {
+            // Skip highlighting while collapsed (for example in a closed Expander or an unselected code tab).
+            StartWaitingForVisibility();
+            return;
+        }
+
+        StopWaitingForVisibility();
+        isRenderPending = false;
         GenerateSyntaxHighlightedContent();
+    }
+
+    private bool IsEffectivelyVisible()
+    {
+        DependencyObject? current = this;
+        while (current != null)
+        {
+            if (current is UIElement { Visibility: Visibility.Collapsed })
+            {
+                return false;
+            }
+            current = VisualTreeHelper.GetParent(current);
+        }
+        return true;
+    }
+
+    private void StartWaitingForVisibility()
+    {
+        if (!isWaitingForVisibility)
+        {
+            isWaitingForVisibility = true;
+            LayoutUpdated += SampleCodePresenter_LayoutUpdated;
+        }
+    }
+
+    private void StopWaitingForVisibility()
+    {
+        if (isWaitingForVisibility)
+        {
+            isWaitingForVisibility = false;
+            LayoutUpdated -= SampleCodePresenter_LayoutUpdated;
+        }
+    }
+
+    private void SampleCodePresenter_LayoutUpdated(object? sender, object e)
+    {
+        // LayoutUpdated is raised inside the layout loop, so content rendered here is laid out before the next frame.
+        if (IsEffectivelyVisible())
+        {
+            RenderIfPending();
+        }
     }
 
     private Uri GetDerivedSource(string sourceRelativePath)
@@ -182,24 +329,54 @@ public sealed partial class SampleCodePresenter : UserControl
     {
         if (sourceRelativePath != null && sourceRelativePath.EndsWith("txt", StringComparison.Ordinal))
         {
-            StorageFile? file = null;
-            if (!NativeMethods.IsAppPackaged)
+            if (sourceRelativePath == cachedSourceFile && cachedSourceText != null)
             {
-                var relativePath = GetDerivedSourceUnpackaged(sourceRelativePath);
-
-                var sourcePath = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, relativePath));
-
-                file = await StorageFile.GetFileFromPathAsync(sourcePath);
-            }
-            else
-            {
-                Uri derivedSource = GetDerivedSource(sourceRelativePath);
-                file = await StorageFile.GetFileFromApplicationUriAsync(derivedSource);
+                FormatAndRenderSampleFromString(cachedSourceText, presenter, highlightLanguage);
+                return;
             }
 
-            string sampleString = await FileIO.ReadTextAsync(file);
+            // A load for this file is already in progress and renders the latest values when it completes.
+            if (sourceRelativePath == loadingSourceFile)
+            {
+                return;
+            }
 
-            FormatAndRenderSampleFromString(sampleString, presenter, highlightLanguage);
+            loadingSourceFile = sourceRelativePath;
+            string sampleString;
+            try
+            {
+                StorageFile? file = null;
+                if (!NativeMethods.IsAppPackaged)
+                {
+                    var relativePath = GetDerivedSourceUnpackaged(sourceRelativePath);
+
+                    var sourcePath = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, relativePath));
+
+                    file = await StorageFile.GetFileFromPathAsync(sourcePath);
+                }
+                else
+                {
+                    Uri derivedSource = GetDerivedSource(sourceRelativePath);
+                    file = await StorageFile.GetFileFromApplicationUriAsync(derivedSource);
+                }
+
+                sampleString = await FileIO.ReadTextAsync(file);
+            }
+            finally
+            {
+                if (loadingSourceFile == sourceRelativePath)
+                {
+                    loadingSourceFile = null;
+                }
+            }
+
+            // Ignore the result if a different source was set while the file was loading.
+            if (sourceRelativePath == CodeSourceFile)
+            {
+                cachedSourceFile = sourceRelativePath;
+                cachedSourceText = sampleString;
+                RequestRender();
+            }
         }
         else
         {
