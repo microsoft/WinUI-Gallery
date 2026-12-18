@@ -4,6 +4,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using System.Collections.ObjectModel;
+using System.Linq;
 
 namespace WinUIGallery.ControlPages;
 
@@ -41,6 +42,13 @@ public sealed partial class TreeViewPage : Page
 
         sampleTreeView.RootNodes.Add(workFolder);
         sampleTreeView.RootNodes.Add(personalFolder);
+    }
+
+    private void SampleTreeView2_SelectionChanged(TreeView sender, TreeViewSelectionChangedEventArgs args)
+    {
+        SelectedNodesText.Text = sender.SelectedNodes.Count == 0
+            ? "No items selected."
+            : $"Selected: {string.Join(", ", sender.SelectedNodes.Select(node => node.Content))}";
     }
 
     private ObservableCollection<ExplorerItem> GetData()

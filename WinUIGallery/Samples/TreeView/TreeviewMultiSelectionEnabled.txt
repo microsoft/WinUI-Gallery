@@ -1,7 +1,7 @@
 --- header
 A TreeView with Multi-selection enabled
 --- xaml
-<TreeView x:Name="sampleTreeView" SelectionMode="Multiple" />
+<TreeView x:Name="sampleTreeView" SelectionMode="Multiple" SelectionChanged="SampleTreeView_SelectionChanged" />
 --- c#
 private void InitializeSampleTreeView(TreeView sampleTreeView)
 {
@@ -29,4 +29,12 @@ private void InitializeSampleTreeView(TreeView sampleTreeView)
     // Add the main nodes to the TreeView's root.
     sampleTreeView.RootNodes.Add(workNode);
     sampleTreeView.RootNodes.Add(personalNode);
+}
+
+private void SampleTreeView_SelectionChanged(TreeView sender, TreeViewSelectionChangedEventArgs args)
+{
+    // SelectedNodes contains every selected node in the TreeView.
+    SelectedNodesText.Text = sender.SelectedNodes.Count == 0
+        ? "No items selected."
+        : $"Selected: {string.Join(", ", sender.SelectedNodes.Select(node => node.Content))}";
 }

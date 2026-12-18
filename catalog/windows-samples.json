@@ -1610,8 +1610,8 @@
         },
         {
           "header": "Binding with TargetNullValue",
-          "xaml": "\u003C!--TargetNullValue property help handle scenarios where the binding source is null--\u003E\n\u003CTextBlock Text=\u0022{Binding ViewModel.NullString, Mode=OneWay, TargetNullValue=\u0027Anonymous User\u0027}\u0022 /\u003E",
-          "code": "public YourPage()\n{\n    this.InitializeComponent();\n\n    ViewModel = new ExampleViewModel\n    {\n        NullString = null\n    };\n                    \n    DataContext = ViewModel;\n}",
+          "xaml": "\u003C!-- TargetNullValue is shown only when the value is null, not when it is an empty string. --\u003E\n\u003CTextBlock Text=\u0022{x:Bind ViewModel.NullString, Mode=OneWay, TargetNullValue=\u0027Anonymous User\u0027}\u0022 /\u003E",
+          "code": "public ExampleViewModel ViewModel { get; set; }\n\npublic YourPage()\n{\n    this.InitializeComponent();\n\n    ViewModel = new ExampleViewModel\n    {\n        NullString = null\n    };\n}",
           "language": "csharp",
           "gallery": {
             "snippet": "BindingTargetnullvalue.txt",
@@ -10478,7 +10478,8 @@
       "usings": [
         "Microsoft.UI.Xaml",
         "Microsoft.UI.Xaml.Controls",
-        "System.Collections.ObjectModel"
+        "System.Collections.ObjectModel",
+        "System.Linq"
       ],
       "keywords": [
         "Object",
@@ -10537,8 +10538,8 @@
         },
         {
           "header": "A TreeView with Multi-selection enabled",
-          "xaml": "\u003CTreeView x:Name=\u0022sampleTreeView\u0022 SelectionMode=\u0022Multiple\u0022 /\u003E",
-          "code": "private void InitializeSampleTreeView(TreeView sampleTreeView)\n{\n    // Create a root node with initial content and set it to be expanded.\n    TreeViewNode workNode = new TreeViewNode() { Content = \u0022Work Documents\u0022 };\n    workNode.IsExpanded = true;\n\n    // Add child nodes with content related to the root node.\n    workNode.Children.Add(new TreeViewNode() { Content = \u0022XYZ Functional Spec\u0022 });\n    workNode.Children.Add(new TreeViewNode() { Content = \u0022Feature Schedule\u0022 });\n\n    // Create another node with initial content and set it to be expanded.\n    TreeViewNode remodelNode = new TreeViewNode() { Content = \u0022Home Remodel\u0022 };\n    remodelNode.IsExpanded = true;\n\n    // Add child nodes with specific content under this node.\n    remodelNode.Children.Add(new TreeViewNode() { Content = \u0022Contractor Contact Info\u0022 });\n    remodelNode.Children.Add(new TreeViewNode() { Content = \u0022Paint Color Scheme\u0022 });\n\n    // Create a node with broader content that includes the previous node as a child.\n    TreeViewNode personalNode = new TreeViewNode() { Content = \u0022Personal Documents\u0022 };\n    personalNode.IsExpanded = true;\n    personalNode.Children.Add(remodelNode);\n\n    // Add the main nodes to the TreeView\u0027s root.\n    sampleTreeView.RootNodes.Add(workNode);\n    sampleTreeView.RootNodes.Add(personalNode);\n}",
+          "xaml": "\u003CTreeView x:Name=\u0022sampleTreeView\u0022 SelectionMode=\u0022Multiple\u0022 SelectionChanged=\u0022SampleTreeView_SelectionChanged\u0022 /\u003E",
+          "code": "private void InitializeSampleTreeView(TreeView sampleTreeView)\n{\n    // Create a root node with initial content and set it to be expanded.\n    TreeViewNode workNode = new TreeViewNode() { Content = \u0022Work Documents\u0022 };\n    workNode.IsExpanded = true;\n\n    // Add child nodes with content related to the root node.\n    workNode.Children.Add(new TreeViewNode() { Content = \u0022XYZ Functional Spec\u0022 });\n    workNode.Children.Add(new TreeViewNode() { Content = \u0022Feature Schedule\u0022 });\n\n    // Create another node with initial content and set it to be expanded.\n    TreeViewNode remodelNode = new TreeViewNode() { Content = \u0022Home Remodel\u0022 };\n    remodelNode.IsExpanded = true;\n\n    // Add child nodes with specific content under this node.\n    remodelNode.Children.Add(new TreeViewNode() { Content = \u0022Contractor Contact Info\u0022 });\n    remodelNode.Children.Add(new TreeViewNode() { Content = \u0022Paint Color Scheme\u0022 });\n\n    // Create a node with broader content that includes the previous node as a child.\n    TreeViewNode personalNode = new TreeViewNode() { Content = \u0022Personal Documents\u0022 };\n    personalNode.IsExpanded = true;\n    personalNode.Children.Add(remodelNode);\n\n    // Add the main nodes to the TreeView\u0027s root.\n    sampleTreeView.RootNodes.Add(workNode);\n    sampleTreeView.RootNodes.Add(personalNode);\n}\n\nprivate void SampleTreeView_SelectionChanged(TreeView sender, TreeViewSelectionChangedEventArgs args)\n{\n    // SelectedNodes contains every selected node in the TreeView.\n    SelectedNodesText.Text = sender.SelectedNodes.Count == 0\n        ? \u0022No items selected.\u0022\n        : $\u0022Selected: {string.Join(\u0022, \u0022, sender.SelectedNodes.Select(node =\u003E node.Content))}\u0022;\n}",
           "language": "csharp",
           "gallery": {
             "snippet": "TreeviewMultiSelectionEnabled.txt",
