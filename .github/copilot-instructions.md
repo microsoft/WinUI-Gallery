@@ -4,6 +4,27 @@
 
 **Solution:** Open `WinUIGallery.slnx` in Visual Studio 2026. Set `WinUIGallery` as the startup project.
 
+### Build and run with WinApp CLI
+
+Agents should build, launch, and verify the app with [WinApp CLI](https://github.com/microsoft/WinAppCli) (`winapp`). Install it with `winget install --id Microsoft.WinAppCli --exact --source winget` and turn on Developer Mode.
+
+```powershell
+# Build, register the Debug package, and launch; prints the app's PID
+winapp run WinUIGallery\WinUIGallery.csproj --detach
+
+# Relaunch without rebuilding
+winapp run WinUIGallery\WinUIGallery.csproj --no-build --detach
+
+# Run without package identity, leaving any registered Debug package alone
+winapp run WinUIGallery\WinUIGallery.csproj -c Debug-Unpackaged --detach
+```
+
+- `--detach` returns right away, attaches DevTools, and prints the PID. Pass it as `-a <pid>` to `winapp ui`, `winapp devtools`, and `winapp perf`.
+- A clean build takes several minutes. If DevTools times out while the app starts, run `winapp devtools attach --pid <pid>`.
+- Only one copy of the Debug package (`Microsoft.WinUI3ControlsGallery.Debug`) can be registered per machine, so a packaged `winapp run` replaces one registered from another worktree. Use `-c Debug-Unpackaged` to keep it. To give the registration back, run `Remove-AppxPackage <PackageFullName> -PreserveApplicationData`, then `Add-AppxPackage -Register <other worktree's AppX folder>\AppxManifest.xml`. Don't use `--unique-identity`; it doesn't support apps that register a protocol, and the Gallery registers `winui3gallerydev`.
+
+### Other build and test commands
+
 ```powershell
 # Restore and build
 dotnet restore WinUIGallery.slnx
@@ -20,6 +41,34 @@ dotnet test tests\WinUIGallery.UITests\WinUIGallery.UITests.csproj
 ```
 
 Build configurations: Debug, Release, Preview, Stable, Store, Sideload, Debug-Unpackaged. Platforms: x86, x64, ARM64.
+
+### Verify UI changes
+
+A passing build isn't enough for UI changes. Launch the app with `winapp run`, open the page, and check it in the running app.
+
+```powershell
+# Open a control page: expand its navigation group (group UniqueId), then select the item by title
+winapp ui invoke BasicInput -a <pid>
+winapp ui invoke Button --type ListItem -a <pid>
+
+# Interact and capture with UI Automation
+winapp ui inspect -a <pid> --interactive       # interactive elements and their AutomationIds
+winapp ui invoke Button1 -a <pid>              # click or toggle by AutomationId or x:Name
+winapp ui get-value Control1Output -a <pid>    # read a value or text
+winapp ui screenshot -a <pid> -o page.png      # whole window; add an element to capture only it
+winapp ui invoke ThemeButton -a <pid>          # switch the page's examples between light and dark
+
+# Inspect the live XAML
+winapp devtools search Button1 -a <pid>                    # or --of-type TextBlock --with "Text*=Item"
+winapp devtools inspect Example1 --depth 2 -a <pid>        # visual tree under an element
+winapp devtools get-property Button1 IsEnabled -a <pid>    # value and where it comes from
+winapp devtools diagnose-binding <selector> Text -a <pid>  # {Binding} path, source, and value
+winapp devtools set-property Button1 Content "Test" -a <pid>  # try a value live; not saved to source
+```
+
+- `diagnose-binding` reports `{Binding}` only; `x:Bind` is compiled and shows as unavailable.
+- With the packaged Debug build, `Start-Process "winui3gallerydev://item/<UniqueId>"` also opens a page, but it starts a new instance without DevTools or XAML source information. Run `winapp devtools attach --pid <pid>` on that instance, and close old instances first.
+- For performance work, add `--profile <empty folder>` to `winapp run` (or use `winapp perf start -a <pid> --output <empty folder>` and `winapp perf stop <capture id>` around an interaction), then run `winapp perf analyze <folder>` for parsing, layout, and render timings.
 
 ## Architecture
 
