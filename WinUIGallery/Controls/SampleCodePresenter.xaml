@@ -8,6 +8,7 @@
     VerticalContentAlignment="Top"
     ActualThemeChanged="SampleCodePresenter_ActualThemeChanged"
     Loaded="SampleCodePresenter_Loaded"
+    Unloaded="SampleCodePresenter_Unloaded"
     mc:Ignorable="d">
 
     <Grid
@@ -26,8 +27,7 @@
             <ContentPresenter
                 x:Name="CodePresenter"
                 Padding="{x:Bind Padding, Mode=OneWay}"
-                MinHeight="30"
-                Loaded="CodePresenter_Loaded" />
+                MinHeight="30" />
         </ScrollViewer>
         <Border
             x:Name="CopyButtonBorder"
