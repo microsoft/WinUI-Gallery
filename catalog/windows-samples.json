@@ -2230,6 +2230,10 @@
           "uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.charts.chart"
         },
         {
+          "title": "Guidelines",
+          "uri": "https://learn.microsoft.com/windows/apps/develop/ui/controls/chart"
+        },
+        {
           "title": "Microsoft.UI.Xaml.Controls.Charts namespace",
           "uri": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.charts"
         }
@@ -2951,7 +2955,7 @@
       "docs": [
         {
           "title": "Composition overview",
-          "uri": "https://learn.microsoft.com/windows/apps/windows-app-sdk/composition"
+          "uri": "https://learn.microsoft.com/windows/apps/develop/composition/visual-layer"
         },
         {
           "title": "ElementCompositionPreview - API",

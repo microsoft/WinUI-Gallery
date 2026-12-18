@@ -120,25 +120,9 @@ sealed partial class App : Application
             eventArgs.Kind == ExtendedActivationKind.Protocol &&
             eventArgs.Data is ProtocolActivatedEventArgs protocolArgs)
         {
-            string uri = protocolArgs.Uri.LocalPath.Replace("/", "");
-            targetPageArguments = uri;
-
-            if (uri == "AllControls")
-            {
-                targetPageType = typeof(AllControlsPage);
-            }
-            else if (uri == "NewControls")
-            {
-                targetPageType = typeof(HomePage);
-            }
-            else if (ControlInfoDataSource.Instance.Groups.Any(g => g.UniqueId == uri))
-            {
-                targetPageType = typeof(SectionPage);
-            }
-            else if (ControlInfoDataSource.Instance.Groups.Any(g => g.Items.Any(i => i.UniqueId == uri)))
-            {
-                targetPageType = typeof(ItemPage);
-            }
+            (targetPageType, targetPageArguments) = ProtocolActivationHelper.Resolve(
+                protocolArgs.Uri,
+                ControlInfoDataSource.Instance.Groups);
         }
         // Handle JumpList launch arguments (passed as command-line args)
         else if (eventArgs != null &&
