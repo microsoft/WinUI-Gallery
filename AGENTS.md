@@ -2,6 +2,10 @@
 
 Follow the repository architecture, build, accessibility, and coding guidance in `.github/copilot-instructions.md`.
 
+## Building, running, and verifying
+
+Use WinApp CLI (`winapp`) to build and launch the app (`winapp run WinUIGallery\WinUIGallery.csproj --detach`) and to check changes in the running app: `winapp ui` to navigate, interact, and take screenshots, and `winapp devtools` to inspect the live XAML tree, properties, and bindings. The commands are in "Build and Test" in `.github/copilot-instructions.md`.
+
 ## Designing control samples
 
 For the full sample-authoring guidance, including how little description text to use and where options and output go, see the `gallery-control-samples` skill in `.github/skills/gallery-control-samples/SKILL.md`.

@@ -90,7 +90,7 @@ Create a basic example
 
    Before opening or updating a pull request, review the generated diff and include any changes to `catalog/windows-samples.json` in the same commit as the sample changes. The catalog embeds snippet content; changing only a snippet can make it stale. CI enforces this with `CommittedManifest_MatchesFreshGeneration`, so rerunning CI without regenerating and committing the catalog will not fix that failure. Do not edit the generated catalog by hand.
 
-2. Build and run the app. Open the page and check the result visually: options top-aligned in the right panel, output in the Output column, every action works more than once, and the page looks right in light and dark themes.
+2. Launch the app with `winapp run WinUIGallery\WinUIGallery.csproj --detach`, open the page, and check it with `winapp ui` and `winapp devtools` (see "Verify UI changes" in `.github/copilot-instructions.md`). Check that options are top-aligned in the right panel, output is in the Output column, and every action works more than once (`winapp ui invoke`, then `winapp ui get-value` or `winapp devtools get-property`). Take a `winapp ui screenshot` in light and dark themes (`winapp ui invoke ThemeButton` switches them) and look at both.
 
 ## Before opening or updating a pull request
 
