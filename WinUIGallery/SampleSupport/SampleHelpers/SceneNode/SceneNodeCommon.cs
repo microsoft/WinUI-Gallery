@@ -7,6 +7,7 @@ using Microsoft.Graphics.DirectX;
 using Microsoft.UI.Composition;
 using Microsoft.UI.Composition.Scenes;
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
@@ -20,22 +21,26 @@ using WinUIGallery.Helpers;
 partial class SceneNodeCommon
 {
     public static CompositionMipmapSurface LoadMipmapFromBitmap(
-        CompositionGraphicsDevice graphicsDevice, CanvasBitmap canvasBitmap)
+        CompositionGraphicsDevice graphicsDevice,
+        CanvasBitmap canvasBitmap,
+        ICollection<IDisposable>? disposables = null)
     {
-        var size = new SizeInt32(2048, 2048);
-        var mipmapSurface = graphicsDevice.CreateMipmapSurface(
+        SizeInt32 size = new(2048, 2048);
+        CompositionMipmapSurface mipmapSurface = graphicsDevice.CreateMipmapSurface(
             size,
             DirectXPixelFormat.B8G8R8A8UIntNormalized,
             DirectXAlphaMode.Premultiplied);
+        disposables?.Add(mipmapSurface);
 
-        var drawDestRect = new Rect(0, 0, size.Width, size.Height);
-        var drawSourceRect = new Rect(0, 0, size.Width, size.Height);
+        Rect drawDestRect = new(0, 0, size.Width, size.Height);
+        Rect drawSourceRect = new(0, 0, size.Width, size.Height);
         for (uint level = 0; level < mipmapSurface.LevelCount; ++level)
         {
             // Draw the image to the surface
-            var drawingSurface = mipmapSurface.GetDrawingSurfaceForLevel(level);
+            CompositionDrawingSurface drawingSurface = mipmapSurface.GetDrawingSurfaceForLevel(level);
+            disposables?.Add(drawingSurface);
 
-            using (var session = CanvasComposition.CreateDrawingSession(drawingSurface))
+            using (CanvasDrawingSession session = CanvasComposition.CreateDrawingSession(drawingSurface))
             {
                 session.Clear(Windows.UI.Color.FromArgb(0, 0, 0, 0));
                 session.DrawImage(canvasBitmap, drawDestRect, drawSourceRect);
@@ -47,21 +52,17 @@ partial class SceneNodeCommon
         return mipmapSurface;
     }
 
-    public static SceneSurfaceMaterialInput CreateMaterial(
+    public static SceneSurfaceMaterialInput CreateMaterialInput(
         Compositor compositor,
-        CompositionMipmapSurface mipmap,
-        SceneMeshRendererComponent rendererComponent,
-        string mapping)
+        CompositionMipmapSurface mipmap)
     {
-        var materialInput = SceneSurfaceMaterialInput.Create(compositor);
+        SceneSurfaceMaterialInput materialInput = SceneSurfaceMaterialInput.Create(compositor);
         materialInput.Surface = mipmap;
         materialInput.BitmapInterpolationMode =
             CompositionBitmapInterpolationMode.MagLinearMinLinearMipLinear;
 
         materialInput.WrappingUMode = SceneWrappingMode.Repeat;
         materialInput.WrappingVMode = SceneWrappingMode.Repeat;
-
-        rendererComponent.UVMappings[mapping] = SceneAttributeSemantic.TexCoord0;
 
         return materialInput;
     }
@@ -79,13 +80,13 @@ partial class SceneNodeCommon
         }
         else
         {
-            var fullPath = Path.Join(Environment.CurrentDirectory, relativePath);
+            string fullPath = Path.Join(AppContext.BaseDirectory, relativePath);
 
             // The StorageFile API doesn't like forward slashes.
             fullPath = fullPath.Replace("/", "\\");
 
-            var file = await StorageFile.GetFileFromPathAsync(fullPath);
-            var buffer = await FileIO.ReadBufferAsync(file);
+            StorageFile file = await StorageFile.GetFileFromPathAsync(fullPath);
+            IBuffer buffer = await FileIO.ReadBufferAsync(file);
             return CopyToMemoryBuffer(buffer);
         }
     }
@@ -100,18 +101,18 @@ partial class SceneNodeCommon
         }
         else
         {
-            return await CanvasBitmap.LoadAsync(
-                creator, relativePath);
+            string fullPath = Path.Join(AppContext.BaseDirectory, relativePath).Replace("/", "\\");
+            return await CanvasBitmap.LoadAsync(creator, fullPath);
         }
     }
 
     public static MemoryBuffer CopyToMemoryBuffer(IBuffer buffer)
     {
-        var dataReader = DataReader.FromBuffer(buffer);
+        using DataReader dataReader = DataReader.FromBuffer(buffer);
 
-        var memBuffer = new MemoryBuffer(buffer.Length);
-        var memBufferRef = memBuffer.CreateReference();
-        var memBufferByteAccess = memBufferRef.As<IMemoryBufferByteAccess>();
+        MemoryBuffer memBuffer = new(buffer.Length);
+        using IMemoryBufferReference memBufferRef = memBuffer.CreateReference();
+        IMemoryBufferByteAccess memBufferByteAccess = memBufferRef.As<IMemoryBufferByteAccess>();
 
         unsafe
         {
@@ -130,9 +131,9 @@ partial class SceneNodeCommon
 
     public static MemoryBuffer CopyToMemoryBuffer(byte[] a)
     {
-        MemoryBuffer mb = new MemoryBuffer((uint)a.Length);
-        var mbr = mb.CreateReference();
-        var mba = mbr.As<IMemoryBufferByteAccess>();
+        MemoryBuffer mb = new((uint)a.Length);
+        using IMemoryBufferReference mbr = mb.CreateReference();
+        IMemoryBufferByteAccess mba = mbr.As<IMemoryBufferByteAccess>();
         unsafe
         {
             byte* bytes = null;
